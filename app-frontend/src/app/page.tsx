@@ -9,7 +9,7 @@ import Navbar from "@/components/Navbar";
 import RegisterModal from "@/components/RegisterModal";
 import { CATEGORIES } from "@/lib/categories";
 import CategoryIcon from "@/components/CategoryIcon";
-import { Lightbulb, Mail, Mic, Newspaper, PenLine, Star } from "lucide-react";
+import { BookOpen, Coffee, Headphones, Lightbulb, PenLine, Star, Sun } from "lucide-react";
 
 
 export default function HomePage() {
@@ -322,14 +322,14 @@ export default function HomePage() {
           <h2 className="lp-h2">Everything you need to build a reading habit.</h2>
           <div className="lp-features">
             {[
-              { Icon: Newspaper, title: "3 curated articles daily (1 in the free plan)" , body: "Substantive pieces from think-tanks, academic journals, and quality publications. Pro readers follow 3 interests and get an article for each." },
-              { Icon: Mail, title: "Daily email digest", body: "Your article and podcast delivered to your inbox every morning. Clean, readable." },
-              { Icon: Lightbulb, title: "Why we picked this for you", body: "Each article comes with a short editorial note — why this piece, why today, why it's worth your time." },
-              { Icon: Mic, title: "2 podcast episodes daily (1 in the free plan)", body: "A carefully selected episode from top podcasts in your interest area — paired with your article every morning." },
-              { Icon: PenLine, title: "Cogletta Essays", body: "Weekly long-form essays that turn old ideas toward modern life, from Plato's cave to Rumi's wooden horse. Pro readers get the full archive.", wide: true },
+              { Icon: BookOpen, title: "Daily reading", body: "Discover thoughtful articles from independent writers, respected publications, and leading thinkers, selected around your interests." },
+              { Icon: Headphones, title: "Podcasts worth listening to", body: "Discover meaningful conversations, fresh perspectives, and new ideas, wherever your day takes you." },
+              { Icon: Lightbulb, title: "Why we picked it", body: "A short editorial note explains what makes each article interesting and why it deserves your attention." },
+              { Icon: Coffee, title: "Your morning ritual", body: "Your daily selection, ready every morning in your inbox and dashboard. Read whenever it suits you." },
+              { Icon: Sun, title: "Sunday Supplement", body: "Take a slower Sunday morning with a special selection of fascinating stories, ideas, and discoveries." },
+              { Icon: PenLine, title: "Cogletta Essays", body: "Original essays exploring timeless ideas, modern life, and the questions that make us think differently." },
             ].map(f => (
-              // 5. kart 2 sütunlu grid'de tek kalmasın: tam genişlik
-              <div key={f.title} className="lp-feature" style={"wide" in f && f.wide ? { gridColumn: "1 / -1" } : undefined}>
+              <div key={f.title} className="lp-feature">
                 <div className="lp-feature-icon"><f.Icon size={22} strokeWidth={1.6} aria-hidden="true" /></div>
                 <h3>{f.title}</h3>
                 <p>{f.body}</p>
