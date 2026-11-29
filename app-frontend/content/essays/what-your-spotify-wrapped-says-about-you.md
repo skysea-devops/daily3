@@ -38,6 +38,7 @@ The Rebel Listener (Intense). Rock, punk, and heavy metal fans belong here. The 
 
 The Social Listener (Contemporary). Rap, hip-hop, R&B, and rhythmic pop. One of the more consistent findings was that people who preferred contemporary music tended to score higher on extraversion.
 
+![A smiling woman in pink headphones listens to music outdoors, holding a coffee cup.](/essays/what-your-spotify-wrapped-says-about-you/listening-outdoors.jpg)
 
 ## It's Also About How You Listen
 
@@ -45,9 +46,9 @@ Here's where things get interesting. In 2021, Ian Anderson and his colleagues pu
 
 Are you a musical explorer, or do you keep returning to the same old favorites?
 
-People who listened more to Discover Weekly and discovered more new tracks tended to score higher on openness to experience. Those who concentrated their listening within a narrower part of the day tended to score higher on conscientiousness. Think of someone who puts on music every morning at 8:15 while making coffee. People who listened more to playlists made by others tended to be more extraverted, while those who explored more tracks by each newly discovered artist tended to be more introverted.
+People who listened more to Discover Weekly and discovered more new tracks tended to score higher on openness to experience. Those who concentrated their listening within a narrower part of the day tended to score higher on conscientiousness.
 
-![A smiling woman in pink headphones listens to music outdoors, holding a coffee cup.](/essays/what-your-spotify-wrapped-says-about-you/listening-outdoors.jpg)
+Think of someone who puts on music every morning at 8:15 while making coffee. People who listened more to playlists made by others tended to be more extraverted, while those who explored more tracks by each newly discovered artist tended to be more introverted.
 
 The researchers' predictions also relied on demographic information and much more detailed data than Wrapped provides. The results offer clues about personality, but they aren't a personality test.
 
@@ -61,7 +62,7 @@ What we play throughout the year and what actually represents our taste don't al
 
 Spotify can count how many times we press play, but it has no idea what we feel when a song comes on.
 
-There are songs I've played maybe three times all year—nowhere near the top of my lists—that still take me straight back to a late-night conversation with an old friend the second I hear the first note. Wrapped tells us how often we've listened to a song, not how much it means to us.
+Wrapped tells us how often we've listened to a song, not how much it means to us.
 
 ## The Soundtrack of Your Life
 
@@ -69,6 +70,6 @@ There are songs I've played maybe three times all year—nowhere near the top of
 
 What we listen to, how we listen, and what we choose to share can all tell us something about ourselves. Spotify Wrapped is an entertaining summary of a year of listening, but there's much more to us than those statistics.
 
-Take another look at your Wrapped results and the ones your friends share. 
+Take another look at your Wrapped results and the ones your friends share.
 
 If your friends knew you only through your Spotify Wrapped, what kind of person would they think you were?
