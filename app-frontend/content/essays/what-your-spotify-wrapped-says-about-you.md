@@ -20,8 +20,6 @@ The idea that someone could tell who you are simply by knowing what you listen t
 
 The results? Whether you live in Brazil or Japan, some of the relationships between music preferences and personality appear remarkably similar. The researchers used the Big Five personality model: openness to experience, conscientiousness, extraversion, agreeableness, and neuroticism (the tendency to experience negative emotions). To examine musical preferences, they used five dimensions known collectively as the MUSIC model: Mellow, Unpretentious, Sophisticated, Intense, and Contemporary.
 
-The study examined preferences for Western music, and the researchers found relatively modest correlations rather than definitive personality profiles. Still, there's plenty here to make you look at your Wrapped results a little differently.
-
 ![Three friends wearing headphones laugh together while looking at a phone.](/essays/what-your-spotify-wrapped-says-about-you/friends-sharing-music.jpg)
 
 <!-- paywall -->
@@ -40,7 +38,6 @@ The Rebel Listener (Intense). Rock, punk, and heavy metal fans belong here. The 
 
 The Social Listener (Contemporary). Rap, hip-hop, R&B, and rhythmic pop. One of the more consistent findings was that people who preferred contemporary music tended to score higher on extraversion.
 
-There's no need to get defensive. Loving heavy metal doesn't mean you're disorganized, and listening to rap doesn't make you the life of every party. These are tendencies observed across groups, not reliable ways to determine an individual's personality.
 
 ## It's Also About How You Listen
 
@@ -58,13 +55,13 @@ Speaking for myself, I've noticed that during stressful periods, instead of disc
 
 ## Does Spotify Really Know You?
 
-If listening data can tell us so much about ourselves, why do we sometimes look at our year-end summaries with suspicion? In a study first published online in 2025, Taylor Annabell and Nina Vindum Rasmussen explored this feeling through five creative workshops with 106 university students. People could enjoy their colorful cards while also questioning whether the results really represented them.
+If listening data can tell us so much about ourselves, why do we sometimes look at our year-end summaries with suspicion?
 
-What we play throughout the year and what we consider representative of our taste don't always match. Rain sounds left playing all night, an upbeat pop song we use to keep moving at the gym, or a strange melody we can't stop playing for a weekend may all contribute to our listening statistics.
+What we play throughout the year and what actually represents our taste don't always match. Rain sounds left playing all night, an upbeat pop song that gets us through a workout, or an odd track we obsess over for a single weekend can all hijack our top charts.
 
-The story of Erma, a 33-year-old participant in the study, illustrates this nicely. Starting with her top Wrapped artist, she made a collage connecting her music to memories of reading, university work, and travel. Spotify can count how often Erma plays a song. But it doesn't know which city comes to mind when she hears it.
+Spotify can count how many times we press play, but it has no idea what we feel when a song comes on.
 
-There are songs I've played perhaps only three times all year, nowhere near the top of my lists, that take me straight back to a late-night conversation with an old friend as soon as I hear the first note. Wrapped tells us how often we've listened to a song, not how much it means to us.
+There are songs I've played maybe three times all year—nowhere near the top of my lists—that still take me straight back to a late-night conversation with an old friend the second I hear the first note. Wrapped tells us how often we've listened to a song, not how much it means to us.
 
 ## The Soundtrack of Your Life
 
@@ -72,4 +69,6 @@ There are songs I've played perhaps only three times all year, nowhere near the 
 
 What we listen to, how we listen, and what we choose to share can all tell us something about ourselves. Spotify Wrapped is an entertaining summary of a year of listening, but there's much more to us than those statistics.
 
-Take another look at your Wrapped results and the ones your friends share. If your friends knew you only through your Spotify Wrapped, what kind of person would they think you were?
+Take another look at your Wrapped results and the ones your friends share. 
+
+If your friends knew you only through your Spotify Wrapped, what kind of person would they think you were?
