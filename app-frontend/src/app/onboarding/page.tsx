@@ -7,6 +7,7 @@ import { updateUserInterests } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { RequireOnboarding } from "@/components/Guards";
 import { CATEGORIES } from "@/lib/constants";
+import CategoryIcon from "@/components/CategoryIcon";
 
 function OnboardingForm() {
   const router = useRouter();
@@ -115,7 +116,7 @@ function OnboardingForm() {
                   transition: "all 0.15s",
                 }}
               >
-                <span style={{ fontSize: "1.5rem" }}>{cat.emoji}</span>
+                <CategoryIcon id={cat.id} size={22} color={isSelected ? "var(--white)" : "var(--accent)"} />
                 <p style={{
                   marginTop: 8, marginBottom: 4,
                   fontWeight: 600, fontSize: "0.9375rem",

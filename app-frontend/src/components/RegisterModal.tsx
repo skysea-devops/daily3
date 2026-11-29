@@ -11,6 +11,7 @@ import Link from "next/link";
 import { useState, useEffect, useRef, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { signUp } from "@/lib/cognito";
+import { X } from "lucide-react";
 
 export default function RegisterModal({ onClose }: { onClose: () => void }) {
   const router = useRouter();
@@ -114,7 +115,7 @@ export default function RegisterModal({ onClose }: { onClose: () => void }) {
               Starting with <strong style={{ color: "var(--ink)" }}>a 14-day Pro trial</strong>
             </p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", cursor: "pointer", color: "var(--ink-muted)", fontSize: "1.25rem", lineHeight: 1 }}>✕</button>
+          <button type="button" onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", cursor: "pointer", color: "var(--ink-muted)", lineHeight: 0, padding: 4 }}><X size={20} strokeWidth={1.8} aria-hidden="true" /></button>
         </div>
 
         <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 18 }}>
