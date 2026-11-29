@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth-context";
 import { RequireAuth } from "@/components/Guards";
 import { updateDisplayName, changePassword } from "@/lib/cognito";
 import { cancelBillingSubscription, getBillingSubscription, resumeSubscription } from "@/lib/api";
+import { Check } from "lucide-react";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL!;
 
@@ -114,7 +115,7 @@ function ChangeNameForm({ currentName, onDone }: { currentName: string; onDone: 
         style={{ padding: "10px 14px", borderRadius: 8, border: "1px solid var(--rule)", fontSize: "0.875rem", color: "var(--ink)", background: "var(--white)", outline: "none" }}
       />
       {error && <p style={{ fontSize: "0.8125rem", color: "#c0392b" }}>{error}</p>}
-      {success && <p style={{ fontSize: "0.8125rem", color: "#166534" }}>✓ Name updated!</p>}
+      {success && <p style={{ fontSize: "0.8125rem", color: "#166534", display: "flex", alignItems: "center", gap: 6 }}><Check size={15} strokeWidth={2.2} aria-hidden="true" style={{ flexShrink: 0 }} /> Name updated!</p>}
       <div style={{ display: "flex", gap: 8 }}>
         <button onClick={onDone} style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid var(--rule)", background: "none", fontSize: "0.8125rem", color: "var(--ink-muted)", cursor: "pointer" }}>Cancel</button>
         <button onClick={handleSave} disabled={loading} style={{ padding: "8px 16px", borderRadius: 8, border: "none", background: "var(--ink)", color: "var(--white)", fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", opacity: loading ? 0.6 : 1 }}>
@@ -157,7 +158,7 @@ function ChangePasswordForm({ onDone }: { onDone: () => void }) {
       <input type="password" value={newPw} onChange={e => setNewPw(e.target.value)} placeholder="New password" style={inputStyle} />
       <input type="password" value={confirmPw} onChange={e => setConfirmPw(e.target.value)} placeholder="Confirm new password" style={inputStyle} />
       {error && <p style={{ fontSize: "0.8125rem", color: "#c0392b" }}>{error}</p>}
-      {success && <p style={{ fontSize: "0.8125rem", color: "#166534" }}>✓ Password changed!</p>}
+      {success && <p style={{ fontSize: "0.8125rem", color: "#166534", display: "flex", alignItems: "center", gap: 6 }}><Check size={15} strokeWidth={2.2} aria-hidden="true" style={{ flexShrink: 0 }} /> Password changed!</p>}
       <div style={{ display: "flex", gap: 8 }}>
         <button onClick={onDone} style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid var(--rule)", background: "none", fontSize: "0.8125rem", color: "var(--ink-muted)", cursor: "pointer" }}>Cancel</button>
         <button onClick={handleSave} disabled={loading} style={{ padding: "8px 16px", borderRadius: 8, border: "none", background: "var(--ink)", color: "var(--white)", fontSize: "0.8125rem", fontWeight: 600, cursor: "pointer", opacity: loading ? 0.6 : 1 }}>
@@ -407,8 +408,9 @@ function SettingsContent() {
 
         {banner === "success" && (
           <div style={{ marginBottom: 32, padding: "14px 18px", borderRadius: 10, background: "#f0fdf4", border: "1px solid #bbf7d0" }}>
-            <p style={{ fontSize: "0.875rem", color: "#166534", margin: 0, lineHeight: 1.5 }}>
-              ✓ Welcome to Cogletta Pro! Your upgrade is confirmed — it may take a few seconds to appear below.
+            <p style={{ fontSize: "0.875rem", color: "#166534", margin: 0, lineHeight: 1.5, display: "flex", alignItems: "flex-start", gap: 8 }}>
+              <Check size={16} strokeWidth={2.2} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+              Welcome to Cogletta Pro! Your upgrade is confirmed — it may take a few seconds to appear below.
             </p>
           </div>
         )}

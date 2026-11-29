@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { confirmSignUp, resendConfirmationCode } from "@/lib/cognito";
 import Navbar from "@/components/Navbar";
+import { Check } from "lucide-react";
 
 const RESEND_COOLDOWN_SEC = 60;
 
@@ -138,8 +139,8 @@ export default function VerifyEmailPage() {
               </p>
             )}
             {resendMessage && (
-              <p style={{ background: "#f0fdf4", color: "#166534", borderRadius: 10, padding: "12px 16px", fontSize: "0.875rem" }}>
-                ✓ {resendMessage}
+              <p style={{ background: "#f0fdf4", color: "#166534", borderRadius: 10, padding: "12px 16px", fontSize: "0.875rem", display: "flex", alignItems: "center", gap: 8 }}>
+                <Check size={15} strokeWidth={2.2} aria-hidden="true" style={{ flexShrink: 0 }} /> {resendMessage}
               </p>
             )}
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Check } from "lucide-react";
 
 /**
  * "Cogletta'yı bir arkadaşına öner" kartı — dashboard ve essays'te kullanılır.
@@ -62,7 +63,7 @@ export default function ShareCard({ compact }: { compact?: boolean }) {
           transition: "all 0.15s ease",
         }}
       >
-        {copied ? "✓ Link copied" : "Copy link"}
+        {copied ? <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}><Check size={14} strokeWidth={2.2} aria-hidden="true" /> Link copied</span> : "Copy link"}
       </button>
     </div>
   );

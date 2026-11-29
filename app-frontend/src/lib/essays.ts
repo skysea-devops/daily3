@@ -100,16 +100,11 @@ export function tagLabel(tag: CategoryId): string {
   return CATEGORIES.find((c) => c.id === tag)?.label ?? tag;
 }
 
-export function tagEmoji(tag: CategoryId): string {
-  return CATEGORIES.find((c) => c.id === tag)?.emoji ?? "";
-}
-
 /** Yalnızca denemesi olan kategoriler, kategori listesindeki sırayla, sayılarıyla. */
-export function tagsWithCounts(): { id: CategoryId; label: string; emoji: string; count: number }[] {
+export function tagsWithCounts(): { id: CategoryId; label: string; count: number }[] {
   return CATEGORIES.map((c) => ({
     id: c.id,
     label: c.label,
-    emoji: c.emoji,
     count: ESSAYS.filter((e) => e.tags.includes(c.id)).length,
   })).filter((t) => t.count > 0);
 }
