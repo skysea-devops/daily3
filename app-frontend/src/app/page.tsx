@@ -8,6 +8,8 @@ import { useAuth } from "@/lib/auth-context";
 import Navbar from "@/components/Navbar";
 import RegisterModal from "@/components/RegisterModal";
 import { CATEGORIES } from "@/lib/categories";
+import CategoryIcon from "@/components/CategoryIcon";
+import { BookOpen, Coffee, Headphones, Lightbulb, PenLine, Star, Sun } from "lucide-react";
 
 
 export default function HomePage() {
@@ -84,28 +86,28 @@ export default function HomePage() {
         .lp-topics { max-width: 960px; margin-left: auto; margin-right: auto; margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 48px; }
         .lp-topics-h2 { font-family: 'Lora', serif; font-size: clamp(1.4rem, 2.6vw, 1.75rem); font-weight: 600; color: var(--ink); margin: 0; }
         .lp-topics-intro { color: var(--ink-muted); margin: 8px 0 28px; font-size: 0.9375rem; }
-        .lp-topic-grid { display: grid; grid-template-columns: 1fr; gap: 14px; max-width: 880px; margin: 0 auto; align-items: start; text-align: left; }
-        @media (min-width: 560px) { .lp-topic-grid { grid-template-columns: repeat(2, 1fr); } }
-        @media (min-width: 900px) { .lp-topic-grid { grid-template-columns: repeat(3, 1fr); } }
+        .lp-topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 760px; margin: 0 auto; text-align: left; }
+                @media (min-width: 900px) { .lp-topic-grid { grid-template-columns: repeat(3, 1fr); } }
         .lp-topic {
-          display: block;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          min-height: 92px;
           background: var(--white);
           border: 1px solid var(--rule);
-          border-bottom: 3px solid var(--ink);
-          border-radius: 12px;
-          padding: 20px 22px;
+          border-radius: 10px;
+          padding: 16px 16px 18px;
           text-decoration: none;
           color: var(--ink);
           transition: border-color 0.15s, box-shadow 0.15s;
         }
         .lp-topic:hover, .lp-topic:focus-visible {
-          border-color: #2f64c9;
-          box-shadow: 0 0 0 1px #2f64c9;
+          border-color: var(--accent);
+          box-shadow: 0 0 0 1px var(--accent);
           outline: none;
         }
-        .lp-topic-icon { font-size: 1.5rem; line-height: 1; margin-bottom: 14px; display: block; }
-        .lp-topic-title { display: block; font-size: 0.9375rem; font-weight: 600; line-height: 1.35; color: var(--ink); margin-bottom: 4px; }
-        .lp-topic-desc { display: block; font-size: 0.8125rem; line-height: 1.5; color: var(--ink-muted); }
+        .lp-topic-icon { display: block; line-height: 0; }
+        .lp-topic-title { display: block; font-size: 0.9375rem; font-weight: 500; line-height: 1.35; color: var(--ink); }
 
         @media (max-width: 760px) {
           .lp-hero { padding-top: 56px; }
@@ -129,7 +131,7 @@ export default function HomePage() {
         .lp-quotes { display: grid; gap: 20px; }
         @media (min-width: 700px) { .lp-quotes { grid-template-columns: repeat(3, 1fr); } }
         .lp-quote { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; text-align: left; }
-        .lp-quote-stars { color: var(--accent); font-size: 0.8125rem; letter-spacing: 3px; margin-bottom: 14px; }
+        .lp-quote-stars { color: var(--accent); display: flex; gap: 3px; margin-bottom: 14px; }
         .lp-quote-text { font-family: 'Lora', serif; font-size: 1rem; line-height: 1.75; color: var(--ink); margin: 0 0 20px; }
         .lp-quote-who { margin-top: auto; display: flex; align-items: center; gap: 12px; }
         .lp-quote-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--paper-warm); color: var(--accent); font-weight: 600; font-size: 0.9375rem; display: flex; align-items: center; justify-content: center; font-family: 'Lora', serif; flex-shrink: 0; }
@@ -145,16 +147,19 @@ export default function HomePage() {
         .lp-features { display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 12px; overflow: hidden; }
         @media (min-width: 640px) { .lp-features { grid-template-columns: repeat(2, 1fr); } }
         .lp-feature { background: var(--white); padding: 28px; }
-        .lp-feature-icon { font-size: 1.5rem; margin-bottom: 12px; }
+        .lp-feature-icon { color: var(--accent); line-height: 0; margin-bottom: 14px; }
         .lp-feature h3 { font-size: 0.9375rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
         .lp-feature p { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.65; }
 
-        .lp-article { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 28px; margin-bottom: 16px; }
-        .lp-art-meta { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
-        .lp-art-title { font-family: 'Lora', serif; font-size: 1.1rem; font-weight: 600; color: var(--ink); margin-bottom: 4px; line-height: 1.4; }
-        .lp-art-source { font-size: 0.8125rem; color: var(--ink-muted); margin-bottom: 14px; }
-        .lp-art-text { font-family: 'Lora', serif; font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.75; }
-        .lp-art-text a { color: var(--accent); font-weight: 600; text-decoration: none; }
+        .lp-samples { display: grid; gap: 12px; }
+        .lp-sample { display: flex; gap: 16px; align-items: center; background: var(--white); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; text-decoration: none; color: var(--ink); transition: border-color 0.15s; }
+        .lp-sample:hover, .lp-sample:focus-visible { border-color: var(--accent); outline: none; }
+        .lp-sample-img { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--rule); }
+        .lp-sample-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+        .lp-sample-cat { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+        .lp-sample-title { font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+        .lp-sample-desc { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.5; }
+        .lp-sample-meta { font-size: 0.8125rem; color: var(--ink-muted); }
 
         .lp-cta-bottom { text-align: center; padding: 96px 5vw; max-width: 560px; margin: 0 auto; }
         .lp-cta-bottom h2 { font-family: 'Lora', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 600; color: var(--ink); margin-bottom: 16px; line-height: 1.25; }
@@ -203,9 +208,8 @@ export default function HomePage() {
                   className="lp-topic"
                   onClick={handleSignupCta}
                 >
-                  <span className="lp-topic-icon" aria-hidden="true">{cat.emoji}</span>
+                  <span className="lp-topic-icon"><CategoryIcon id={cat.id} size={18} /></span>
                   <span className="lp-topic-title">{cat.label}</span>
-                  <span className="lp-topic-desc">{cat.description}</span>
                 </a>
               ))}
             </div>
@@ -227,21 +231,18 @@ export default function HomePage() {
             <div className="lp-quotes">
               {[
                 {
-                  stars: "★★★★★",
                   text: "I can't wait to see which articles arrive each morning.",
                   name: "Selin",
                   role: "Reads over morning coffee",
                   initial: "S",
                 },
                 {
-                  stars: "★★★★★",
                   text: "I could never finish long articles before. The content chosen for me every day quietly helped me regain my reading habit.",
                   name: "Andy",
                   role: "Daily reader",
                   initial: "D",
                 },
                 {
-                  stars: "★★★★★",
                   text: "No endless feed, no doomscrolling — just the topics I actually chose, curated for me each morning.",
                   name: "Melissa",
                   role: "Pro subscriber",
@@ -249,7 +250,11 @@ export default function HomePage() {
                 },
               ].map((q, i) => (
                 <figure key={i} className="lp-quote">
-                  <div className="lp-quote-stars">{q.stars}</div>
+                  <div className="lp-quote-stars" role="img" aria-label="5 out of 5 stars">
+                    {[0, 1, 2, 3, 4].map((n) => (
+                      <Star key={n} size={14} strokeWidth={1.5} fill="currentColor" aria-hidden="true" />
+                    ))}
+                  </div>
                   <blockquote className="lp-quote-text">“{q.text}”</blockquote>
                   <figcaption className="lp-quote-who">
                     <span className="lp-quote-avatar">{q.initial}</span>
@@ -317,15 +322,15 @@ export default function HomePage() {
           <h2 className="lp-h2">Everything you need to build a reading habit.</h2>
           <div className="lp-features">
             {[
-              { icon: "📰", title: "3 curated articles daily (1 in the free plan)" , body: "Substantive pieces from think-tanks, academic journals, and quality publications. Pro readers follow 3 interests and get an article for each." },
-              { icon: "✉️", title: "Daily email digest", body: "Your article and podcast delivered to your inbox every morning. Clean, readable." },
-              { icon: "💡", title: "Why we picked this for you", body: "Each article comes with a short editorial note — why this piece, why today, why it's worth your time." },
-              { icon: "🎙", title: "2 podcast episodes daily (1 in the free plan)", body: "A carefully selected episode from top podcasts in your interest area — paired with your article every morning." },
-              { icon: "✍️", title: "Cogletta Essays", body: "Weekly long-form essays that turn old ideas toward modern life, from Plato's cave to Rumi's wooden horse. Pro readers get the full archive.", wide: true },
+              { Icon: BookOpen, title: "Daily reading", body: "Discover thoughtful articles from independent writers, respected publications, and leading thinkers, selected around your interests." },
+              { Icon: Headphones, title: "Podcasts worth listening to", body: "Discover meaningful conversations, fresh perspectives, and new ideas, wherever your day takes you." },
+              { Icon: Lightbulb, title: "Why we picked it", body: "A short editorial note explains what makes each article interesting and why it deserves your attention." },
+              { Icon: Coffee, title: "Your morning ritual", body: "Your daily selection, ready every morning in your inbox and dashboard. Read whenever it suits you." },
+              { Icon: Sun, title: "Sunday Supplement", body: "Take a slower Sunday morning with a special selection of fascinating stories, ideas, and discoveries." },
+              { Icon: PenLine, title: "Cogletta Essays", body: "Original essays exploring timeless ideas, modern life, and the questions that make us think differently." },
             ].map(f => (
-              // 5. kart 2 sütunlu grid'de tek kalmasın: tam genişlik
-              <div key={f.title} className="lp-feature" style={"wide" in f && f.wide ? { gridColumn: "1 / -1" } : undefined}>
-                <div className="lp-feature-icon">{f.icon}</div>
+              <div key={f.title} className="lp-feature">
+                <div className="lp-feature-icon"><f.Icon size={22} strokeWidth={1.6} aria-hidden="true" /></div>
                 <h3>{f.title}</h3>
                 <p>{f.body}</p>
               </div>
@@ -364,28 +369,23 @@ export default function HomePage() {
               See full demo page →
             </Link>
           </div>
-            <div className="lp-article">
-              <p className="lp-art-meta">🎨 Arts</p>
-              <h3 className="lp-art-title">Why We Can't Stop Looking at Vermeer</h3>
-              <p className="lp-art-source">The New Yorker · 9 min read</p>
-              <p className="lp-art-text">
-                Four centuries later, Johannes Vermeer's quiet interiors continue to captivate millions. But what exactly makes
-                his paintings feel so modern? This essay explores the subtle psychology of light, attention, and why slowing
-                down in front of a single painting can change the way we see the world.
-                <a href="/register/" onClick={handleSignupCta}>Read full article →</a>
-              </p>
-            </div>
-
-            <div className="lp-article">
-              <p className="lp-art-meta">👗 Fashion</p>
-              <h3 className="lp-art-title">Why Quiet Luxury Took Over Fashion</h3>
-              <p className="lp-art-source">The Business of Fashion · 7 min read</p>
-              <p className="lp-art-text">
-                Logos are fading, craftsmanship is back, and understated elegance has become the industry's biggest statement.
-                Beyond the trend, this piece explains the cultural and economic forces that made "quiet luxury" the defining
-                aesthetic of the decade.
-                <a href="/register/" onClick={handleSignupCta}>Read full article →</a>
-              </p>
+            <div className="lp-samples">
+              {[
+                { cat: "philosophy", label: "Philosophy & Ethics", title: "What makes a good life?", desc: "Exploring how ancient ideas can help us navigate modern life.", minutes: 8, img: "/home/sample-philosophy.jpg" },
+                { cat: "science_environment", label: "Science & Environment", title: "Looking beyond our own world", desc: "What our exploration of the universe reveals about ourselves.", minutes: 12, img: "/home/sample-science.jpg" },
+                { cat: "history", label: "History & Culture", title: "What the past leaves behind", desc: "Discovering the everyday lives of people who lived centuries ago.", minutes: 10, img: "/home/sample-history.jpg" },
+              ].map((a) => (
+                <a key={a.title} href="/register/" className="lp-sample" onClick={handleSignupCta}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={a.img} alt="" width={96} height={96} loading="lazy" decoding="async" className="lp-sample-img" />
+                  <span className="lp-sample-body">
+                    <span className="lp-sample-cat">{a.label}</span>
+                    <span className="lp-sample-title">{a.title}</span>
+                    <span className="lp-sample-desc">{a.desc}</span>
+                    <span className="lp-sample-meta">Illustrative article · {a.minutes} min read</span>
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </div>

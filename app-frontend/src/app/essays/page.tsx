@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import CategoryIcon from "@/components/CategoryIcon";
 import ShareCard from "@/components/ShareCard";
 import EssaysCta from "@/components/essays/EssaysCta";
 import { Archive } from "@/components/essays/EssayRow";
@@ -120,7 +121,7 @@ export default function EssaysPage() {
             <div className={styles.chips}>
               {topics.map((t) => (
                 <Link key={t.id} href={`/essays/tag/${t.id}/`} className={styles.chip}>
-                  <span aria-hidden="true">{t.emoji}</span> {t.label} <span className={styles.chipCount}>{t.count}</span>
+                  <CategoryIcon id={t.id} size={14} /> {t.label} <span className={styles.chipCount}>{t.count}</span>
                 </Link>
               ))}
             </div>

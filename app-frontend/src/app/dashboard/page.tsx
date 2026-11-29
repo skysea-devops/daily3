@@ -8,7 +8,9 @@ import { getDailyArticles, getTrendReport } from "@/lib/api";
 import { useAuth } from "@/lib/auth-context";
 import { RequireAuth } from "@/components/Guards";
 import type { Article, Podcast, SundayPick, SundayIssue } from "@/lib/types";
-import { categoryEmoji, categoryLabel } from "@/lib/categories";
+import { categoryLabel } from "@/lib/categories";
+import CategoryIcon from "@/components/CategoryIcon";
+import { Mic, Sparkles } from "lucide-react";
 
 const UNSPLASH_ACCESS_KEY = "rp-OBp3MMcxOlSCIV6GyPh3DOkX4IgmEGq8XBJQVnvs";
 
@@ -48,7 +50,6 @@ function useUnsplashPhoto(article: Article): UnsplashPhoto | null {
 }
 
 function ArticleCard({ article }: { article: Article }) {
-  const emoji = categoryEmoji(article.category);
   const isFallback = !article.url || article.url === "https://news.ycombinator.com";
   const [playing, setPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -70,7 +71,7 @@ function ArticleCard({ article }: { article: Article }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ flex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-              <span style={{ fontSize: "0.9rem" }}>{emoji}</span>
+              <CategoryIcon id={article.category} size={15} />
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--ink-muted)" }}>
                 {categoryLabel(article.category)}
               </span>
@@ -142,7 +143,7 @@ function PodcastCard({ podcast }: { podcast: Podcast }) {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ flex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
-              <span style={{ fontSize: "0.9rem" }}>🎙</span>
+              <Mic size={15} strokeWidth={1.6} color="var(--accent)" aria-hidden="true" />
               <span style={{ fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--ink-muted)" }}>
                 Podcast · {categoryLabel(podcast.category)}
               </span>
@@ -174,7 +175,9 @@ function PodcastCard({ podcast }: { podcast: Podcast }) {
               borderRadius: 10, padding: "10px 20px", fontSize: "0.875rem",
               fontWeight: 600, textDecoration: "none",
             }}>
-            🎙 Listen →
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+              <Mic size={15} strokeWidth={1.8} aria-hidden="true" /> Listen →
+            </span>
           </a>
         </div>
       </div>
@@ -183,14 +186,15 @@ function PodcastCard({ podcast }: { podcast: Podcast }) {
 }
 
 function PendingCard({ category, type = "article" }: { category: string; type?: "article" | "podcast" }) {
-  const emoji = type === "podcast" ? "🎙" : categoryEmoji(category);
   const label = type === "podcast" ? `Podcast · ${categoryLabel(category)}` : categoryLabel(category);
   return (
     <article style={{ background: "var(--white)", border: "1px dashed var(--rule)", borderRadius: 16, overflow: "hidden", opacity: 0.7 }}>
       <div style={{ height: 80, background: "var(--paper-warm)", animation: "pulse 2s infinite" }} />
       <div style={{ padding: 28 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
-          <span>{emoji}</span>
+          {type === "podcast"
+            ? <Mic size={15} strokeWidth={1.6} color="var(--accent)" aria-hidden="true" />
+            : <CategoryIcon id={category} size={15} />}
           <span style={{ fontSize: "0.75rem", fontWeight: 600, color: "var(--ink-muted)" }}>{label}</span>
         </div>
         <div style={{ height: 16, background: "var(--paper-warm)", borderRadius: 6, marginBottom: 10, width: "75%" }} />
@@ -273,7 +277,9 @@ function SundayCard({ issue }: { issue: SundayIssue }) {
     <div style={{ background: "var(--white)", border: "1px solid var(--rule)", borderRadius: 16, padding: 28 }}>
       <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 4 }}>
         <span style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--accent)" }}>
-          ✦ Sunday
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <Sparkles size={13} strokeWidth={1.8} aria-hidden="true" /> Sunday
+          </span>
         </span>
         <span style={{ fontSize: "0.8125rem", color: "var(--ink-muted)" }}>{issue.weekLabel}</span>
       </div>
@@ -397,7 +403,9 @@ function DashboardContent() {
               background: "var(--paper-warm)", border: "1px solid var(--rule)",
               borderRadius: 12, padding: "16px 20px",
             }}>
-              <p style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--accent)" }}>✦ Curating your content…</p>
+              <p style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--accent)", display: "flex", alignItems: "center", gap: 8 }}>
+                <Sparkles size={16} strokeWidth={1.8} aria-hidden="true" /> Curating your content…
+              </p>
               <p style={{ fontSize: "0.875rem", color: "var(--ink-soft)", marginTop: 4 }}>
                 We're finding the best article and podcast for you. This takes about 30 seconds.
               </p>
