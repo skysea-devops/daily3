@@ -12,8 +12,6 @@ access: pro
 
 Around the beginning of December, social media fills up with the same colorful cards: Spotify Wrapped. Millions of people share their most-played artists, songs, and genres of the year. When we look at our friends' lists, we're not necessarily looking for new music. Admit it, we're doing a little detective work. Did they go through a breakup this year? They must have joined a gym. Seriously, are they still listening to that band from high school?
 
-![Three friends wearing headphones laugh together while looking at a phone.](/essays/what-your-spotify-wrapped-says-about-you/friends-sharing-music.jpg)
-
 But do these summaries really reveal who we are? Imagine handing your entire Spotify listening history to a psychologist who has never met you. Without speaking to you, how accurately could they describe your personality? Let's put Spotify's colorful graphics aside for a moment and see what researchers have found.
 
 ## The Science of Musical Taste
@@ -23,6 +21,8 @@ The idea that someone could tell who you are simply by knowing what you listen t
 The results? Whether you live in Brazil or Japan, some of the relationships between music preferences and personality appear remarkably similar. The researchers used the Big Five personality model: openness to experience, conscientiousness, extraversion, agreeableness, and neuroticism (the tendency to experience negative emotions). To examine musical preferences, they used five dimensions known collectively as the MUSIC model: Mellow, Unpretentious, Sophisticated, Intense, and Contemporary.
 
 The study examined preferences for Western music, and the researchers found relatively modest correlations rather than definitive personality profiles. Still, there's plenty here to make you look at your Wrapped results a little differently.
+
+![Three friends wearing headphones laugh together while looking at a phone.](/essays/what-your-spotify-wrapped-says-about-you/friends-sharing-music.jpg)
 
 <!-- paywall -->
 
