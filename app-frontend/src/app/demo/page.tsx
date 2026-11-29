@@ -2,25 +2,33 @@
 
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import CategoryIcon from "@/components/CategoryIcon";
+import { Headphones } from "lucide-react";
+
+function DemoIcon({ icon, size = 15, color }: { icon: string; size?: number; color?: string }) {
+  return icon === "podcast"
+    ? <Headphones size={size} strokeWidth={1.6} color={color ?? "var(--accent)"} aria-hidden="true" />
+    : <CategoryIcon id={icon} size={size} color={color} />;
+}
 
 // STATİK SNAPSHOT — bilerek constants'tan bağımsız. Demo bir pazarlama anlık
 // görüntüsü; canlı kategoriler değişse bile burası sabit kalır. Gerekirse ELLE güncelle.
-const DEMO_CATEGORIES: { id: string; label: string; emoji: string; description: string; subTopics: string[] }[] = [
-  { id: "technology", label: "Technology & Software", emoji: "💡", description: "AI, engineering, hardware, and the industry around them", subTopics: ["Software & DevOps", "Emerging Tech", "AI & Machine Learning", "Security & Cybersecurity", "Hardware & Semiconductors", "Tech Policy & Society"] },
-  { id: "geopolitics", label: "Geopolitics & Security", emoji: "🌍", description: "Strategy, defence, and how states contend with each other", subTopics: ["World Politics", "Military & Defence", "Europe", "Middle East", "Asia & the Pacific", "Russia & Eurasia"] },
-  { id: "business_economics", label: "Business & Economics", emoji: "📈", description: "Markets, management, and the forces behind them", subTopics: ["Business", "Economics", "Startups & Venture", "Strategy & Leadership", "Markets & Finance", "Future of Work"] },
-  { id: "science_environment", label: "Science, Environment & Agriculture", emoji: "🔬", description: "Research, climate, farming, and the living world", subTopics: ["Science", "Space & Physics", "Biology & Genetics", "Environment", "Climate & Energy", "Nature & Conservation", "Agriculture", "Livestock & Animals", "Plants & Botany"] },
-  { id: "life_work", label: "Life, Work & Wellbeing", emoji: "💛", description: "Focus, habits, relationships, and living well", subTopics: ["Productivity", "Life & Relationships", "Focus & Deep Work", "Habits & Systems", "Career & Life Balance", "Self-Development"] },
-  { id: "culture_style", label: "Culture & Style", emoji: "🎭", description: "Literature, film, art, design, and what we wear", subTopics: ["Arts & Culture", "Fashion & Style", "Literature & Books", "Film & Music", "Menswear", "Womenswear"] },
-  { id: "philosophy", label: "Philosophy & Ethics", emoji: "🧠", description: "Moral thought, political philosophy, and how to think", subTopics: ["Moral Philosophy", "Political Philosophy", "Existentialism", "Applied Ethics", "Philosophy of Mind", "Logic & Epistemology"] },
-  { id: "history", label: "History", emoji: "🏛️", description: "Ancient to modern — events, people, civilisations", subTopics: ["Ancient History", "Medieval", "Modern History", "Military History", "Social History", "Cultural History"] },
-  { id: "health", label: "Health", emoji: "🧬", description: "Medicine, longevity, mental health, public health", subTopics: ["Nutrition & Longevity", "Mental Health", "Neuroscience", "Exercise Science", "Medicine & Research", "Public Health"] },
+const DEMO_CATEGORIES: { id: string; label: string; description: string; subTopics: string[] }[] = [
+  { id: "technology", label: "Technology & Software", description: "AI, engineering, hardware, and the industry around them", subTopics: ["Software & DevOps", "Emerging Tech", "AI & Machine Learning", "Security & Cybersecurity", "Hardware & Semiconductors", "Tech Policy & Society"] },
+  { id: "geopolitics", label: "Geopolitics & Security", description: "Strategy, defence, and how states contend with each other", subTopics: ["World Politics", "Military & Defence", "Europe", "Middle East", "Asia & the Pacific", "Russia & Eurasia"] },
+  { id: "business_economics", label: "Business & Economics", description: "Markets, management, and the forces behind them", subTopics: ["Business", "Economics", "Startups & Venture", "Strategy & Leadership", "Markets & Finance", "Future of Work"] },
+  { id: "science_environment", label: "Science, Environment & Agriculture", description: "Research, climate, farming, and the living world", subTopics: ["Science", "Space & Physics", "Biology & Genetics", "Environment", "Climate & Energy", "Nature & Conservation", "Agriculture", "Livestock & Animals", "Plants & Botany"] },
+  { id: "life_work", label: "Life, Work & Wellbeing", description: "Focus, habits, relationships, and living well", subTopics: ["Productivity", "Life & Relationships", "Focus & Deep Work", "Habits & Systems", "Career & Life Balance", "Self-Development"] },
+  { id: "culture_style", label: "Culture & Style", description: "Literature, film, art, design, and what we wear", subTopics: ["Arts & Culture", "Fashion & Style", "Literature & Books", "Film & Music", "Menswear", "Womenswear"] },
+  { id: "philosophy", label: "Philosophy & Ethics", description: "Moral thought, political philosophy, and how to think", subTopics: ["Moral Philosophy", "Political Philosophy", "Existentialism", "Applied Ethics", "Philosophy of Mind", "Logic & Epistemology"] },
+  { id: "history", label: "History", description: "Ancient to modern — events, people, civilisations", subTopics: ["Ancient History", "Medieval", "Modern History", "Military History", "Social History", "Cultural History"] },
+  { id: "health", label: "Health", description: "Medicine, longevity, mental health, public health", subTopics: ["Nutrition & Longevity", "Mental Health", "Neuroscience", "Exercise Science", "Medicine & Research", "Public Health"] },
 ];
 
 // Statik, gerçekçi örnek kartlar. CANLI ÜRETİM DEĞİL — demo amaçlı sabit veri.
 const SAMPLE_ARTICLES = [
   {
-    emoji: "💛",
+    icon: "life_work",
     category: "Life, Work & Wellbeing",
     title: "How Can We Feel Loved If We Don’t Feel Known?",
     source: "Behavioral Scientist",
@@ -31,7 +39,7 @@ const SAMPLE_ARTICLES = [
       "Explores decades of psychological research and argues that the deepest relationships begin with something surprisingly simple: feeling genuinely known by another person..",
   },
   {
-    emoji: "🔬",
+    icon: "science_environment",
     category: "Science & Environment",
     title: "The Quiet Revolution in How We Map the Brain",
     source: "Quanta Magazine",
@@ -44,7 +52,7 @@ const SAMPLE_ARTICLES = [
 ];
 
 const SAMPLE_PODCAST = {
-  emoji: "🎧",
+  icon: "podcast",
   category: "Technology & Software",
   title: "What Small AI Models Change for Everyone",
   source: "The World Unpacked",
@@ -123,8 +131,8 @@ export default function DemoPage() {
               </div>
               {SAMPLE_ARTICLES.map((a, i) => (
                 <div key={i} style={{ padding: "20px 26px", borderTop: i === 0 ? "none" : "1px solid #f3f4f6" }}>
-                  <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#9ca3af" }}>
-                    {a.emoji} {a.category}
+                  <span style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#9ca3af", display: "inline-flex", alignItems: "center", gap: 6 }}>
+                    <DemoIcon icon={a.icon} size={13} color="#9ca3af" /> {a.category}
                   </span>
                   <h3 style={{ margin: "8px 0 4px", fontSize: "19px", fontWeight: 700, lineHeight: 1.3, color: "#111827" }}>{a.title}</h3>
                   <p style={{ margin: "0", fontSize: "13px", color: "#9ca3af", fontWeight: 500 }}>{a.source} &middot; {a.readingTime}</p>
@@ -191,7 +199,7 @@ export default function DemoPage() {
           {DEMO_CATEGORIES.map((cat) => (
             <div key={cat.id} style={{ background: "var(--white)", border: "1px solid var(--rule)", borderRadius: 14, padding: "18px 18px 16px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                <span style={{ fontSize: "1.1rem" }}>{cat.emoji}</span>
+                <CategoryIcon id={cat.id} size={18} />
                 <span style={{ fontFamily: "'Lora', serif", fontSize: "1.0625rem", fontWeight: 600, color: "var(--ink)" }}>{cat.label}</span>
               </div>
               <p style={{ fontSize: "0.8125rem", color: "var(--ink-muted)", lineHeight: 1.5, marginBottom: 12 }}>{cat.description}</p>
@@ -245,7 +253,7 @@ function DemoCard({ item, kind }: { item: typeof SAMPLE_ARTICLES[number]; kind: 
       <div style={{ padding: 28 }}>
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 14 }}>
-            <span style={{ fontSize: "0.95rem" }}>{item.emoji}</span>
+            <DemoIcon icon={item.icon} />
             <span style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--ink-muted)" }}>
               {kind === "podcast" ? "Podcast" : item.category}
             </span>

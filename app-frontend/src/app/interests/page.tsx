@@ -8,6 +8,8 @@ import { useAuth } from "@/lib/auth-context";
 import { RequireAuth } from "@/components/Guards";
 import { CATEGORIES, SUB_TOPICS } from "@/lib/constants";
 import { isCategoryId, categoryLabel } from "@/lib/categories";
+import CategoryIcon from "@/components/CategoryIcon";
+import { Check, Pencil } from "lucide-react";
 
 // ─── Saat dilimi → gönderim bölgesi ───────────────────────────────────────────
 // Kullanıcının tarayıcı saat dilimini 4 kovadan birine eşler. Backend her bölge
@@ -168,7 +170,7 @@ function SubtopicModal({
                   transition: "all 0.1s",
                 }}
               >
-                {isActive ? "✓ " : ""}{topic}
+                {isActive && <Check size={13} strokeWidth={2.2} aria-hidden="true" style={{ marginRight: 5, verticalAlign: "-2px" }} />}{topic}
               </button>
             );
           })}
@@ -353,7 +355,7 @@ function InterestsForm() {
             background: "#f0fdf4", border: "1px solid #bbf7d0",
             borderRadius: 12, padding: "16px 20px", marginBottom: 28,
           }}>
-            <p style={{ fontSize: "0.9375rem", fontWeight: 600, color: "#166534" }}>✓ Interests saved!</p>
+            <p style={{ fontSize: "0.9375rem", fontWeight: 600, color: "#166534", display: "flex", alignItems: "center", gap: 6 }}><Check size={16} strokeWidth={2.2} aria-hidden="true" /> Interests saved!</p>
             <p style={{ fontSize: "0.875rem", color: "#15803d", marginTop: 4 }}>
               Your new articles will arrive tomorrow. Today's articles are still available.
             </p>
@@ -391,7 +393,7 @@ function InterestsForm() {
                     transition: "all 0.15s",
                   }}
                 >
-                  <span style={{ fontSize: "1.5rem" }}>{cat.emoji}</span>
+                  <CategoryIcon id={cat.id} size={22} color={isSelected ? "var(--white)" : "var(--accent)"} />
                   <p style={{ marginTop: 10, fontWeight: 600, fontSize: "0.9375rem", color: isSelected ? "var(--white)" : "var(--ink)" }}>
                     {cat.label}
                   </p>
@@ -424,7 +426,7 @@ function InterestsForm() {
                         : "Add sub-topics"}
                     </span>
                     {isPro ? (
-                      <span style={{ fontSize: "0.75rem", color: "var(--accent)" }}>✎</span>
+                      <Pencil size={13} strokeWidth={1.8} color="var(--accent)" aria-label="Edit sub-topics" />
                     ) : (
                       <span style={{ fontSize: "0.7rem", background: "var(--accent)", color: "var(--white)", padding: "2px 7px", borderRadius: 10, fontWeight: 700, letterSpacing: "0.05em", flexShrink: 0 }}>
                         PRO
@@ -453,7 +455,7 @@ function InterestsForm() {
               padding: "12px 28px", fontSize: "0.9375rem", fontWeight: 600,
               cursor: "pointer", opacity: (selected.length !== maxTopics || loading || showTomorrow) ? 0.3 : 1,
             }}>
-            {loading ? "Saving..." : saved ? "Saved! ✓" : "Save interests"}
+            {loading ? "Saving..." : saved ? <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>Saved! <Check size={16} strokeWidth={2.2} aria-hidden="true" /></span> : "Save interests"}
           </button>
         </div>
         )}

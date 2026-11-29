@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
+import CategoryIcon from "@/components/CategoryIcon";
 import EssaysCta from "@/components/essays/EssaysCta";
 import { Archive } from "@/components/essays/EssayRow";
 import { archiveGroups, essaysByTag, tagsWithCounts } from "@/lib/essays";
@@ -53,7 +54,7 @@ export default async function TagPage({ params }: Props) {
         </p>
         <p className={styles.eyebrow}>Topic</p>
         <h1 className={styles.h1}>
-          <span aria-hidden="true">{category.emoji}</span> {category.label}
+          <CategoryIcon id={category.id} size={24} style={{ verticalAlign: "-3px", marginRight: 6 }} />{category.label}
         </h1>
         <p className={styles.intro}>{category.description}</p>
         <p className={styles.meta}>
