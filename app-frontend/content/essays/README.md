@@ -58,7 +58,7 @@ Bu satırdan sonrası Pro okurlara açılır.
 | `readingMinutes` | | Yazılmazsa dakikada 225 kelimeden hesaplanır. |
 | `author` | | Boş bırakılırsa Ismail Gokdeniz. |
 
-Dosya adı (slug) küçük harf, rakam ve tire olmalı; `tag`, `series`, `og`, `thumbs` kullanılamaz.
+Dosya adı (slug) küçük harf, rakam ve tire olmalı; `tag`, `series`, `og`, `thumbs`, `cards` kullanılamaz.
 
 ## 3. Erişim: `access` ve paywall işareti
 

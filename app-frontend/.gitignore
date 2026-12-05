@@ -45,5 +45,6 @@ next-env.d.ts
 # essays: üretilen veri (scripts/essays/build.mjs)
 /src/generated/
 /public/essays/thumbs/
+/public/essays/cards/
 # KİLİTLİ deneme bölümleri — asla commit'lenmez, asla out/ altına girmez
 /.essays-private/
