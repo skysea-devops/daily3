@@ -371,7 +371,7 @@ function SettingsContent() {
     if (plan !== "pro") return "Free";
     if (billingStatus !== "ready" || !subscription) return "Cogletta Pro";
     const cycleLabel = subscription.billingCycle === "yearly" ? "Yearly" : "";
-    const price = subscription.billingCycle === "yearly" ? "$48/year" : "";
+    const price = subscription.billingCycle === "yearly" ? "$36/year" : "";
     if (String(subscription.status).toLowerCase() === "past_due") return "Cogletta Pro — Payment past due";
     if (subscription.cancelled) {
       const d = subscription.endsAt ? new Date(subscription.endsAt).toLocaleDateString() : "the end of the period";
@@ -459,11 +459,11 @@ function SettingsContent() {
               description={
                 isTrial
                   ? "Your trial ends automatically. Subscribe to keep choosing your own three topics."
-                  : "Three topics of your choice, 3 articles and 2 podcasts every day, personalized sub-topics and The Sunday Supplement. $48/year."
+                  : "Three topics of your choice, 3 articles and 2 podcasts every day, personalized sub-topics and The Sunday Supplement. $36/year."
               }
             >
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
-                <ActionBtn label={billingBusy ? "Redirecting…" : "Get Pro · $48/year"} onClick={() => handleUpgrade("yearly")} disabled={billingBusy} style="accent" />
+                <ActionBtn label={billingBusy ? "Redirecting…" : "Get Pro · $36/year"} onClick={() => handleUpgrade("yearly")} disabled={billingBusy} style="accent" />
               </div>
             </Row>
           )}

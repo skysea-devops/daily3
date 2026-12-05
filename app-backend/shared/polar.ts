@@ -7,7 +7,7 @@
  * ORTAM:
  *   POLAR_ACCESS_TOKEN_PARAM — token'ı tutan SSM SecureString adı (bkz. polar-secrets.ts)
  *   POLAR_SERVER         — "sandbox" | "production" (varsayılan: sandbox)
- *   POLAR_PRODUCT_ID     — tek ürün: Cogletta Pro yıllık ($48/yıl, trial'sız)
+ *   POLAR_PRODUCT_ID     — tek ürün: Cogletta Pro yıllık ($36/yıl, trial'sız)
  *
  * Kullanıcı eşlemesi: Cognito sub === Polar customer.external_id.
  */
