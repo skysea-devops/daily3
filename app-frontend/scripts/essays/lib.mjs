@@ -218,7 +218,7 @@ export function loadEssayFile(filePath, categoryIds) {
     }
   }
 
-  const access = data.access ?? "pro";
+  const access = data.access ?? "free";
   if (access !== "free" && access !== "pro") {
     throw new EssayError(file, `access must be "free" or "pro" (got "${access}")`);
   }

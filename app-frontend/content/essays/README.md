@@ -18,7 +18,7 @@ coverCredit: "Johannes Vermeer, Woman Reading a Letter (c. 1663). Rijksmuseum, p
 tags: [philosophy, life_work]
 series: "Old Books, New Problems"   # opsiyonel
 seriesPart: 3                       # series varsa zorunlu
-access: pro                         # pro (varsayılan) ya da free
+access: free                        # free (varsayılan) ya da pro
 # readingMinutes: 7                 # opsiyonel; yazılmazsa kelime sayısından hesaplanır
 # author:                           # opsiyonel; yalnızca MİSAFİR yazar için
 #   name: "Jane Doe"
@@ -37,10 +37,6 @@ access: pro                         # pro (varsayılan) ya da free
 - Madde iki
 
 ![Görselin ne gösterdiği (alt metin, zorunlu)](/essays/slow-reading/figure.jpg "Görselin altındaki açıklama")
-
-<!-- paywall -->
-
-Bu satırdan sonrası Pro okurlara açılır.
 ```
 
 ## 2. Alanlar
@@ -54,7 +50,7 @@ Bu satırdan sonrası Pro okurlara açılır.
 | `coverImage` | | Liste sayfasında öne çıkan görsel, arşiv satırındaki küçük görsel (build otomatik küçültür), deneme başında kapak ve paylaşım görseli. Yoksa başlıktan otomatik OG görseli üretilir. |
 | `coverCredit` | Başkasına ait görselde ✔ | Kapağın altında görünür. Kaynağı ve lisansı yaz. Kendi ürettiğin görselde (ör. Canva) boş bırakabilirsin; build yalnızca uyarı verir. |
 | `series` / `seriesPart` | | Aynı seri adındaki denemeler `/essays/series/<seri-adı>/` sayfasında sırayla listelenir. Aynı bölüm numarası iki kez kullanılamaz. |
-| `access` | | `pro` (varsayılan) veya `free`. Aşağıya bak. |
+| `access` | | `free` (varsayılan) veya `pro`. Aşağıya bak. |
 | `readingMinutes` | | Yazılmazsa dakikada 225 kelimeden hesaplanır. |
 | `author` | | Boş bırakılırsa Ismail Gokdeniz. |
 
@@ -62,8 +58,12 @@ Dosya adı (slug) küçük harf, rakam ve tire olmalı; `tag`, `series`, `og`, `
 
 ## 3. Erişim: `access` ve paywall işareti
 
-- **`access: free`** — deneme her zaman tamamen açık. `<!-- paywall -->` işareti kullanılamaz.
-- **`access: pro`** (varsayılan) — yayın tarihinden itibaren **7 gün herkese açık**, sonra Pro'ya kilitlenir.
+Aralık 2026'dan itibaren **tüm denemeler ücretsiz ve üyeliksiz okunur** (`access: free`,
+varsayılan). Her denemenin sonunda misafire ücretsiz üyelik çağrısı çıkar. Aşağıdaki
+`pro` modu ileride gerekirse diye kodda duruyor; şu an hiçbir deneme kullanmıyor.
+
+- **`access: free`** (varsayılan) — deneme her zaman tamamen açık. `<!-- paywall -->` işareti kullanılamaz.
+- **`access: pro`** — yayın tarihinden itibaren **7 gün herkese açık**, sonra Pro'ya kilitlenir.
   - Herkes başlığı, açıklamayı, kapağı ve gövdenin ilk bölümünü görür.
   - Kesim noktası `<!-- paywall -->` işaretidir. İşaret yoksa gövdenin yaklaşık ilk %30'u (paragraf sonunda) gösterilir.
   - İşareti iyi bir yere koy: okuru merak ettiren ama sorunun cevabını vermeyen bir paragrafın sonu.

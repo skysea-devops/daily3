@@ -88,6 +88,7 @@ export default function Navbar() {
                 <Link href="/dashboard" style={navLink}>Dashboard</Link>
                 <Link href="/essays" style={navLink}>Essays</Link>
                 <Link href="/interests" style={navLink}>Interests</Link>
+                <Link href="/support" style={navLink}>Support</Link>
               </div>
 
               {/* Hamburger (yalnizca mobilde gorunur) */}
@@ -118,6 +119,7 @@ export default function Navbar() {
                     <Link href="/dashboard" onClick={() => setNavOpen(false)} style={dropdownItem}>Dashboard</Link>
                     <Link href="/essays" onClick={() => setNavOpen(false)} style={dropdownItem}>Essays</Link>
                     <Link href="/interests" onClick={() => setNavOpen(false)} style={dropdownItem}>Interests</Link>
+                    <Link href="/support" onClick={() => setNavOpen(false)} style={dropdownItem}>Support</Link>
                   </div>
                 )}
               </div>
@@ -206,6 +208,8 @@ export default function Navbar() {
             <>
               {/* Misafir de denemeleri gezebilir; kilitli olanlarda paywall çıkar. */}
               <Link href="/essays" style={navLink}>Essays</Link>
+              {/* Dar ekranda yer yok: misafir menüsünde Support yalnızca masaüstünde. */}
+              <Link href="/support" style={navLink} className="cg-navlinks">Support</Link>
               <Link href="/login" style={navLink}>Sign in</Link>
               <Link href="/register" style={navBtn}>Start reading</Link>
             </>

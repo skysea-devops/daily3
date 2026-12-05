@@ -7,7 +7,7 @@ coverImage: "/essays/why-we-never-stopped-looking-at-the-stars/dunhuang-star-cha
 coverCredit: "Dunhuang Star Chart (detail), unknown artist, c. 700 CE — International Dunhuang Programme / British Library, via Wikimedia Commons (CC0)."
 ogImage: "/essays/why-we-never-stopped-looking-at-the-stars/og.jpg"
 tags: [history, philosophy, science_environment]
-access: pro
+access: free
 ---
 A spacecraft returns from orbit, passes through Earth's atmosphere, and approaches a launch tower in Texas. As it slows, two enormous mechanical arms close around it, catching it in midair. On November 14, 2026, SpaceX achieved this with the upper stage of its Starship rocket for the first time.
 
@@ -36,8 +36,6 @@ Different cultures approached that question through their own beliefs and ways o
 One remarkable record of Chinese astronomy is the Dunhuang Star Atlas, thought to have been made in the second half of the seventh century, during the Tang dynasty. The paper scroll contains thirteen charts showing more than 1,300 stars arranged into 257 groups. What makes it interesting is not only its detail, but also the names and meanings given to those groups.
 
 The sky had counterparts to an imperial palace, advisers, soldiers, markets, and even a palace kitchen. The region around the north celestial pole was associated with the emperor and his court. As the surrounding stars appeared to turn around this region, the arrangement of the sky offered a way to picture order on Earth.
-
-<!-- paywall -->
 
 In Chinese political thought, an emperor's right to rule was associated with the Mandate of Heaven. An unexpected comet or a solar eclipse could therefore be interpreted as more than an astronomical event. It might also be read as a warning to the ruler. The sky was observed, mapped, and given meaning within the same culture.
 
