@@ -475,3 +475,208 @@
     padding: 40px 5vw 72px;
   }
 }
+
+/* ── Essays ana sayfası: görsel ağırlıklı dergi düzeni ─────────────────────
+ * Diğer deneme sayfaları (makale, konu, seri) .page genişliğini kullanmaya
+ * devam eder; yalnızca ana sayfa .pageWide ile genişler. */
+.pageWide {
+  max-width: 1120px;
+}
+
+.masthead {
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--ink);
+}
+.mastTitle {
+  font-family: "Lora", serif;
+  font-weight: 600;
+  font-size: clamp(3rem, 9vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  margin: 0;
+}
+.mastIntro {
+  margin: 18px 0 16px;
+  max-width: 620px;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Mono, büyük harf konu etiketi (kart ve öne çıkan) */
+.cardTag {
+  margin: 0 0 10px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.cardTag a {
+  color: inherit;
+  text-decoration: none;
+}
+.cardTag a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Öne çıkan deneme: tam genişlik görsel, altında büyük başlık */
+.lead {
+  margin-top: 36px;
+  display: grid;
+  gap: 24px;
+}
+.leadFigure {
+  margin: 0;
+}
+.leadImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+.leadBody {
+  max-width: 820px;
+}
+.leadTitle {
+  margin: 0 0 14px;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.leadTitle a {
+  color: inherit;
+  text-decoration: none;
+}
+.leadTitle a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.leadDesc {
+  margin: 0 0 14px;
+  font-family: "Lora", serif;
+  font-size: clamp(1.0625rem, 2vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* Konu çubuğu: mobilde yatay kaydırma */
+.topicBar {
+  display: flex;
+  gap: 8px;
+  margin-top: 44px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.topicBar::-webkit-scrollbar {
+  display: none;
+}
+.topicBar .chip {
+  flex-shrink: 0;
+}
+
+/* Kart ızgarası */
+.cardGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px 28px;
+}
+@media (min-width: 640px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .cardGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.card {
+  position: relative;
+}
+.cardMedia {
+  aspect-ratio: 3 / 2;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--paper-warm);
+  margin-bottom: 16px;
+}
+.cardMedia img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+.card:hover .cardMedia img {
+  transform: scale(1.03);
+}
+.cardMediaEmpty {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cardTitle {
+  margin: 0 0 10px;
+  font-size: clamp(1.375rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+/* Tüm kartı tıklanabilir yapar */
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.card:hover .cardLink {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.cardLink:focus-visible {
+  outline: none;
+}
+.cardLink:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+.cardByline {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  /* Telefonda görseller kenardan kenara (Psyche gibi) */
+  .pageWide .leadFigure,
+  .pageWide .cardMedia {
+    margin-left: -5vw;
+    margin-right: -5vw;
+    border-radius: 0;
+  }
+  .pageWide .leadImg {
+    border-radius: 0;
+  }
+  .pageWide .credit {
+    padding: 0 5vw;
+  }
+}
