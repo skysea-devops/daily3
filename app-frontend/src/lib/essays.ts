@@ -42,6 +42,8 @@ export interface Essay {
   coverCredit?: string;
   /** Arşiv satırı için küçük görsel (build üretir; kapak yoksa tanımsız). */
   thumbImage?: string;
+  /** Essays ana sayfasındaki büyük kart görseli (3:2, build üretir). */
+  cardImage?: string;
   /** Opsiyonel sosyal paylaşım görseli (1200×630); yoksa kapak, o da yoksa üretilen PNG. */
   ogImage?: string;
   /** Kapak gövdede de kullanılıyor mu (öyleyse deneme sayfasında üstte gösterilmez). */
