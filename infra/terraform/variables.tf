@@ -119,7 +119,7 @@ variable "polar_webhook_secret" {
 }
 
 variable "polar_product_id" {
-  description = "Polar ürün ID'si — Cogletta Pro, yalnızca yıllık ($48/yıl, trial'sız)"
+  description = "Polar ürün ID'si — Cogletta Pro, yalnızca yıllık ($36/yıl, trial'sız)"
   type        = string
   default     = ""
 }

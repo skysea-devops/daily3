@@ -118,7 +118,7 @@ function buildWelcomeHtml(email: string, trialGranted: boolean): string {
                     <p style="margin:0 0 12px 0;font-size:16px;font-weight:700;color:#111827;">Your first ${TRIAL_DAYS} days of Pro are on us.</p>
                     <p style="margin:0 0 12px 0;font-size:14px;line-height:1.6;color:#374151;">Until then you get the full ${APP_NAME} experience:</p>
                     ${bulletList(PRO_ITEMS).replace("margin-bottom:28px;", "margin-bottom:12px;")}
-                    <p style="margin:0;font-size:13px;line-height:1.6;color:#6b7280;">When the ${TRIAL_DAYS} days are over, you simply continue on ${APP_NAME} Free. No payment, no automatic charges. Keep Pro any time for $48 a year.</p>
+                    <p style="margin:0;font-size:13px;line-height:1.6;color:#6b7280;">When the ${TRIAL_DAYS} days are over, you simply continue on ${APP_NAME} Free. No payment, no automatic charges. Keep Pro any time for $36 a year.</p>
                   </td>
                 </tr>
               </table>`
@@ -196,7 +196,7 @@ ${trialGranted
   ? `
 A WELCOME GIFT: YOUR FIRST ${TRIAL_DAYS} DAYS OF PRO ARE ON US
 ${list(PRO_ITEMS)}
-When the ${TRIAL_DAYS} days are over, you simply continue on ${APP_NAME} Free. No payment, no automatic charges. Keep Pro any time for $48 a year.
+When the ${TRIAL_DAYS} days are over, you simply continue on ${APP_NAME} Free. No payment, no automatic charges. Keep Pro any time for $36 a year.
 `
   : ""}
 WHAT YOUR FREE MEMBERSHIP INCLUDES
