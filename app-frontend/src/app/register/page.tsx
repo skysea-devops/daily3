@@ -322,7 +322,7 @@ function GuestFreeCard({ onStart }: { onStart: () => void }) {
 
 const cardFootNote: React.CSSProperties = {
   marginTop: 12,
-  minHeight: "2.6em",
+  minHeight: "3em",
   textAlign: "center",
   fontSize: "0.8125rem",
   color: "var(--ink-soft)",
