@@ -533,10 +533,10 @@ export default function RegisterPage() {
             ) : (
               <>
                 <span>
-                  <span style={price}>$48</span>
+                  <span style={price}>$36</span>
                   <span style={{ fontSize: "0.875rem", color: "var(--ink-muted)", marginLeft: 6 }}>/ year</span>
                 </span>
-                <p style={priceNote}>$4/month, billed yearly.</p>
+                <p style={priceNote}>$3/month, billed yearly.</p>
               </>
             )}
 

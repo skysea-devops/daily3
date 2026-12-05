@@ -61,7 +61,7 @@ function CheckoutCompleteContent() {
   }, []);
 
   const planWord = "yearly";
-  const planPrice = "$48/year";
+  const planPrice = "$36/year";
   const [attempt, setAttempt] = useState(0);
   const [timedOut, setTimedOut] = useState(false);
   const [error, setError] = useState("");

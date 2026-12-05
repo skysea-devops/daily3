@@ -5,7 +5,7 @@
 # Lemon Squeezy Ekim 2026'da hesabı kapattı; yerine Polar geldi.
 #
 # KURULUM SIRASI (her ortam için; önce dev + Polar sandbox):
-#   1. Polar'da (sandbox/production) TEK ürün: Cogletta Pro, yıllık $48, TRIAL'SIZ.
+#   1. Polar'da (sandbox/production) TEK ürün: Cogletta Pro, yıllık $36, TRIAL'SIZ.
 #      Product ID → <env>.tfvars → polar_product_id
 #   2. Organization Access Token üret → GitHub secret POLAR_ACCESS_TOKEN
 #      (ilk apply'da SSM'e yazılır; sonrası için aşağıdaki "Rotasyon" notu)
