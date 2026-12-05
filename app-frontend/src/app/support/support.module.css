@@ -1,0 +1,138 @@
+/* src/app/support/support.module.css */
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 5vw 96px;
+}
+
+.panel {
+  background: var(--paper-warm);
+  border-radius: 16px;
+  padding: 36px 16px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.title {
+  margin: 14px 0 10px;
+  font-size: clamp(1.5rem, 3.6vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0 auto 28px;
+  max-width: 560px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--accent);
+}
+
+.tiers {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+
+.tier {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 16px 14px;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.tier:hover,
+.tier:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  outline: none;
+}
+.tierName {
+  font-size: 0.9375rem;
+  color: var(--accent);
+}
+.tierPrice {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.tierPerk {
+  font-size: 0.875rem;
+  color: var(--ink);
+}
+.tierNote {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.custom {
+  width: 100%;
+  margin-top: 10px;
+  padding: 14px;
+  background: var(--white);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  color: var(--accent);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+.custom:hover,
+.custom:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.cta {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--ink);
+  color: var(--white);
+  border-radius: 10px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cta:hover {
+  opacity: 0.9;
+}
+
+.small {
+  margin: 12px 0 0;
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
+
+.why {
+  margin-top: 48px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+.why p {
+  margin: 0 0 16px;
+}
+.whyTitle {
+  font-family: "Lora", serif;
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 14px;
+}
+.tagline {
+  margin-top: 28px !important;
+  font-weight: 600;
+  color: var(--ink) !important;
+}
