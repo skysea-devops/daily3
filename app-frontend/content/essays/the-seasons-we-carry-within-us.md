@@ -6,7 +6,7 @@ coverImage: "/essays/the-seasons-we-carry-within-us/cover.jpg"
 coverCredit: "Lake Biwa in Four Seasons, Nukina Kaioku, 1834 — The Metropolitan Museum of Art, Public Domain (CC0)."
 ogImage: "/essays/the-seasons-we-carry-within-us/og.jpg"
 tags: [life_work, philosophy]
-access: pro
+access: free
 ---
 ## The Autumn Outside My Window
 
@@ -79,8 +79,6 @@ Sometimes we take small steps without knowing where they will lead. We look for 
 We may not recognize these efforts as the beginning of anything significant.
 
 But perhaps the first signs of spring are already there.
-
-<!-- paywall -->
 
 ## The Quiet Return of Spring
 

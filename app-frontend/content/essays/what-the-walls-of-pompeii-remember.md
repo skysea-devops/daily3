@@ -5,7 +5,7 @@ date: "2026-10-25"
 coverImage: "/essays/what-the-walls-of-pompeii-remember/vesuvius-and-pompeii-duncanson.jpg"
 coverCredit: "Vesuvius and Pompeii, Robert S. Duncanson, 1870 — Smithsonian American Art Museum (CC0)"
 tags: [history]
-access: pro
+access: free
 ---
 What comes to mind when we think of Pompeii? Perhaps the dark cloud rising above Mount Vesuvius, the people caught in the eruption, or the silence of a city buried beneath volcanic ash.
 
@@ -46,8 +46,6 @@ A gladiator named Celadus was praised in an inscription as suspirium puellarum�
 We cannot tell whether the words came from admirers or were written to build his reputation. Either way, someone thought his appeal was worth recording.
 
 ![Roman fresco showing Cupid and Psyche, from Pompeii.](/essays/what-the-walls-of-pompeii-remember/amor-and-psyche.jpg "Cupid and Psyche in a Roman fresco from Pompeii, reflecting the place of love and romance in ancient art. Amor and Psyche, Unknown Roman Artist, AD 60–79 — Wikimedia Commons. Public Domain.")
-
-<!-- paywall -->
 
 ## Gossip, Mockery, and Everyday Complaints
 

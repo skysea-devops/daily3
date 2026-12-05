@@ -5,7 +5,7 @@ date: "2026-08-31"
 readingMinutes: 8
 coverImage: "/essays/mevlanaTahtaAt/mavlanaTahtaAtMetaforu.jpg"
 tags: [philosophy]
-access: pro
+access: free
 ---
 In the Masnavi, the masterpiece of Mevlana Jalal al-Din Rumi, there is a powerful metaphor about the relationship between human beings and knowledge: children riding wooden horses.
 

@@ -6,7 +6,7 @@ readingMinutes: 6
 coverImage: "/essays/we-built-it-but-do-we-know-where-it-leads/cover.jpg"
 coverCredit: "Illustration: Ismail Gokdeniz"
 tags: [technology, philosophy]
-access: pro
+access: free
 ---
 In Chapter IV of H. G. Wells's 1904 novel The Food of the Gods and How It Came to Earth, the chemist Mr Bensington hesitates over the unpredictable future effects of a discovery he has helped bring about. Turning to his colleague Cossar, he asks:
 
@@ -31,8 +31,6 @@ Even imagining the possible benefits of this Food is extraordinary. Chickens and
 Yet the two scientists remain focused on the experiment itself: the growth curves, the substance they have developed, and the evidence that it works.
 
 What Bensington and Redwood cannot know is what will happen when their discovery leaves the conditions in which it was tested and enters the ordinary world, where habits, mistakes, ambitions, and fears shape human behaviour. Their success in the laboratory tells them far less about that world than they had hoped.
-
-<!-- paywall -->
 
 ## Is Uncertainty a Reason to Stop?
 
