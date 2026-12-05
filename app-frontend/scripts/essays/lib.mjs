@@ -178,7 +178,7 @@ export function previewLength(blocks, paywallIndex, file) {
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 /** /essays/<bu>/ altında başka sayfalar var: deneme slug'ı olamaz. */
-const RESERVED_SLUGS = new Set(["tag", "series", "og", "thumbs"]);
+const RESERVED_SLUGS = new Set(["tag", "series", "og", "thumbs", "cards"]);
 
 function req(data, key, file) {
   const value = data[key];

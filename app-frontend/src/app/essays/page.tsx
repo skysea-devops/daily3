@@ -1,6 +1,10 @@
 // src/app/essays/page.tsx
-// Deneme yayınının ana sayfası (statik). Sıra: öne çıkan en yeni deneme →
-// konuya göre gezinme → seriler → yıl/ay arşivi → kayıt kutusu.
+// Deneme yayınının ana sayfası (statik), görsel ağırlıklı dergi düzeni.
+// Sıra: başlık → öne çıkan en yeni deneme (büyük görsel) → konular →
+// son denemeler (kart ızgarası) → seriler → yıl/ay arşivi → kayıt kutusu.
+
+/** Izgarada öne çıkanın ardından gösterilen deneme sayısı; tamamı arşivde. */
+const LATEST_COUNT = 6;
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -9,6 +13,7 @@ import CategoryIcon from "@/components/CategoryIcon";
 import ShareCard from "@/components/ShareCard";
 import EssaysCta from "@/components/essays/EssaysCta";
 import { Archive } from "@/components/essays/EssayRow";
+import EssayCard from "@/components/essays/EssayCard";
 import {
   ESSAYS,
   allSeries,
@@ -50,19 +55,18 @@ function RssIcon() {
 
 export default function EssaysPage() {
   const [featured] = ESSAYS;
+  const rest = ESSAYS.slice(1, 1 + LATEST_COUNT);
   const topics = tagsWithCounts();
   const series = allSeries();
 
   return (
     <>
       <Navbar />
-      <main className={styles.page}>
-        <div className={styles.head}>
-          <div>
-            <p className={styles.eyebrow}>Cogletta Essays</p>
-            <h1 className={styles.h1}>Essays</h1>
-            <p className={styles.intro}>{DESCRIPTION}</p>
-          </div>
+      <main className={`${styles.page} ${styles.pageWide}`}>
+        <header className={styles.masthead}>
+          <p className={styles.eyebrow}>Cogletta Essays</p>
+          <h1 className={styles.mastTitle}>Essays</h1>
+          <p className={styles.mastIntro}>{DESCRIPTION}</p>
           <div className={styles.headMeta}>
             <span>
               {ESSAYS.length} {ESSAYS.length === 1 ? "essay" : "essays"}
@@ -72,57 +76,67 @@ export default function EssaysPage() {
               RSS
             </a>
           </div>
-        </div>
+        </header>
 
         {featured && (
-          <article className={`${styles.featured} ${featured.coverImage ? "" : styles.featuredNoCover}`}>
+          <article className={styles.lead}>
             {featured.coverImage && (
-              <figure style={{ margin: 0 }}>
-                <Link href={`/essays/${featured.slug}/`}>
+              <figure className={styles.leadFigure}>
+                <Link href={`/essays/${featured.slug}/`} tabIndex={-1} aria-hidden="true">
+                  {/* Kapak kendi oranında, kırpılmadan gösterilir. */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className={styles.cover} src={featured.coverImage} alt="" />
+                  <img className={styles.leadImg} src={featured.coverImage} alt="" />
                 </Link>
                 {featured.coverCredit && <figcaption className={styles.credit}>{featured.coverCredit}</figcaption>}
               </figure>
             )}
-            <div>
-              <div className={styles.kicker}>
-                {featured.tags.map((t) => (
-                  <Link key={t} href={`/essays/tag/${t}/`} className={styles.tag}>
-                    {tagLabel(t)}
-                  </Link>
+            <div className={styles.leadBody}>
+              <p className={styles.cardTag}>
+                {featured.tags.map((t, i) => (
+                  <span key={t}>
+                    {i > 0 && <span aria-hidden="true"> · </span>}
+                    <Link href={`/essays/tag/${t}/`}>{tagLabel(t)}</Link>
+                  </span>
                 ))}
                 {featured.seriesSlug && (
-                  <Link href={`/essays/series/${featured.seriesSlug}/`} className={styles.seriesTag}>
-                    {featured.series} · Part {featured.seriesPart}
-                  </Link>
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    <Link href={`/essays/series/${featured.seriesSlug}/`}>
+                      {featured.series}, Part {featured.seriesPart}
+                    </Link>
+                  </>
                 )}
-              </div>
-              <h2 className={styles.featuredTitle}>
+              </p>
+              <h2 className={styles.leadTitle}>
                 <Link href={`/essays/${featured.slug}/`}>{featured.title}</Link>
               </h2>
-              <p className={styles.desc}>{featured.description}</p>
-              <p className={styles.meta}>
-                <time dateTime={featured.date}>{formatDate(featured.date)}</time> · {featured.readingMinutes} min read ·{" "}
-                {essayAuthor(featured).name}
+              <p className={styles.leadDesc}>{featured.description}</p>
+              <p className={styles.cardByline}>
+                by {essayAuthor(featured).name} · <time dateTime={featured.date}>{formatDate(featured.date)}</time> ·{" "}
+                {featured.readingMinutes} min read
               </p>
-              <Link href={`/essays/${featured.slug}/`} className={styles.read}>
-                Read essay →
-              </Link>
             </div>
           </article>
         )}
 
         {topics.length > 0 && (
-          <section className={styles.section} aria-labelledby="topics-label">
-            <p className={styles.label} id="topics-label">
-              Browse by topic
+          <nav className={styles.topicBar} aria-label="Browse by topic">
+            {topics.map((t) => (
+              <Link key={t.id} href={`/essays/tag/${t.id}/`} className={styles.chip}>
+                <CategoryIcon id={t.id} size={14} /> {t.label} <span className={styles.chipCount}>{t.count}</span>
+              </Link>
+            ))}
+          </nav>
+        )}
+
+        {rest.length > 0 && (
+          <section className={styles.section} aria-labelledby="latest-label">
+            <p className={styles.label} id="latest-label">
+              Latest essays
             </p>
-            <div className={styles.chips}>
-              {topics.map((t) => (
-                <Link key={t.id} href={`/essays/tag/${t.id}/`} className={styles.chip}>
-                  <CategoryIcon id={t.id} size={14} /> {t.label} <span className={styles.chipCount}>{t.count}</span>
-                </Link>
+            <div className={styles.cardGrid}>
+              {rest.map((e) => (
+                <EssayCard key={e.slug} essay={e} />
               ))}
             </div>
           </section>
