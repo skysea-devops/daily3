@@ -6,7 +6,7 @@ readingMinutes: 7
 coverImage: "/essays/how-halloween-crossed-the-atlantic/halloween-burns.jpg"
 coverCredit: "Halloween (illustration for Robert Burns), John Masey Wright and Edward Scriven, c. 1841 — Wikimedia Commons, Public Domain"
 tags: [history]
-access: pro
+access: free
 ---
 When we think of Halloween today, we tend to picture round, grinning orange pumpkins. The Ghost Turnip at the National Museum of Ireland offers a very different face. Its hollow eyes, twisted mouth and uneven teeth are more unsettling than cheerful. The object on display is a painted plaster model, made by museum artist Eileen Barnes to preserve the appearance of a lantern once carved from a turnip. In 1943, a schoolteacher from County Donegal, Rois Ní Braonáin, brought the tradition to the museum's attention, explaining that such lanterns had been familiar in her area around 1900.
 
@@ -39,8 +39,6 @@ The larger change came through immigration, especially during the nineteenth cen
 For many Irish families, the journey was not simply a search for new opportunities. The Great Famine, beginning in 1845, brought widespread hunger, death and displacement. Large numbers left Ireland in the following years, many travelling to the United States and Canada. What they carried was not limited to the possessions they could pack. Festivals, songs and familiar household customs remained part of life even after they had left home.
 
 ![A crowd of emigrants with baskets and bundles waiting on the quay at Queenstown, Ireland, with ships behind them.](/essays/how-halloween-crossed-the-atlantic/emigrants-leaving-queenstown.jpg "Emigrants leaving Queenstown for New York, Harper's Weekly, 26 September 1874 — Library of Congress. Public Domain.")
-
-<!-- paywall -->
 
 These practices did not remain confined to immigrant families. Neighbours encountered them, communities adopted them, and different customs began to mix. Halloween was becoming familiar in places where it had once been a relatively minor occasion.
 

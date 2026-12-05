@@ -5,7 +5,7 @@ date: "2026-08-30"
 readingMinutes: 6
 coverImage: "/essays/platonCave/platonCave2.jpg"
 tags: [philosophy, technology]
-access: pro
+access: free
 ---
 Sometimes, while scrolling through social media, I find myself wondering how much of what I am seeing actually represents the world outside my screen.
 
