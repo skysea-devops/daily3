@@ -2,7 +2,7 @@
 title: "The Life We Keep Postponing"
 description: "On the value of ordinary days, the passing of time, and how to look forward to a better life without overlooking the one we already have."
 date: "2026-12-06"
-readingMinutes: 8
+readingMinutes: 7
 coverImage: "/essays/the-life-we-keep-postponing/cover.jpg"
 coverCredit: "Between the days we have and the ones we imagine."
 ogImage: "/essays/the-life-we-keep-postponing/og.jpg"
@@ -29,37 +29,21 @@ Yet a year in which nothing particularly remarkable happened may have been rich 
 
 ![A woman at a sunlit table smiles at her phone beside a cup of coffee, a stack of books and an open bag.](/essays/the-life-we-keep-postponing/ordinary-days.jpg "Small moments, rediscovered later.")
 
-We are not always good at anticipating how much pleasure we will take in rediscovering ordinary experiences. In experiments on the value of revisiting everyday moments, people tended to underestimate how much they would enjoy returning to records of mundane events. This tendency was particularly noticeable when compared with their expectations about more unusual experiences. Some things that scarcely seemed worth recording at the time turned out to be surprisingly interesting to revisit.
+Looking back at the past through this lens does not mean trying to make it look better than it was or ignoring the difficulties we went through. Naturally, everyone’s past includes wrong decisions, exhausting periods, losses, and regrets. Dismissing these experiences is neither realistic nor healthy. What matters is acknowledging those difficult times while also being able to see the good moments, the connections we built, and the simple satisfactions of everyday life that existed alongside them.
 
-This does not mean that every ordinary day holds a happy memory or that the difficulties of the past should be overlooked. There are periods in people's lives that they have good reason not to want to revisit. But even an otherwise difficult year may have contained moments of affection, amusement or companionship that are easily forgotten when we judge the year as a whole.
-
-Much of what made those days meaningful had little to do with the goals we had set for ourselves. And yet, when we think back on those years, it can feel as though they went by almost without our noticing.
-
-## Where Did the Time Go?
-
-A Tuesday afternoon can seem to last forever, while an entire season appears to pass in no time at all. The difference is partly a matter of how we experience time and how we remember it.
-
-![A woman pauses on a tree-lined city street in warm afternoon light, looking up, as people walk and cycle past.](/essays/the-life-we-keep-postponing/where-did-the-time-go.jpg "An ordinary afternoon, noticed.")
-
-When we look back on a period of our lives, we rely on what we can recall about it. Days that resemble one another may leave fewer distinct memories than days filled with unfamiliar experiences. In studies of routine and time perception, repeated activities were sometimes judged to have taken less time when people estimated their duration afterwards. The way time felt while those activities were taking place could be quite different. A period that seems short in memory need not have been short on experience or meaning.
-
-There is also the question of what occupies our attention during those days. In Four Thousand Weeks, the British writer Oliver Burkeman reminds us that a life of eighty years amounts to roughly four thousand weeks. He examines our efforts to gain control over this finite amount of time by becoming more efficient, filling spare moments with useful activities and trying to get everything done.
-
-The expectation is that once our inbox is empty or our list of tasks is finished, we will finally be able to relax. But getting through our work more quickly can simply leave room for more work. There is always another task we could complete, another skill we could acquire or another way in which we could make better use of our time.
-
-A walk with a friend, reading a book without taking notes or simply looking out of the window may begin to seem less worthwhile because these activities produce no measurable result.
-
-Routines themselves are not the problem. Much of life consists of familiar activities, and their regularity can be a source of comfort. Trying to turn every day into a memorable adventure, or expecting to feel happy all the time, would create another exhausting set of demands. There is room in an ordinary day for experiences that need no further purpose, even when there are things left to do.
+Because we often focus only on what was lacking and the goals we failed to reach, we easily devalue our ordinary years. Yet a period of life does not have to be flawless—or look like a major success story from the outside—to be meaningful. Even if we labeled those days merely as preparation for a better life or a temporary waiting period, the sum of those ordinary days was already life itself.
 
 ## The Future We Imagine
 
 Wanting to learn a new skill, take better care of our bodies, deepen our relationships, create, travel, or look at the world through a different window... Making plans for the future and desiring change do not have to be an escape from the present moment. On the contrary, dreaming is the most natural expression of vitality and curiosity toward life. If we were to give up all our goals in the name of "living in the moment," we would dry up one of the most creative veins of the human spirit.
 
+![A woman pauses on a tree-lined city street in warm afternoon light, looking up, as people walk and cycle past.](/essays/the-life-we-keep-postponing/looking-ahead.jpg "Curious about what lies ahead.")
+
 When our imagination pictures the future, it struggles to fill in the details and often focuses on a single major event. We think, "If I get that job," "If I move to that city," "If I pay off my debts," the rest of my life will reach a completely different level of happiness. Yet when we achieve that goal, after the initial joy, the ordinary rhythm of everyday life sets back in; happiness does not turn out to be as lasting or transformative as we expected.
 
 People not only overestimate the happiness impact of positive events; they also seriously underestimate their ability to adapt to negative circumstances, setbacks, and disrupted plans. Our mind possesses a powerful "psychological immune system" that helps us generate new meaning in the face of hardship and restore our balance. In other words, the future may neither be as flawless as we imagine nor as fragile as we fear.
 
-This awareness clearly shows why tying our future happiness to the realization of a single grand goal is dangerous. If we place peace and meaning solely beyond the finish line, we will constantly feel incomplete and inadequate along the way; moreover, even when we cross that line, we will not find the ultimate fulfillment we were searching for. Yet wanting change does not require us to view our current life as worthless. 
+This awareness clearly shows why tying our future happiness to the realization of a single grand goal is dangerous. If we place peace and meaning solely beyond the finish line, we will constantly feel incomplete and inadequate along the way; moreover, even when we cross that line, we will not find the ultimate fulfillment we were searching for. Yet wanting change does not require us to view our current life as worthless.
 
 We can want to grow, learn, and move forward not because we are at odds with ourselves and our present, but because we are curious about the possibilities life has to offer. When goals stop being a prerequisite for happiness and become a compass guiding the direction of our lives, looking to the future turns from a source of pressure into a refreshing invitation.
 
