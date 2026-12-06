@@ -59,7 +59,7 @@ export default function SupportPage() {
           <h2 className={styles.whyTitle}>Why support Cogletta?</h2>
           <p>
             Cogletta is an independent, reader-supported project. Every morning it brings thoughtful articles and
-            podcasts to its readers, and every week a new essay that anyone can read for free.
+            podcasts to its readers.
           </p>
           <p>
             Patron support funds what keeps that going: finding new readers, improving the daily selection, and
