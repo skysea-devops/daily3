@@ -61,6 +61,8 @@ But our imagination makes a small mistake when picturing the future: it attaches
 
 Yet once we reach that goal, the familiar rhythm of everyday life returns after the initial excitement.
 
+And by then, we will probably have new ambitions, new responsibilities and new reasons to believe that life will be better once something else falls into place. The future we are dreaming of today will eventually become another ordinary present, with its own hopes, worries and unfinished plans.
+
 What's more, we not only overestimate the impact of positive events but also underestimate our ability to adapt to setbacks. Our minds have a remarkable “psychological immune system”. In the face of difficulties, we find new meaning and regain our sense of balance.
 
 The future, then, will neither be as perfect as we imagine nor as fragile as we fear.
@@ -85,7 +87,7 @@ There is pleasure in imagining what those plans might bring, just as there is pl
 
 Because real life is not some distant reward awaiting us when everything finally falls into place. It is this very story, unfolding before us right now, with all its imperfections and possibilities.
 
-## Sources and Further Reading
+## Sources
 
 - Seneca. On the Shortness of Life, Chapters III and IX. Translated by Aubrey Stewart, 1889. Public-domain translation.
 - Zhang, Ting; Kim, Tami; Brooks, Alison Wood; Gino, Francesca; and Norton, Michael I. (2014). “A ‘Present’ for the Future: The Unexpected Value of Rediscovery.” Psychological Science, 25(10), 1851–1860.
