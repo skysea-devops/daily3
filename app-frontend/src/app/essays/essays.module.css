@@ -363,6 +363,19 @@
   gap: 20px;
   flex-wrap: wrap;
 }
+.ctaEssay {
+  margin-top: 56px;
+}
+.ctaAction {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.ctaNote {
+  font-size: 0.8125rem;
+  color: var(--ink-muted);
+}
 .ctaText {
   margin: 0;
   max-width: 520px;

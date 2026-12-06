@@ -9,9 +9,28 @@ import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
 import styles from "@/app/essays/essays.module.css";
 
-export default function EssaysCta({ topicLabel }: { topicLabel?: string }) {
+export default function EssaysCta({ topicLabel, variant }: { topicLabel?: string; variant?: "essay" }) {
   const { user, loading } = useAuth();
   const signedIn = !loading && Boolean(user);
+
+  // Her denemenin sonunda: denemeler herkese açık, kayıt çağrısı burada.
+  if (variant === "essay") {
+    if (signedIn) return null;
+    return (
+      <div className={`${styles.cta} ${styles.ctaEssay}`}>
+        <p className={styles.ctaText}>
+          <strong>Curiosity doesn’t have to end here.</strong>
+          Discover thoughtful articles and fresh perspectives every morning with Cogletta.
+        </p>
+        <div className={styles.ctaAction}>
+          <Link href="/register/" className={styles.btn}>
+            Start reading for free →
+          </Link>
+          <span className={styles.ctaNote}>No credit card. Just curiosity.</span>
+        </div>
+      </div>
+    );
+  }
 
   if (topicLabel) {
     return (
@@ -32,7 +51,7 @@ export default function EssaysCta({ topicLabel }: { topicLabel?: string }) {
     <div className={styles.cta}>
       <p className={styles.ctaText}>
         <strong>{signedIn ? "Your daily picks are waiting." : "Read more of what interests you."}</strong>
-        Cogletta delivers three curated articles and two podcast episodes on your interests, every morning.
+        Cogletta brings you thoughtful articles and podcasts on the topics you care about, every morning.
       </p>
       <Link href={signedIn ? "/dashboard/" : "/register/"} className={styles.btn}>
         {signedIn ? "Go to your dashboard →" : "Start reading for free →"}

@@ -6,7 +6,7 @@ readingMinutes: 6
 coverImage: "/essays/what-your-spotify-wrapped-says-about-you/cover.jpg"
 ogImage: "/essays/what-your-spotify-wrapped-says-about-you/og.jpg"
 tags: [culture_style, science_environment]
-access: pro
+access: free
 ---
 ## It's That Time of the Year Again
 
@@ -21,8 +21,6 @@ The idea that someone could tell who you are simply by knowing what you listen t
 The results? Whether you live in Brazil or Japan, some of the relationships between music preferences and personality appear remarkably similar. The researchers used the Big Five personality model: openness to experience, conscientiousness, extraversion, agreeableness, and neuroticism (the tendency to experience negative emotions). To examine musical preferences, they used five dimensions known collectively as the MUSIC model: Mellow, Unpretentious, Sophisticated, Intense, and Contemporary.
 
 ![Three friends wearing headphones laugh together while looking at a phone.](/essays/what-your-spotify-wrapped-says-about-you/friends-sharing-music.jpg)
-
-<!-- paywall -->
 
 ## What Your Favorite Music Says About You
 

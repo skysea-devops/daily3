@@ -149,7 +149,7 @@ export interface CreateCheckoutResult {
 
 export type CheckoutError = Error & { code?: string; status?: number };
 
-/** Tek plan: Cogletta Pro yıllık ($48/yıl). */
+/** Tek plan: Cogletta Pro yıllık ($36/yıl). */
 export async function createCheckout(
   interval: "yearly",
   accessToken: string

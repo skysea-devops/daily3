@@ -15,6 +15,10 @@ const pStyle: CSSProperties = {
   lineHeight: 1.85,
   color: "var(--ink-soft)",
   marginTop: 22,
+  // İki yana yaslı; tireleme boşluk "nehirlerini" azaltır (html lang="en").
+  textAlign: "justify",
+  hyphens: "auto",
+  WebkitHyphens: "auto",
 };
 
 export function Block({ block }: { block: EssayBlock }) {

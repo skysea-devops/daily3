@@ -9,7 +9,7 @@ import Navbar from "@/components/Navbar";
 import RegisterModal from "@/components/RegisterModal";
 import { CATEGORIES } from "@/lib/categories";
 import CategoryIcon from "@/components/CategoryIcon";
-import { BookOpen, Coffee, Headphones, Lightbulb, PenLine, Star, Sun } from "lucide-react";
+import { BookOpen, Coffee, HeartHandshake, Headphones, Lightbulb, PenLine, Star, Sun } from "lucide-react";
 
 
 export default function HomePage() {
@@ -151,6 +151,10 @@ export default function HomePage() {
         .lp-feature h3 { font-size: 0.9375rem; font-weight: 600; color: var(--ink); margin-bottom: 6px; }
         .lp-feature p { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.65; }
 
+        .lp-support { background: var(--paper-warm); border-radius: 16px; padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+        .lp-support-title { font-family: 'Lora', serif; font-size: clamp(1.5rem, 3vw, 1.875rem); font-weight: 600; color: var(--ink); margin: 0 0 10px; line-height: 1.25; }
+        .lp-support-body { font-size: 0.9875rem; color: var(--ink-soft); line-height: 1.65; max-width: 520px; margin: 0 0 18px; }
+        .lp-support-link { font-size: 0.9375rem; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
         .lp-samples { display: grid; gap: 12px; }
         .lp-sample { display: flex; gap: 16px; align-items: center; background: var(--white); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; text-decoration: none; color: var(--ink); transition: border-color 0.15s; }
         .lp-sample:hover, .lp-sample:focus-visible { border-color: var(--accent); outline: none; }
@@ -391,6 +395,19 @@ export default function HomePage() {
         </div>
 
 
+
+        {/* SUPPORT OUR MISSION */}
+        <section className="lp-section" style={{ maxWidth: 760 }}>
+          <div className="lp-support">
+            <HeartHandshake size={30} strokeWidth={1.5} color="var(--accent)" aria-hidden="true" />
+            <p className="lp-label lp-accent-label" style={{ margin: "14px 0 8px" }}>Become a Cogletta Patron</p>
+            <h2 className="lp-support-title">Help us build a more curious world.</h2>
+            <p className="lp-support-body">
+              If you believe thoughtful reading matters, help us keep Cogletta independent, accessible, and growing.
+            </p>
+            <Link href="/support/" className="lp-support-link">Support our mission →</Link>
+          </div>
+        </section>
 
         {/* BOTTOM CTA */}
         <div className="lp-cta-bottom">

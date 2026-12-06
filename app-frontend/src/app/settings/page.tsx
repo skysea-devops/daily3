@@ -371,7 +371,7 @@ function SettingsContent() {
     if (plan !== "pro") return "Free";
     if (billingStatus !== "ready" || !subscription) return "Cogletta Pro";
     const cycleLabel = subscription.billingCycle === "yearly" ? "Yearly" : "";
-    const price = subscription.billingCycle === "yearly" ? "$48/year" : "";
+    const price = subscription.billingCycle === "yearly" ? "$36/year" : "";
     if (String(subscription.status).toLowerCase() === "past_due") return "Cogletta Pro — Payment past due";
     if (subscription.cancelled) {
       const d = subscription.endsAt ? new Date(subscription.endsAt).toLocaleDateString() : "the end of the period";
@@ -459,11 +459,11 @@ function SettingsContent() {
               description={
                 isTrial
                   ? "Your trial ends automatically. Subscribe to keep choosing your own three topics."
-                  : "3 articles per interest, sub-topics, The Sunday Supplement and full access to Cogletta Essays: a new long-form essay every week, plus the complete archive. $48/year."
+                  : "Three topics of your choice, 3 articles and 2 podcasts every day, personalized sub-topics and The Sunday Supplement. $36/year."
               }
             >
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
-                <ActionBtn label={billingBusy ? "Redirecting…" : "Get Pro · $48/year"} onClick={() => handleUpgrade("yearly")} disabled={billingBusy} style="accent" />
+                <ActionBtn label={billingBusy ? "Redirecting…" : "Get Pro · $36/year"} onClick={() => handleUpgrade("yearly")} disabled={billingBusy} style="accent" />
               </div>
             </Row>
           )}
@@ -508,9 +508,7 @@ function SettingsContent() {
           {plan === "pro" && (
             <Row topBorder label="The Sunday Supplement" description="A lighter article and podcast, every Sunday morning." />
           )}
-          {plan === "pro" && (
-            <Row topBorder label="Cogletta Essays" description="Full access to Cogletta Essays: a new long-form essay every week, plus the complete archive." />
-          )}
+          <Row topBorder label="Cogletta Essays" description="A new long-form essay every week, free for every reader." />
         </Section>
 
         {/* Danger zone */}

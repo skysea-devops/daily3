@@ -15,6 +15,7 @@ import ShareCard from "@/components/ShareCard";
 import EssayFooterCta from "@/components/EssayFooterCta";
 import EssayBlocks from "@/components/essays/EssayBlocks";
 import EssayContinuation from "@/components/essays/EssayContinuation";
+import EssaysCta from "@/components/essays/EssaysCta";
 import {
   ESSAYS,
   SITE_URL,
@@ -233,6 +234,8 @@ export default async function EssayPage({ params }: Props) {
             </div>
           )}
         </article>
+
+        <EssaysCta variant="essay" />
 
         {(prev || next) && (
           <nav aria-label="Series" style={{ marginTop: 56 }}>

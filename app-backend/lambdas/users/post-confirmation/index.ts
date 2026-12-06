@@ -26,7 +26,47 @@ const TRIAL_LEDGER_SECRET     = process.env.TRIAL_LEDGER_SECRET ?? "";
 const TRIAL_LEDGER_RETENTION_DAYS = Number(process.env.TRIAL_LEDGER_RETENTION_DAYS ?? "0") || 0;
 const TRIAL_LEDGER_STRICT_ALIAS   = (process.env.TRIAL_LEDGER_STRICT_ALIAS ?? "true") !== "false";
 
+// Hoş geldin e-postası (Aralık 2026 modeli): okur Cogletta Free üyesidir; 14 günlük
+// Pro denemesi Free'nin hediyesidir (trialGranted). Denemeler herkese açık.
+// Deneme hakkı yoksa (aynı e-posta ile yeniden kayıt) doğrudan Free anlatılır.
+
+const P   = "margin:0 0 20px 0;font-size:15px;line-height:1.85;color:#374151;font-family:Georgia,'Times New Roman',serif;";
+const H   = "margin:0 0 12px 0;font-size:14px;font-weight:700;color:#111827;";
+const LBL = "margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;";
+const HR  = `<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px 0;"><tr><td style="border-top:1px solid #f3f4f6;"></td></tr></table>`;
+
+function bulletList(items: string[]): string {
+  const rows = items
+    .map(
+      (t, i) => `<tr>
+                  <td style="padding:0 0 ${i === items.length - 1 ? 0 : 10}px 0;vertical-align:top;width:20px;">
+                    <span style="font-size:14px;color:#9ca3af;">→</span>
+                  </td>
+                  <td style="padding:0 0 ${i === items.length - 1 ? 0 : 10}px 16px;">
+                    <p style="margin:0;font-size:14px;line-height:1.6;color:#374151;">${t}</p>
+                  </td>
+                </tr>`
+    )
+    .join("\n");
+  return `<table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:28px;">${rows}</table>`;
+}
+
+const FREE_ITEMS = [
+  "One curated article every morning, from think-tanks, academic journals, and quality publications",
+  "One podcast recommendation to go with it",
+  "A short editorial note on each pick: why this piece, why today, why it matters",
+  `Every <a href="__APP_URL__/essays/" style="color:#111827;">Cogletta Essay</a>, free to read`,
+];
+
+const PRO_ITEMS = [
+  "Choose three topics that interest you",
+  "Three curated articles and two podcast recommendations every morning",
+  "Personalized sub-topics",
+  "The Sunday Supplement",
+];
+
 function buildWelcomeHtml(email: string, trialGranted: boolean): string {
+  const freeItems = FREE_ITEMS.map((t) => t.replace("__APP_URL__", APP_URL));
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -44,7 +84,7 @@ function buildWelcomeHtml(email: string, trialGranted: boolean): string {
             <td style="padding:32px 36px 24px 36px;border-bottom:1px solid #f3f4f6;">
               <span style="font-size:13px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#111827;">${APP_NAME}</span>
               <p style="margin:16px 0 0 0;font-size:22px;font-weight:700;color:#111827;line-height:1.3;">
-                Welcome. Ready to read?
+                Welcome. Curiosity starts today.
               </p>
             </td>
           </tr>
@@ -52,12 +92,12 @@ function buildWelcomeHtml(email: string, trialGranted: boolean): string {
           <tr>
             <td style="padding:32px 36px;">
 
-              <p style="margin:0 0 20px 0;font-size:15px;line-height:1.85;color:#374151;font-family:Georgia,'Times New Roman',serif;">
+              <p style="${P}">
                 Thanks for joining ${APP_NAME}. It means a lot to have you here.
               </p>
 
               <p style="margin:0 0 16px 0;font-size:15px;line-height:1.85;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-                You're now subscribed — head to your dashboard to read your first curated articles:
+                You’re now a ${APP_NAME} reader. Your membership is free, always — no credit card, nothing to cancel. Your first picks are waiting on your dashboard:
               </p>
 
               <table cellpadding="0" cellspacing="0" style="margin-bottom:28px;">
@@ -70,96 +110,54 @@ function buildWelcomeHtml(email: string, trialGranted: boolean): string {
                 </tr>
               </table>
 
-              <p style="margin:0 0 12px 0;font-size:14px;font-weight:700;color:#111827;">A few things to know:</p>
-
-              <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:28px;">
+              ${trialGranted
+                ? `<table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px 0;background:#f7f4ee;border-radius:12px;">
                 <tr>
-                  <td style="padding:0 0 12px 0;vertical-align:top;width:20px;">
-                    <span style="font-size:14px;color:#9ca3af;">→</span>
-                  </td>
-                  <td style="padding:0 0 12px 16px;">
-                    <p style="margin:0;font-size:14px;line-height:1.6;color:#374151;">Your articles are ready every morning — on your dashboard and in your inbox.</p>
+                  <td style="padding:20px 22px;">
+                    <p style="margin:0 0 6px 0;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#7c5c3e;">A welcome gift</p>
+                    <p style="margin:0 0 12px 0;font-size:16px;font-weight:700;color:#111827;">Your first ${TRIAL_DAYS} days of Pro are on us.</p>
+                    <p style="margin:0 0 12px 0;font-size:14px;line-height:1.6;color:#374151;">Until then you get the full ${APP_NAME} experience:</p>
+                    ${bulletList(PRO_ITEMS).replace("margin-bottom:28px;", "margin-bottom:12px;")}
+                    <p style="margin:0;font-size:13px;line-height:1.6;color:#6b7280;">When the ${TRIAL_DAYS} days are over, you simply continue on ${APP_NAME} Free. No payment, no automatic charges. Keep Pro any time for $36 a year.</p>
                   </td>
                 </tr>
-                <tr>
-                  <td style="padding:0;vertical-align:top;width:20px;">
-                    <span style="font-size:14px;color:#9ca3af;">→</span>
-                  </td>
-                  <td style="padding:0 0 0 16px;">
-                    <p style="margin:0;font-size:14px;line-height:1.6;color:#374151;">You can <strong>change your topics anytime</strong> from the Interests page. Changes take effect the next morning.</p>
-                  </td>
-                </tr>
-              </table>
+              </table>`
+                : ""}
 
-              <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px 0;">
-                <tr><td style="border-top:1px solid #f3f4f6;"></td></tr>
-              </table>
+              <p style="${H}">What your free membership includes:</p>
+              ${bulletList(freeItems)}
 
-              <p style="margin:0 0 12px 0;font-size:14px;font-weight:700;color:#111827;">Here's what we share with you every day:</p>
+              <p style="${H}">A few things to know:</p>
+              ${bulletList([
+                "Your picks are ready every morning, on your dashboard and in your inbox.",
+                trialGranted
+                  ? "During your Pro days you can <strong>change your topics anytime</strong> from the Interests page. Changes take effect the next morning."
+                  : `On Free, your daily article comes from a different topic each day. <a href="${APP_URL}/register/" style="color:#111827;">Upgrade to Pro</a> to choose your own three topics.`,
+              ])}
 
-              <table cellpadding="0" cellspacing="0" width="100%" style="margin-bottom:28px;">
-                <tr>
-                  <td style="padding:0 0 10px 0;vertical-align:top;width:20px;">
-                    <span style="font-size:14px;color:#9ca3af;">→</span>
-                  </td>
-                  <td style="padding:0 0 10px 16px;">
-                    <p style="margin:0;font-size:14px;line-height:1.6;color:#374151;">Three carefully selected articles — one for each topic you chose — from think-tanks, academic journals, and quality publications</p>
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:0 0 10px 0;vertical-align:top;width:20px;">
-                    <span style="font-size:14px;color:#9ca3af;">→</span>
-                  </td>
-                  <td style="padding:0 0 10px 16px;">
-                    <p style="margin:0;font-size:14px;line-height:1.6;color:#374151;">Two podcast episodes from top shows in your topics, paired with your reading each morning</p>
-                  </td>
-                </tr>
-                <tr>
-                  <td style="padding:0;vertical-align:top;width:20px;">
-                    <span style="font-size:14px;color:#9ca3af;">→</span>
-                  </td>
-                  <td style="padding:0 0 0 16px;">
-                    <p style="margin:0;font-size:14px;line-height:1.6;color:#374151;">A short editorial note on each pick — why this piece, why today, why it matters</p>
-                  </td>
-                </tr>
-              </table>
+              ${HR}
 
-              <p style="margin:0 0 28px 0;font-size:13px;line-height:1.6;color:#9ca3af;font-style:italic;">
-                ${trialGranted
-                  ? `You’re starting with the full ${APP_NAME} Pro experience: three curated articles every morning — one for each of your chosen topics — plus two podcast recommendations and the Sunday Supplement each week.<br><br>Your ${TRIAL_DAYS}-day free trial needs no credit card. When it ends, you’ll automatically continue on the Free plan unless you choose to keep Pro.`
-                  : `You’re starting on the Free plan: one curated article and one podcast recommendation every morning, on a different topic each day. Upgrade to Pro any time to choose your own three topics and get the Sunday Supplement.`}
-              </p>
-
-              <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px 0;">
-                <tr><td style="border-top:1px solid #f3f4f6;"></td></tr>
-              </table>
-
-              <p style="margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;">Why ${APP_NAME}</p>
-              <p style="margin:0 0 20px 0;font-size:15px;line-height:1.85;color:#374151;font-family:Georgia,'Times New Roman',serif;">
+              <p style="${LBL}">Why ${APP_NAME}</p>
+              <p style="${P}">
                 There’s already more to read than any of us have time for. The challenge is finding what’s actually worth our attention.
               </p>
-
               <p style="margin:0 0 28px 0;font-size:15px;line-height:1.85;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-                That’s the idea behind ${APP_NAME}. Every morning, we narrow the noise down to a small selection of thoughtful articles and podcasts around the topics you care about — so you can spend less time searching and more time reading.
+                That’s the idea behind ${APP_NAME}. Every morning, we narrow the noise down to a small selection of thoughtful articles and podcasts, so you can spend less time searching and more time reading. See you tomorrow morning.
               </p>
 
-              <p style="margin:0 0 28px 0;font-size:15px;line-height:1.85;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-                Your first picks are already waiting. See you tomorrow morning.
-              </p>
+              ${HR}
 
-              <table width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 28px 0;">
-                <tr><td style="border-top:1px solid #f3f4f6;"></td></tr>
-              </table>
-
-              <p style="margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#9ca3af;">Know someone who’d enjoy ${APP_NAME}?</p>
+              <p style="${LBL}">Know someone who’d enjoy ${APP_NAME}?</p>
               <p style="margin:0 0 16px 0;font-size:15px;line-height:1.85;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-                If ${APP_NAME} feels like something a friend would enjoy too, send it their way. The best way for ${APP_NAME} to grow is one curious reader introducing it to another.
+                The best way for ${APP_NAME} to grow is one curious reader introducing it to another. It’s free for them too.
               </p>
-              <p style="margin:0 0 24px 0;font-size:15px;">
+              <p style="margin:0 0 28px 0;font-size:15px;">
                 <a href="${APP_URL}" style="color:#111827;font-weight:600;text-decoration:none;">Share ${APP_NAME} with a friend &rarr;</a>
               </p>
 
-
+              <p style="margin:0 0 24px 0;font-size:13px;line-height:1.6;color:#6b7280;">
+                ${APP_NAME} is independent and reader-supported. If you’d like to help keep it that way, you can <a href="${APP_URL}/support/" style="color:#111827;">become a patron</a>.
+              </p>
 
               <p style="margin:0;font-size:14px;color:#6b7280;">
                 — The ${APP_NAME} Team<br>
@@ -186,34 +184,40 @@ function buildWelcomeHtml(email: string, trialGranted: boolean): string {
 }
 
 function buildWelcomeText(email: string, trialGranted: boolean): string {
+  const strip = (s: string) => s.replace(/<[^>]+>/g, "");
+  const list = (items: string[]) => items.map((t) => `→ ${strip(t.replace("__APP_URL__", APP_URL))}`).join("\n");
   return `Welcome to ${APP_NAME}!
 
 Thanks for joining ${APP_NAME}. It means a lot to have you here.
 
-You're now subscribed — head to your dashboard to read your first curated articles:
+You’re now a ${APP_NAME} reader. Your membership is free, always — no credit card, nothing to cancel. Your first picks are waiting on your dashboard:
 ${APP_URL}/dashboard
+${trialGranted
+  ? `
+A WELCOME GIFT: YOUR FIRST ${TRIAL_DAYS} DAYS OF PRO ARE ON US
+${list(PRO_ITEMS)}
+When the ${TRIAL_DAYS} days are over, you simply continue on ${APP_NAME} Free. No payment, no automatic charges. Keep Pro any time for $36 a year.
+`
+  : ""}
+WHAT YOUR FREE MEMBERSHIP INCLUDES
+${list(FREE_ITEMS)} (${APP_URL}/essays/)
 
 A FEW THINGS TO KNOW
-→ Your articles are ready every morning — on your dashboard and in your inbox.
-→ You can change your topics anytime from the Interests page. Changes take effect the next morning.
-
-HERE'S WHAT WE SHARE WITH YOU EVERY DAY
-→ Three carefully selected articles — one for each topic you chose — from think-tanks, academic journals, and quality publications
-→ Two podcast episodes from top shows in your topics, paired with your reading each morning
-→ A short editorial note on each pick — why this piece, why today, why it matters
-
-${trialGranted
-  ? `You’re starting with the full ${APP_NAME} Pro experience: three curated articles every morning — one for each of your chosen topics — plus two podcast recommendations and the Sunday Supplement each week.\n\nYour ${TRIAL_DAYS}-day free trial needs no credit card. When it ends, you’ll automatically continue on the Free plan unless you choose to keep Pro.`
-  : `You’re starting on the Free plan: one curated article and one podcast recommendation every morning, on a different topic each day. Upgrade to Pro any time to choose your own three topics and get the Sunday Supplement.`}
+→ Your picks are ready every morning, on your dashboard and in your inbox.
+→ ${trialGranted
+    ? "During your Pro days you can change your topics anytime from the Interests page. Changes take effect the next morning."
+    : `On Free, your daily article comes from a different topic each day. Upgrade to Pro to choose your own three topics: ${APP_URL}/register/`}
 
 WHY ${APP_NAME.toUpperCase()}
 There’s already more to read than any of us have time for. The challenge is finding what’s actually worth our attention.
 
-That’s the idea behind ${APP_NAME}. Every morning, we narrow the noise down to a small selection of thoughtful articles and podcasts around the topics you care about — so you can spend less time searching and more time reading.
+That’s the idea behind ${APP_NAME}. Every morning, we narrow the noise down to a small selection of thoughtful articles and podcasts, so you can spend less time searching and more time reading. See you tomorrow morning.
 
-Your first picks are already waiting. See you tomorrow morning.
+KNOW SOMEONE WHO’D ENJOY ${APP_NAME.toUpperCase()}?
+The best way for ${APP_NAME} to grow is one curious reader introducing it to another. It’s free for them too.
+${APP_URL}
 
-KNOW SOMEONE WHO’D ENJOY ${APP_NAME.toUpperCase()}?\nIf ${APP_NAME} feels like something a friend would enjoy too, send it their way. The best way for ${APP_NAME} to grow is one curious reader introducing it to another.\n${APP_URL}
+${APP_NAME} is independent and reader-supported. If you’d like to help keep it that way, you can become a patron: ${APP_URL}/support/
 
 — The ${APP_NAME} Team
 ${CONTACT_EMAIL}`;
@@ -340,7 +344,9 @@ export const handler = async (event: any): Promise<any> => {
         Destination: { ToAddresses: [email] },
         Message: {
           Subject: {
-            Data:    `Welcome to ${APP_NAME} — your daily reading starts now`,
+            Data:    trialGranted
+              ? `Welcome to ${APP_NAME} — your first ${TRIAL_DAYS} days of Pro are on us`
+              : `Welcome to ${APP_NAME} — your daily reading starts now`,
             Charset: "UTF-8",
           },
           Body: {

@@ -9,10 +9,12 @@ import Navbar from "@/components/Navbar";
 import { useAuth } from "@/lib/auth-context";
 import {
   BookOpen,
+  Check,
+  Compass,
+  HeartHandshake,
   Headphones,
   Layers,
   PenLine,
-  Shuffle,
   SlidersHorizontal,
   Sun,
   X,
@@ -47,22 +49,21 @@ type ViewerState = "loading" | "guest" | "trial" | "free" | "pro";
 // ardından otomatik olarak Free plana geçer. Sağ sütun: Pro deneyimini kesintisiz sürdürür.
 type Feature = { Icon: LucideIcon; text: string };
 
-const PRO_FEATURES: Feature[] = [
-  { Icon: Layers, text: "Choose 3 topics" },
-  { Icon: BookOpen, text: "3 daily articles" },
-  { Icon: Headphones, text: "2 daily podcasts" },
-  { Icon: SlidersHorizontal, text: "Personalized sub-topics" },
-  { Icon: Sun, text: "Sunday Supplement" },
-  { Icon: PenLine, text: "Weekly essays & full archive" },
+// Essays herkese açık (üyelik bile gerekmez); Free'nin parçası olarak listelenir.
+const FREE_FEATURES: Feature[] = [
+  { Icon: BookOpen, text: "1 curated article every day" },
+  { Icon: Headphones, text: "1 daily podcast recommendation" },
+  { Icon: Compass, text: "Discover different topics" },
+  { Icon: PenLine, text: "Full access to Cogletta Essays" },
 ];
 
-// Deneme, Pro'nun tamamını 14 gün açar: listeler bilerek aynı.
-const TRIAL_FEATURES = PRO_FEATURES;
-
-const FREE_FEATURES: Feature[] = [
-  { Icon: BookOpen, text: "1 daily article" },
-  { Icon: Headphones, text: "1 daily podcast" },
-  { Icon: Shuffle, text: "Random topics" },
+const PRO_FEATURES: Feature[] = [
+  { Icon: Check, text: "Everything in Free" },
+  { Icon: Layers, text: "Choose 3 topics that interest you" },
+  { Icon: BookOpen, text: "3 curated articles every day" },
+  { Icon: Headphones, text: "2 daily podcast recommendations" },
+  { Icon: SlidersHorizontal, text: "Personalized sub-topics" },
+  { Icon: Sun, text: "Sunday Supplement" },
 ];
 
 const input: React.CSSProperties = {
@@ -147,6 +148,7 @@ const cardTitle: React.CSSProperties = {
   marginBottom: 10,
 };
 
+const cardSub: React.CSSProperties = { fontSize: "0.875rem", color: "var(--ink-soft)", margin: "-4px 0 14px" };
 const price: React.CSSProperties = { fontSize: "1.75rem", fontWeight: 600, color: "var(--ink)" };
 const priceNote: React.CSSProperties = { fontSize: "0.8125rem", color: "var(--ink-muted)", marginTop: 6 };
 const divider: React.CSSProperties = { borderTop: "1px solid var(--rule)", margin: "18px 0 20px" };
@@ -294,29 +296,38 @@ function ProNotifyButton({ onStart, outline = false }: { onStart: (billing: "yea
 // ─── Sol sütun kartları ───────────────────────────────────────────────────────
 
 /** Ziyaretçi (giriş yapmamış) — deneme CTA'sı YALNIZCA burada gösterilir. */
-function GuestTrialCard({ onStart }: { onStart: () => void }) {
+/** Ziyaretçi: Cogletta Free. 14 günlük Pro denemesi Free üyeliğin hediyesi olarak sunulur
+ *  (backend'deki deneme mekanizması değişmedi; yalnızca sunuş). */
+function GuestFreeCard({ onStart }: { onStart: () => void }) {
   return (
     <div style={highlightCard}>
-      <span style={eyebrow}>Start for free</span>
-      <h2 style={cardTitle}>14-day free trial</h2>
+      <h2 style={cardTitle}>Cogletta Free</h2>
+      <p style={cardSub}>A little discovery every day.</p>
       <span style={price}>$0</span>
-      <p style={priceNote}>No credit card required.</p>
+      <p style={priceNote}>Free, always.</p>
 
       <div style={divider} />
 
-      <FeatureList items={TRIAL_FEATURES} />
+      <FeatureList items={FREE_FEATURES} />
 
       <div style={{ flex: 1 }} />
 
       <button onClick={onStart} style={primaryBtn}>
         Start reading for free →
       </button>
-      <p style={{ marginTop: 12, textAlign: "center", fontSize: "0.8125rem", color: "var(--ink-soft)", lineHeight: 1.5 }}>
-        Automatically continue on Free after 14 days. No payment or automatic charges.
-      </p>
+      <p style={cardFootNote}>Includes 14 days of Pro. No credit card required.</p>
     </div>
   );
 }
+
+const cardFootNote: React.CSSProperties = {
+  marginTop: 12,
+  minHeight: "3em",
+  textAlign: "center",
+  fontSize: "0.8125rem",
+  color: "var(--ink-soft)",
+  lineHeight: 1.5,
+};
 
 /** Denemesi süren kullanıcı. */
 function ActiveTrialCard({ daysLeft, onDashboard }: { daysLeft: number | null; onDashboard: () => void }) {
@@ -337,7 +348,7 @@ function ActiveTrialCard({ daysLeft, onDashboard }: { daysLeft: number | null; o
 
       <div style={divider} />
 
-      <FeatureList items={TRIAL_FEATURES} />
+      <FeatureList items={PRO_FEATURES} />
 
       <div style={{ flex: 1 }} />
 
@@ -453,9 +464,9 @@ export default function RegisterPage() {
     },
     guest: {
       eyebrow: "",
-      title:   "Start your reading journey.",
-      body:    "Discover something new every morning.",
-      note:    "Enjoy 14 days of the full Cogletta experience, on us.",
+      title:   "Make curiosity a daily habit.",
+      body:    "Discover thoughtful articles, meaningful conversations, and new perspectives every day.",
+      note:    "Start for free. Stay curious.",
     },
     trial: {
       eyebrow: "Your trial",
@@ -465,7 +476,7 @@ export default function RegisterPage() {
     free: {
       eyebrow: "Your plan",
       title:   "Keep the full Cogletta experience.",
-      body:    "You’re on the Free plan. Upgrade to Pro plan for full access. Three topics, three daily articles, two podcasts, and the Sunday Supplement.",
+      body:    "You’re on Cogletta Free. Upgrade to Pro for three topics of your choice, three daily articles, two podcasts, and the Sunday Supplement.",
     },
     pro: {
       eyebrow: "Your plan",
@@ -500,29 +511,32 @@ export default function RegisterPage() {
       </div>
 
       {/* Plans */}
-      <div style={{ maxWidth: 720, margin: "0 auto", padding: "28px 5vw 56px" }}>
+      <div style={{ maxWidth: 820, margin: "0 auto", padding: "28px 5vw 56px" }}>
         <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))" }}>
 
           {/* Sol sütun — kullanıcının mevcut durumu */}
           {state === "loading" && <LoadingCard />}
-          {state === "guest"   && <GuestTrialCard onStart={() => setModal("free")} />}
+          {state === "guest"   && <GuestFreeCard onStart={() => setModal("free")} />}
           {state === "trial"   && <ActiveTrialCard daysLeft={daysLeft} onDashboard={() => router.push("/dashboard")} />}
           {state === "free"    && <FreePlanCard usedTrial={usedTrial} onDashboard={() => router.push("/dashboard")} />}
           {state === "pro"     && <PaidProCard onDashboard={() => router.push("/dashboard")} onManage={() => router.push("/settings")} />}
 
           {/* Pro */}
           <div id="pro" style={state === "guest" ? cardStyle : highlightCard}>
-            <span style={eyebrow}>{state === "pro" ? "Your plan" : "Yearly membership"}</span>
+            {state !== "guest" && (
+              <span style={eyebrow}>{state === "pro" ? "Your plan" : "Yearly membership"}</span>
+            )}
             <h2 style={cardTitle}>Cogletta Pro</h2>
+            <p style={cardSub}>A reading experience shaped around you.</p>
             {state === "pro" ? (
               <p style={priceNote}>You’re all set. Everything below is included.</p>
             ) : (
               <>
                 <span>
-                  <span style={price}>$48</span>
+                  <span style={price}>$36</span>
                   <span style={{ fontSize: "0.875rem", color: "var(--ink-muted)", marginLeft: 6 }}>/ year</span>
                 </span>
-                <p style={priceNote}>$4/month, billed yearly.</p>
+                <p style={priceNote}>$3/month, billed yearly.</p>
               </>
             )}
 
@@ -530,8 +544,8 @@ export default function RegisterPage() {
 
             <FeatureList items={PRO_FEATURES} />
 
-            {/* Spacer yok: buton özellik listesinin hemen altında, sol karttaki
-                butonla aynı hizada kalır (iki listenin uzunluğu aynı). */}
+            <div style={{ flex: 1 }} />
+
             {/* Zaten ödeme yapmış kullanıcıya checkout gösterme — ikinci abonelik
                 backend'de zaten engelleniyor, arayüzde de teklif edilmemeli. */}
             {state === "pro" ? (
@@ -546,16 +560,32 @@ export default function RegisterPage() {
                 onStart={(billing) => { setPlanIntent(billing); setModal("pro"); }}
               />
             )}
+            {/* Sol karttaki notla aynı yükseklik: iki buton aynı hizada kalır. */}
+            {state === "guest" && <p style={cardFootNote}>Cancel anytime from Settings.</p>}
           </div>
         </div>
 
-        {state === "guest" && (
-          <div style={{ marginTop: 32, textAlign: "center" }}>
-            <p style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--ink)" }}>Reading remains free.</p>
-            <p style={{ fontSize: "0.875rem", color: "var(--ink-soft)", marginTop: 6 }}>
-              After your trial, enjoy one article and one podcast every day with Cogletta Free.
+        {/* Patron: üçüncü bir fiyat kartı değil, ayrı bir destek alanı. */}
+        {state !== "loading" && (
+          <div style={{ marginTop: 28, background: "var(--paper-warm)", borderRadius: 14, padding: "28px 24px", textAlign: "center" }}>
+            <HeartHandshake size={28} strokeWidth={1.5} color="var(--accent)" aria-hidden="true" />
+            <p style={{ ...eyebrow, display: "block", margin: "12px 0 6px" }}>Become a Cogletta Patron</p>
+            <h2 style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--ink)", margin: "0 0 8px" }}>
+              Help us build a more curious world.
+            </h2>
+            <p style={{ fontSize: "0.9375rem", color: "var(--ink-soft)", lineHeight: 1.6, maxWidth: 460, margin: "0 auto 14px" }}>
+              If you believe thoughtful reading matters, help us keep Cogletta independent, accessible, and growing.
             </p>
+            <Link href="/support/" style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid currentColor" }}>
+              Support our mission →
+            </Link>
           </div>
+        )}
+
+        {state === "guest" && (
+          <p style={{ marginTop: 28, textAlign: "center", fontSize: "0.875rem", fontWeight: 600, color: "var(--ink)" }}>
+            Independent publishing. Meaningful reading. A shared purpose.
+          </p>
         )}
 
         <p style={{ marginTop: 24, textAlign: "center", fontSize: "0.875rem", color: "var(--ink-muted)" }}>

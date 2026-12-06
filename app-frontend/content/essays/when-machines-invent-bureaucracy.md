@@ -6,7 +6,7 @@ readingMinutes: 6
 coverImage: "/essays/when-machines-invent-bureaucracy/agents-building-civilization.jpg"
 ogImage: "/essays/when-machines-invent-bureaucracy/og.jpg"
 tags: [technology, philosophy]
-access: pro
+access: free
 ---
 In October 2026, an unusual experiment took place. Fifty AI agents, working independently, were placed in the virtual world of Minecraft. There were the familiar trees, mines, monsters, and landscapes. But this time, there were no human players. The agents were given just one shared goal: “Build a thriving civilization.”
 
@@ -39,8 +39,6 @@ Seen this way, the Minecraft agents' decision to establish rules is not so surpr
 Perhaps that was the most striking part of the experiment: nobody had instructed the agents to create a bureaucracy. Yet in trying to reach a common goal, they developed an organization resembling the one Weber described.
 
 If rules are so useful, why does bureaucracy so often have a negative reputation?
-
-<!-- paywall -->
 
 ## When Rules Become the Work
 
