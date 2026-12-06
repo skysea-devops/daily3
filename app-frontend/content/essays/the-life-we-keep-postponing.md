@@ -2,76 +2,88 @@
 title: "The Life We Keep Postponing"
 description: "On the value of ordinary days, the passing of time, and how to look forward to a better life without overlooking the one we already have."
 date: "2026-12-06"
-readingMinutes: 8
+readingMinutes: 6
 coverImage: "/essays/the-life-we-keep-postponing/cover.jpg"
 coverCredit: "Between the days we have and the ones we imagine."
 ogImage: "/essays/the-life-we-keep-postponing/og.jpg"
 tags: [life_work, philosophy]
 access: free
 ---
+If you've got your Sunday coffee, let's talk about a two-thousand-year-old habit of ours: believing that real life will always begin at the next stage.
+
 > They live laboriously, in order that they may live better; they fit themselves out for life at the expense of life itself.
 
-These words might bring to mind a familiar picture of modern life. We work hard, try to save more money and attend to our responsibilities, hoping eventually to reach a point at which we can start living the way we want. Perhaps there will be more time once a project is finished, the children are older or our finances are in better shape. There always seems to be something else that needs to be taken care of first.
+This sounds like something straight out of a newspaper column about modern-day burnout, doesn't it? We work hard, try to save money and shoulder our responsibilities... All to reach that long-awaited day when we can finally relax.
 
-These words may sound like the reflections of a contemporary thinker on the pressures of modern life, yet they were written nearly two thousand years ago by the Roman philosopher Seneca.
+Once this project is finished, once the children are a little older, once the debts are more manageable... Somehow, there always seems to be one more thing to take care of before real life can begin.
 
-In his essay On the Shortness of Life, Seneca described people who planned to devote themselves to leisure after the age of fifty and retire from public duties at sixty. He questioned the wisdom of making such arrangements with a future that no one could guarantee. Much about work and daily life has changed since then, yet our tendency to reserve a part of our lives for some later date remains familiar.
+Yet these words come neither from a contemporary thinker nor from a self-help book. They were written two thousand years ago by the Roman philosopher Seneca.
 
-There is nothing wrong with preparing for the future, securing a livelihood or laying the foundations for a better life. Our ability to look ahead and work towards something that does not yet exist allows us to do remarkable things. The difficulty arises when we begin to think of the years spent preparing as something separate from the life we hope to live.
+In his essay On the Shortness of Life, Seneca describes people who plan to enjoy their leisure after fifty and retire from public duties at sixty. He questions the wisdom of spending the present on a future that no one can guarantee.
 
-Before Seneca's warning leaves us feeling guilty about the way we have spent our time, there is another question worth considering. Has the life we have already lived really been as incomplete as we sometimes think?
+Centuries have passed, and the way we work has changed beyond recognition, yet our habit of saving life for later remains firmly in place.
+
+Of course, there is nothing wrong with preparing for the future or securing a better tomorrow. The ability to look ahead and work towards something that does not yet exist drives us to accomplish wonderful things.
+
+The trouble is that we sometimes begin to see those years of preparation as a kind of waiting room, separate from the life we really want to live.
+
+But before Seneca's warning leaves us feeling guilty, let's ask ourselves another question: Has the life we have lived so far really been as incomplete as we think?
 
 ## The Days We Thought Were Ordinary
 
-When we look back on a year, we often remember it in terms of milestones. Perhaps we wanted to change jobs, visit some new places, learn a language or finish a project that had been on our minds for some time. If little has changed since the previous year, it can be tempting to conclude that we have not done much. The things we had hoped to accomplish become the measure of everything that happened in between.
+When we look back on a year, we tend to measure it by its major milestones. Changing jobs, visiting new countries, learning a language or finally completing that project we had in mind...
 
-Yet a year in which nothing particularly remarkable happened may have been rich in experiences. Sometimes this becomes apparent when we come across old photographs on our phones. There might be a picture from a walk on a rainy afternoon, a cup of coffee shared with a friend after a tiring day at work, or a pile of books scattered around the living room. At the time, these scenes seemed unremarkable. Years later, they can bring back details of a period we had almost forgotten.
+If nothing much has changed since the previous year, it's easy to say, “I haven't done much this year,” and leave it at that.
+
+Yet a year in which seemingly nothing much happened can be remarkably rich in its own way. We notice this most clearly when we stumble across old photographs on our phones.
+
+A walk on a rainy afternoon, a coffee with a friend after a tiring day at work or books scattered across the living room floor... These scenes, which hardly seemed worth remembering at the time, can bring back all the warmth of an almost forgotten period of our lives.
 
 ![A woman at a sunlit table smiles at her phone beside a cup of coffee, a stack of books and an open bag.](/essays/the-life-we-keep-postponing/ordinary-days.jpg "Small moments, rediscovered later.")
 
-We are not always good at anticipating how much pleasure we will take in rediscovering ordinary experiences. In experiments on the value of revisiting everyday moments, people tended to underestimate how much they would enjoy returning to records of mundane events. This tendency was particularly noticeable when compared with their expectations about more unusual experiences. Some things that scarcely seemed worth recording at the time turned out to be surprisingly interesting to revisit.
+Research confirms this, too: people tend to underestimate how much pleasure they will get from revisiting ordinary moments. The little details we once thought were hardly worth recording can, with time, become some of the most enjoyable memories to revisit.
 
-This does not mean that every ordinary day holds a happy memory or that the difficulties of the past should be overlooked. There are periods in people's lives that they have good reason not to want to revisit. But even an otherwise difficult year may have contained moments of affection, amusement or companionship that are easily forgotten when we judge the year as a whole.
+Of course, not every ordinary day is filled with happiness. There are difficult periods we would rather not revisit. But even within the hardest years lie small moments of joy, kindness and friendship that are easily forgotten when we look at the bigger picture.
 
-Much of what made those days meaningful had little to do with the goals we had set for ourselves. And yet, when we think back on those years, it can feel as though they went by almost without our noticing.
+Looking back on the past in this way does not mean romanticising it or hiding our pain behind a rosy haze. Every life has its share of mistakes, losses, exhaustion and regrets.
 
-## Where Did the Time Go?
+What matters is being able to see the quiet, ordinary beauty that existed alongside those difficult times, without denying that they happened.
 
-A Tuesday afternoon can seem to last forever, while an entire season appears to pass in no time at all. The difference is partly a matter of how we experience time and how we remember it.
-
-![A woman pauses on a tree-lined city street in warm afternoon light, looking up, as people walk and cycle past.](/essays/the-life-we-keep-postponing/where-did-the-time-go.jpg "An ordinary afternoon, noticed.")
-
-When we look back on a period of our lives, we rely on what we can recall about it. Days that resemble one another may leave fewer distinct memories than days filled with unfamiliar experiences. In studies of routine and time perception, repeated activities were sometimes judged to have taken less time when people estimated their duration afterwards. The way time felt while those activities were taking place could be quite different. A period that seems short in memory need not have been short on experience or meaning.
-
-There is also the question of what occupies our attention during those days. In Four Thousand Weeks, the British writer Oliver Burkeman reminds us that a life of eighty years amounts to roughly four thousand weeks. He examines our efforts to gain control over this finite amount of time by becoming more efficient, filling spare moments with useful activities and trying to get everything done.
-
-The expectation is that once our inbox is empty or our list of tasks is finished, we will finally be able to relax. But getting through our work more quickly can simply leave room for more work. There is always another task we could complete, another skill we could acquire or another way in which we could make better use of our time.
-
-A walk with a friend, reading a book without taking notes or simply looking out of the window may begin to seem less worthwhile because these activities produce no measurable result.
-
-Routines themselves are not the problem. Much of life consists of familiar activities, and their regularity can be a source of comfort. Trying to turn every day into a memorable adventure, or expecting to feel happy all the time, would create another exhausting set of demands. There is room in an ordinary day for experiences that need no further purpose, even when there are things left to do.
+Our lives were never merely a preparation for “real life”. Whether we noticed it or not, real life was already unfolding in all its richness throughout those ordinary days.
 
 ## The Future We Imagine
 
-Wanting to learn a new skill, take better care of our bodies, deepen our relationships, create, travel, or look at the world through a different window... Making plans for the future and desiring change do not have to be an escape from the present moment. On the contrary, dreaming is the most natural expression of vitality and curiosity toward life. If we were to give up all our goals in the name of "living in the moment," we would dry up one of the most creative veins of the human spirit.
+Learning a new skill, taking better care of our health, travelling or seeing the world from a different perspective... Making plans for the future is not an escape from the present. On the contrary, dreaming is one of the most natural expressions of our curiosity about life.
 
-When our imagination pictures the future, it struggles to fill in the details and often focuses on a single major event. We think, "If I get that job," "If I move to that city," "If I pay off my debts," the rest of my life will reach a completely different level of happiness. Yet when we achieve that goal, after the initial joy, the ordinary rhythm of everyday life sets back in; happiness does not turn out to be as lasting or transformative as we expected.
+![A woman pauses on a tree-lined city street in warm afternoon light, looking up, as people walk and cycle past.](/essays/the-life-we-keep-postponing/looking-ahead.jpg "Curious about what lies ahead.")
 
-People not only overestimate the happiness impact of positive events; they also seriously underestimate their ability to adapt to negative circumstances, setbacks, and disrupted plans. Our mind possesses a powerful "psychological immune system" that helps us generate new meaning in the face of hardship and restore our balance. In other words, the future may neither be as flawless as we imagine nor as fragile as we fear.
+But our imagination makes a small mistake when picturing the future: it attaches all our happiness to a single major event. “If only I could get that job,” “If only I could move to that city,” we think, everything would be different.
 
-This awareness clearly shows why tying our future happiness to the realization of a single grand goal is dangerous. If we place peace and meaning solely beyond the finish line, we will constantly feel incomplete and inadequate along the way; moreover, even when we cross that line, we will not find the ultimate fulfillment we were searching for. Yet wanting change does not require us to view our current life as worthless. 
+Yet once we reach that goal, the familiar rhythm of everyday life returns after the initial excitement.
 
-We can want to grow, learn, and move forward not because we are at odds with ourselves and our present, but because we are curious about the possibilities life has to offer. When goals stop being a prerequisite for happiness and become a compass guiding the direction of our lives, looking to the future turns from a source of pressure into a refreshing invitation.
+What's more, we not only overestimate the impact of positive events but also underestimate our ability to adapt to setbacks. Our minds have a remarkable “psychological immune system”. In the face of difficulties, we find new meaning and regain our sense of balance.
 
-## A Life Still Unfolding
+The future, then, will neither be as perfect as we imagine nor as fragile as we fear.
 
-The beautiful experiences of our past are not in competition with those that await us in the future. The opportunities we believe we missed, the wrong choices we made, or the periods we look back on thinking, “If only I had realised sooner,” do not define the entirety of our lives. The meaning of a story is not sealed by what happens in its opening chapters; as new pages unfold, even the meaning of earlier chapters changes and deepens over time. Being at peace with ourselves, our imperfections, and our limited time does not mean standing still. On the contrary, it gives our desire for change a firmer foundation by freeing it from anxiety and feelings of inadequacy.
+This is why placing our peace of mind entirely beyond the finish line is dangerous. When our goals cease to be conditions for happiness and become a compass that gives us direction, looking towards the future becomes a refreshing invitation rather than a source of pressure.
 
-We can make plans for the future without diminishing the meaning of our lives today. After all, the time ahead of us is not merely a collection of goals written in our notebooks, career milestones, or to-do lists. The future is filled with possibilities that our limited imagination cannot yet foresee: people we have yet to meet whose conversations will one day broaden our horizons, streets we have yet to walk down, books whose titles we have never heard, and unexpected encounters that may take our lives in entirely new directions. Our inability to fully control life is not a shortcoming; it is proof that there is still room for surprise and renewal.
+## A Story Still Being Written
+
+The beautiful memories of our past are not in competition with the opportunities of our future. The opportunities we think we missed, or the periods that make us wish we had realised certain things sooner, do not define our entire lives.
+
+The meaning of a story is not sealed in its opening chapters. As new pages are written, even the meaning of earlier chapters can change and deepen with time.
+
+The time ahead of us is about much more than the career goals written in our diaries. It is full of people we have yet to meet whose conversations will broaden our horizons, streets we have yet to walk down, books we have never even heard of and chance encounters that will take our lives in entirely new directions.
+
+Our inability to control life completely is not a shortcoming; it is proof that there is still room for surprises and renewal.
 
 ![A sunlit table set with toast, a glass of tea and an open planner, beside an open balcony door.](/essays/the-life-we-keep-postponing/quiet-morning.jpg "A quiet morning, and plans yet to come.")
 
-Perhaps there is a place for both appreciation and anticipation in something as simple as a quiet morning. Sunlight falls across the kitchen table, tea is brewing, and breakfast is ready. At one end of the table lies a notebook containing plans that have yet to be put into practice. There is pleasure in thinking about what those plans might bring, and there is pleasure in the morning itself. Both belong to the same life. Because real life is not some distant reward that awaits us when everything finally falls into place; it is this very story, unfolding here and now, within our reach, with all its imperfections and all its possibilities.
+Perhaps gratitude and anticipation can coexist in something as simple as a quiet Sunday morning: sunlight falling across the kitchen table, tea brewing, breakfast ready... And in one corner of the table, an open notebook filled with plans yet to be brought to life.
+
+There is pleasure in imagining what those plans might bring, just as there is pleasure in enjoying the morning itself. Both belong to the same life.
+
+Because real life is not some distant reward awaiting us when everything finally falls into place. It is this very story, unfolding before us right now, with all its imperfections and possibilities.
 
 ## Sources and Further Reading
 
