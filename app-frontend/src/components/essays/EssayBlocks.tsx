@@ -21,7 +21,53 @@ const pStyle: CSSProperties = {
   WebkitHyphens: "auto",
 };
 
-export function Block({ block }: { block: EssayBlock }) {
+// "## Sources" / "## References" başlığından sonraki bloklar kaynakça olarak
+// (küçük, italik, ayrılmış) çizilir; yazının devamı gibi görünmesin.
+const SOURCES_HEADING = /^(sources|references)\b/i;
+
+const sourcesListStyle: CSSProperties = {
+  marginTop: 14,
+  paddingLeft: 20,
+  fontStyle: "italic",
+  fontSize: "0.875rem",
+  lineHeight: 1.6,
+  color: "var(--ink-muted)",
+};
+
+export function Block({ block, sources = false }: { block: EssayBlock; sources?: boolean }) {
+  if (block.type === "h2" && SOURCES_HEADING.test(block.text)) {
+    return (
+      <h2
+        style={{
+          marginTop: 56,
+          paddingTop: 24,
+          borderTop: "1px solid var(--rule)",
+          fontFamily: "'Inter', sans-serif",
+          fontWeight: 600,
+          fontSize: "0.8125rem",
+          letterSpacing: "0.08em",
+          textTransform: "uppercase",
+          color: "var(--ink-muted)",
+        }}
+      >
+        {block.text}
+      </h2>
+    );
+  }
+  if (sources && block.type === "ul") {
+    return (
+      <ul style={sourcesListStyle}>
+        {block.items.map((item, i) => (
+          <li key={i} style={{ marginTop: 6 }}>
+            {item}
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  if (sources && block.type === "p") {
+    return <p style={{ ...sourcesListStyle, paddingLeft: 0 }}>{block.text}</p>;
+  }
   switch (block.type) {
     case "h2":
       return (
@@ -118,10 +164,16 @@ export function Block({ block }: { block: EssayBlock }) {
 }
 
 export default function EssayBlocks({ blocks }: { blocks: EssayBlock[] }) {
+  // Her blok için: kendisinden önceki son h2 bir kaynakça başlığı mı?
+  const inSources = blocks.reduce<boolean[]>((acc, block, i) => {
+    const prev = i > 0 ? acc[i - 1] : false;
+    acc.push(block.type === "h2" ? SOURCES_HEADING.test(block.text) : prev);
+    return acc;
+  }, []);
   return (
     <>
       {blocks.map((block, i) => (
-        <Block key={i} block={block} />
+        <Block key={i} block={block} sources={inSources[i]} />
       ))}
     </>
   );
