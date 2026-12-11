@@ -66,7 +66,7 @@ ${e.tags.map((t) => `      <category>${esc(tagLabel(t))}</category>`).join("\n")
     <title>Cogletta Essays</title>
     <link>${SITE_URL}/essays/</link>
     <atom:link href="${SITE_URL}/essays/rss.xml" rel="self" type="application/rss+xml"/>
-    <description>Long-form writing on reading, attention, philosophy and the quiet habits of a curious life.</description>
+    <description>Long-form essays for curious minds. Exploring ideas, stories, and perspectives that help us see the world differently.</description>
     <language>en</language>
     <lastBuildDate>${new Date(`${latest}T08:00:00Z`).toUTCString()}</lastBuildDate>
 ${items}
