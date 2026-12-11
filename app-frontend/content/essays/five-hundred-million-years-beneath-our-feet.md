@@ -69,11 +69,11 @@ We travel millions of years into the past. In parts of what is now Şile, on Ist
 
 We rewind further, to around eighty million years ago. Dinosaurs roam different parts of the world. In the region where Istanbul's Black Sea coast lies today, volcanic activity is taking place. Lava rises from deep within the Earth, cools and forms new rock. The seas and continents are arranged very differently.
 
+![A tyrannosaur, an armoured ankylosaur and crested duck-billed dinosaurs in a Late Cretaceous forest.](/essays/five-hundred-million-years-beneath-our-feet/late-cretaceous-dinosaurs.jpg "Dinosaurs of the Late Cretaceous, Dmitry Bogdanov — Wikimedia Commons (CC BY 3.0)")
+
 We go back once more, to around three hundred and sixty million years ago. Even the first dinosaurs are still far in the future.
 
 A sea stretches over the area where the hills on the European side of the Bosphorus rise today. Small, fish-like creatures swim through the water. Shelled animals live on the seabed, where the remains of dead organisms and fine sediment slowly accumulate. Over millions of years, some of these deposits will be compressed into the rocks on which Istanbul stands today.
-
-![A museum diorama of a Devonian seafloor with corals, crinoids and other ancient marine life.](/essays/five-hundred-million-years-beneath-our-feet/devonian-seafloor.jpg "A Devonian seafloor reconstructed in a museum diorama, James St. John — Wikimedia Commons (CC BY 2.0)")
 
 And now our final stop: five hundred million years ago.
 
@@ -82,6 +82,8 @@ We find ourselves on an Earth we hardly recognise. The continents have different
 There are no forests, meadows or flowers on land. Animal life is concentrated largely in the seas. In the shallow waters are creatures of many different kinds, and across the seabed crawl trilobites, resembling insects in suits of armour.
 
 We hear no birdsong and see no leaves rustling in the wind. Much of the world we know has yet to emerge.
+
+![A museum diorama of a Devonian seafloor with corals, crinoids and other ancient marine life.](/essays/five-hundred-million-years-beneath-our-feet/devonian-seafloor.jpg "A Devonian seafloor reconstructed in a museum diorama, James St. John — Wikimedia Commons (CC BY 2.0)")
 
 ## Back to Sunday
 
