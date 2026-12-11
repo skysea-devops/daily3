@@ -97,7 +97,7 @@ What we call permanence lies less in the nature of things than in the timescale 
 
 The ferry slows its engines and approaches the pier. Around me, passengers straighten their coats and gather their bags. I prepare to disembark, too.
 
-Just as, one day, I will disembark from this journey through life…
+Just as, one day, we will all disembark from this journey through life…
 
 ## Sources
 
