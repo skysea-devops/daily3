@@ -69,7 +69,7 @@ We travel millions of years into the past. In parts of what is now Şile, on Ist
 
 We rewind further, to around eighty million years ago. Dinosaurs roam different parts of the world. In the region where Istanbul's Black Sea coast lies today, volcanic activity is taking place. Lava rises from deep within the Earth, cools and forms new rock. The seas and continents are arranged very differently.
 
-![A tyrannosaur, an armoured ankylosaur and crested duck-billed dinosaurs in a Late Cretaceous forest.](/essays/five-hundred-million-years-beneath-our-feet/late-cretaceous-dinosaurs.jpg "Dinosaurs of the Late Cretaceous, Dmitry Bogdanov — Wikimedia Commons (CC BY 3.0)")
+![A smoking volcano rises above a forested, rocky coastline, with lava flows running down towards the sea.](/essays/five-hundred-million-years-beneath-our-feet/cretaceous-volcano.jpg "A volcanic coast, some eighty million years ago.")
 
 We go back once more, to around three hundred and sixty million years ago. Even the first dinosaurs are still far in the future.
 
@@ -77,13 +77,13 @@ A sea stretches over the area where the hills on the European side of the Bospho
 
 And now our final stop: five hundred million years ago.
 
+![A shallow sea seen half above and half below the surface, with trilobites, shells, sponges and a swimming arthropod over a sandy seabed.](/essays/five-hundred-million-years-beneath-our-feet/cambrian-sea.jpg "Life in a shallow sea, half a billion years ago.")
+
 We find ourselves on an Earth we hardly recognise. The continents have different shapes and positions. Europe, Asia and the Bosphorus separating them do not yet exist as we know them.
 
 There are no forests, meadows or flowers on land. Animal life is concentrated largely in the seas. In the shallow waters are creatures of many different kinds, and across the seabed crawl trilobites, resembling insects in suits of armour.
 
 We hear no birdsong and see no leaves rustling in the wind. Much of the world we know has yet to emerge.
-
-![A museum diorama of a Devonian seafloor with corals, crinoids and other ancient marine life.](/essays/five-hundred-million-years-beneath-our-feet/devonian-seafloor.jpg "A Devonian seafloor reconstructed in a museum diorama, James St. John — Wikimedia Commons (CC BY 2.0)")
 
 ## Back to Sunday
 
@@ -94,6 +94,8 @@ Nothing seems to have changed across the water. The bridges, buildings, hills an
 The difference in scale between a human lifetime and geological time is so vast that the drifting of continents, the rise and fall of seas and the transformation of the Earth's surface appear to us like a still frame from a film.
 
 What we call permanence lies less in the nature of things than in the timescale from which we observe them.
+
+![Passengers in coats step off an Istanbul ferry onto the pier, with the hills and mosques of the city beyond.](/essays/five-hundred-million-years-beneath-our-feet/back-at-the-pier.jpg "Back at the pier.")
 
 The ferry slows its engines and approaches the pier. Around me, passengers straighten their coats and gather their bags. I prepare to disembark, too.
 
