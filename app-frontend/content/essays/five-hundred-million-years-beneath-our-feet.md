@@ -91,9 +91,9 @@ A gentle jolt of the ferry brings me back to the present. My tea has grown a lit
 
 Nothing seems to have changed across the water. The bridges, buildings, hills and the sea are just as they were a moment ago. I take a deep breath.
 
-The difference in scale between a human lifetime and geological time is so vast that the drifting of continents, the rise and fall of seas and the transformation of the Earth's surface appear to us like a still frame from a film.
+Compared to the deep, slow rhythm of the Earth, a human lifetime is barely a blink. In that blink, shifting continents and changing seas freeze into a still frame.
 
-What we call permanence lies less in the nature of things than in the timescale from which we observe them.
+Everything around us is actually in motion. They only feel permanent because a human life is too short to watch them change.
 
 ![Passengers in coats step off an Istanbul ferry onto the pier, with the hills and mosques of the city beyond.](/essays/five-hundred-million-years-beneath-our-feet/back-at-the-pier.jpg "Back at the pier.")
 
