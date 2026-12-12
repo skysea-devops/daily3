@@ -53,11 +53,12 @@ We are in a world where not only cities but also seas and coastlines look entire
 
 ## Before Modern Humans
 
-We are hundreds of thousands of years in the past, at the entrance to Yarımburgaz Cave, on the side of a valley north of what is now Lake Küçükçekmece, west of central Istanbul. There are no roads and no familiar human-shaped landscape. Apart from the wind and the distant sounds of animals, all is quiet.
+We are hundreds of thousands of years in the past, at the entrance to Yarımburgaz Cave. There are no roads and no familiar human-shaped landscape. Apart from the wind and the distant sounds of animals, all is quiet.
+
+As we step towards the dim entrance of the cave, we notice sharp pieces of stone on the ground, deliberately shaped for a purpose. Our distant human relatives are striking stones against one another to make cutting tools. These people live without cities, agriculture or writing, depending on their surroundings for survival.
 
 ![A nineteenth-century painting of Stone Age people gathered around fires at the mouth of a cave in a wooded valley.](/essays/five-hundred-million-years-beneath-our-feet/stone-age-cave.jpg "An imagined Stone Age scene, Hugo Darnaut — Wikimedia Commons (public domain)")
 
-As we step towards the dim entrance of the cave, we notice sharp pieces of stone on the ground, deliberately shaped for a purpose. Our distant human relatives are striking stones against one another to make cutting tools. These people live without cities, agriculture or writing, depending on their surroundings for survival.
 
 But they are not the cave's only inhabitants. Large cave bears, animals that have since disappeared, also live in this region. The darker chambers offer them natural shelter.
 
@@ -65,21 +66,19 @@ We pause and look towards the horizon. As we rewind further, the shaped stones a
 
 ## Before the City, Before the Continents
 
-We travel millions of years into the past. In parts of what is now Şile, on Istanbul's Black Sea coast, lakes stretch before us. Vegetation grows along their shores. Streams carry sand and fine sediment into the lakes, where it settles on the bottom. The Earth continues to change entirely independently of human existence.
-
-We rewind further, to around eighty million years ago. Dinosaurs roam different parts of the world. In the region where Istanbul's Black Sea coast lies today, volcanic activity is taking place. Lava rises from deep within the Earth, cools and forms new rock. The seas and continents are arranged very differently.
-
 ![A smoking volcano rises above a forested, rocky coastline, with lava flows running down towards the sea.](/essays/five-hundred-million-years-beneath-our-feet/cretaceous-volcano.jpg "A volcanic coast, some eighty million years ago.")
 
-We go back once more, to around three hundred and sixty million years ago. Even the first dinosaurs are still far in the future.
+We rewind further, to around eighty million years ago. Dinosaurs roam different parts of the world. Volcanoes are active in what is now the Black Sea coastal region of Istanbul. Magma rises from deep within the Earth and reaches the surface as lava, which cools and forms new rock. The seas and continents are arranged very differently.
 
-A sea stretches over the area where the hills on the European side of the Bosphorus rise today. Small, fish-like creatures swim through the water. Shelled animals live on the seabed, where the remains of dead organisms and fine sediment slowly accumulate. Over millions of years, some of these deposits will be compressed into the rocks on which Istanbul stands today.
+We go back again, this time to around three hundred and sixty million years ago. Even the first dinosaurs are still far in the future.
+
+A sea stretches over what is now the European side of the Bosphorus. Small, fish-like creatures swim through the water. Shelled animals live on the seabed, where fine sediment and the remains of dead organisms slowly accumulate. Over millions of years, some of these deposits will harden into rock that now lies beneath Istanbul.
 
 And now our final stop: five hundred million years ago.
 
-![A shallow sea seen half above and half below the surface, with trilobites, shells, sponges and a swimming arthropod over a sandy seabed.](/essays/five-hundred-million-years-beneath-our-feet/cambrian-sea.jpg "Life in a shallow sea, half a billion years ago.")
-
 We find ourselves on an Earth we hardly recognise. The continents have different shapes and positions. Europe, Asia and the Bosphorus separating them do not yet exist as we know them.
+
+![A shallow sea seen half above and half below the surface, with trilobites, shells, sponges and a swimming arthropod over a sandy seabed.](/essays/five-hundred-million-years-beneath-our-feet/cambrian-sea.jpg "Life in a shallow sea, half a billion years ago.")
 
 There are no forests, meadows or flowers on land. Animal life is concentrated largely in the seas. In the shallow waters are creatures of many different kinds, and across the seabed crawl trilobites, resembling insects in suits of armour.
 
