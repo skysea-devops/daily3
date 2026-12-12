@@ -23,23 +23,31 @@ As time begins to flow backwards, the concrete buildings along the shore, the br
 
 ## The City Before Us
 
-Five hundred years ago, we find ourselves in sixteenth-century Istanbul. There is not a single bridge across the Bosphorus. People travel between the two shores in rowing boats. Looking towards the historic peninsula, we can still recognise a few familiar landmarks: Topkapı Palace, Hagia Sophia and the Fatih Mosque. But the Süleymaniye and the Blue Mosque, two of the city's best-known landmarks today, have yet to be built. The skyline is much lower.
+Five hundred years ago, we find ourselves in sixteenth-century Istanbul. There is not a single bridge across the Bosphorus. People travel between the two shores in rowing boats. Looking towards the historic peninsula, we can still recognise a few familiar landmarks: Topkapı Palace, Hagia Sophia and the Fatih Mosque. 
+
+But the Süleymaniye and the Blue Mosque, two of the city's best-known landmarks today, have yet to be built. The skyline is much lower.
 
 ![A sixteenth-century woodcut bird's-eye view of Constantinople, with walls, ships in the harbour and Pera across the Golden Horn.](/essays/five-hundred-million-years-beneath-our-feet/constantinople-16th-century.jpg "Constantinople in a sixteenth-century woodcut view — Wikimedia Commons (public domain)")
 
-We rewind another five hundred years, and Ottoman Istanbul disappears. Before us stands Constantinople, the capital of the Eastern Roman Empire. Topkapı Palace and the Fatih Mosque are gone, and there are no minarets around Hagia Sophia. It stands as one of the most magnificent churches in the Christian world. Thick walls protect the city on land and along the sea. Where people walk across Sultanahmet Square today stands the great Hippodrome.
+We rewind another five hundred years, and Ottoman Istanbul disappears. Before us stands Constantinople, the capital of the Eastern Roman Empire. Topkapı Palace and the Fatih Mosque are gone, and there are no minarets around Hagia Sophia. It stands as one of the most magnificent churches in the Christian world. 
+
+Thick walls protect the city on land and along the sea. Where people walk across Sultanahmet Square today stands a Hippodrome.
 
 ![A reconstruction of Byzantine Constantinople seen from above, between the Sea of Marmara, the Golden Horn and the Bosphorus.](/essays/five-hundred-million-years-beneath-our-feet/byzantine-constantinople.jpg "Byzantine Constantinople, a reconstruction — Wikimedia Commons")
 
-We take another step backwards, to two thousand years ago, and the city grows smaller again. We are looking at Byzantion, an ancient port city under Roman rule, centuries before it becomes an imperial capital. There is no Hagia Sophia, no Hippodrome and none of the great Byzantine walls we know today. The city occupies the eastern end of the historic peninsula, with its harbours along the shore.
+We take another step backwards, to two thousand years ago, and the city grows smaller again. We are looking at Byzantion, an ancient port city under Roman rule, centuries before it becomes an imperial capital. 
 
-Over two thousand years, languages, beliefs, architecture and civilisations have changed one after another. At each stop, something we once thought permanent has disappeared from the scene. Yet throughout all this human history, the blue waterway we saw from the ferry, the Bosphorus, seems to have remained in place.
+There is no Hagia Sophia, no Hippodrome and none of the great Byzantine walls we know today. The city occupies the eastern end of the historic peninsula, with its harbours along the shore.
 
-We have seen that cities can disappear. But what about the land on which they are built?
+Over two thousand years, languages, beliefs, architecture and civilisations have changed one after another. At each stop, something we once thought permanent has disappeared from the scene. 
+
+Yet throughout all this human history, the blue waterway we saw from the ferry, the Bosphorus, seems to have remained in place.
 
 ## When the Bosphorus Was Different
 
-We rewind much faster now, travelling twenty thousand years into the past. The cold winds of the Ice Age strike our faces. In places that are now among Istanbul's busiest neighbourhoods, stretches of land untouched by urban development lie before us. There are no harbours, no temples, and no familiar coastline.
+We rewind much faster now, travelling twenty thousand years into the past. 
+
+The cold winds of the Ice Age strike our faces. In places that are now among Istanbul's busiest neighbourhoods, stretches of land untouched by urban development lie before us. There are no harbours, no temples, and no familiar coastline.
 
 ![Woolly mammoths, wild horses, a woolly rhinoceros and cave lions on a snowy Ice Age steppe.](/essays/five-hundred-million-years-beneath-our-feet/ice-age-fauna.jpg "Ice Age fauna, Mauricio Antón — PLoS Biology (CC BY 2.5)")
 
@@ -55,10 +63,11 @@ We are in a world where not only cities but also seas and coastlines look entire
 
 We are hundreds of thousands of years in the past, at the entrance to Yarımburgaz Cave. There are no roads and no familiar human-shaped landscape. Apart from the wind and the distant sounds of animals, all is quiet.
 
-As we step towards the dim entrance of the cave, we notice sharp pieces of stone on the ground, deliberately shaped for a purpose. Our distant human relatives are striking stones against one another to make cutting tools. These people live without cities, agriculture or writing, depending on their surroundings for survival.
+As we step towards the dim entrance of the cave, we notice sharp pieces of stone on the ground, deliberately shaped for a purpose. Our distant human relatives are striking stones against one another to make cutting tools. 
+
+These people live without cities, agriculture or writing, depending on their surroundings for survival.
 
 ![A nineteenth-century painting of Stone Age people gathered around fires at the mouth of a cave in a wooded valley.](/essays/five-hundred-million-years-beneath-our-feet/stone-age-cave.jpg "An imagined Stone Age scene, Hugo Darnaut — Wikimedia Commons (public domain)")
-
 
 But they are not the cave's only inhabitants. Large cave bears, animals that have since disappeared, also live in this region. The darker chambers offer them natural shelter.
 
