@@ -26,7 +26,7 @@ import {
 import styles from "./essays.module.css";
 
 const DESCRIPTION =
-  "Long-form writing on reading, attention, philosophy and the quiet habits of a curious life. Old ideas, turned toward the way we live now.";
+  "Long-form essays for curious minds. Exploring ideas, stories, and perspectives that help us see the world differently.";
 
 export const metadata: Metadata = {
   title: "Essays — Cogletta",
