@@ -1,6 +1,6 @@
 ---
 title: "How We Chose to Mark the Longest Night"
-description: "Can a single astronomical event shape human architecture, belief, literature and ritual across millennia?"
+description: "How can a single astronomical event find expression in architecture, belief, literature and ritual? A journey through the meanings different cultures have given to the winter solstice."
 date: "2026-12-20"
 readingMinutes: 8
 coverImage: "/essays/how-we-chose-to-mark-the-longest-night/cover.jpg"
