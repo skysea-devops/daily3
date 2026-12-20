@@ -87,7 +87,7 @@ export default function Navbar() {
               <div className="cg-navlinks" style={{ display: "flex", alignItems: "center", gap: 20 }}>
                 <Link href="/dashboard" style={navLink}>Dashboard</Link>
                 <Link href="/essays" style={navLink}>Essays</Link>
-                <Link href="/interests" style={navLink}>Interests</Link>
+                <Link href="/interests" style={navLink}>Lenses</Link>
                 <Link href="/support" style={navLink}>Support</Link>
               </div>
 
@@ -118,7 +118,7 @@ export default function Navbar() {
                   <div style={dropdownPanel}>
                     <Link href="/dashboard" onClick={() => setNavOpen(false)} style={dropdownItem}>Dashboard</Link>
                     <Link href="/essays" onClick={() => setNavOpen(false)} style={dropdownItem}>Essays</Link>
-                    <Link href="/interests" onClick={() => setNavOpen(false)} style={dropdownItem}>Interests</Link>
+                    <Link href="/interests" onClick={() => setNavOpen(false)} style={dropdownItem}>Lenses</Link>
                     <Link href="/support" onClick={() => setNavOpen(false)} style={dropdownItem}>Support</Link>
                   </div>
                 )}
