@@ -7,10 +7,35 @@ import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import Navbar from "@/components/Navbar";
 import RegisterModal from "@/components/RegisterModal";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORIES, categoryLabel } from "@/lib/categories";
 import CategoryIcon from "@/components/CategoryIcon";
 import { BookOpen, Coffee, HeartHandshake, Headphones, Lightbulb, PenLine, Star, Sun } from "lucide-react";
 
+
+// Ana sayfadaki ornek e-posta. Gercek gunluk e-postanin yapisi; tarih yok.
+const INBOX_SAMPLE = [
+  {
+    cat: "science_environment",
+    title: "Foxfire is the key to this wooden necklace's green glow",
+    source: "Ars Technica",
+    minutes: 6,
+    summary: "Bioluminescent fungi, known as foxfire, emit a soft green glow as they break down decaying wood. Researchers have harnessed it to make a necklace that glows without electricity — a small story about how scientists and artisans are bringing nature's light into everyday design.",
+  },
+  {
+    cat: "culture_style",
+    title: "Satish Gujral and the Making of Modern India",
+    source: "JSTOR Daily",
+    minutes: 6,
+    summary: "Satish Gujral was a pioneering painter and architect who turned personal and collective trauma into modernist work. This essay follows how his art helped shape the visual identity of a newly independent India.",
+  },
+  {
+    cat: "life_work",
+    title: "How Can We Feel Loved If We Don't Feel Known?",
+    source: "Behavioral Scientist",
+    minutes: 8,
+    summary: "We often assume that success, beauty or status will make us feel more loved. Drawing on decades of research, this piece argues that the deepest relationships start with something simpler: being genuinely known by another person.",
+  },
+];
 
 export default function HomePage() {
   const [showModal, setShowModal] = useState(false);
@@ -174,15 +199,30 @@ export default function HomePage() {
         .lp-support-title { font-family: 'Lora', serif; font-size: clamp(1.5rem, 3vw, 1.875rem); font-weight: 600; color: var(--ink); margin: 0 0 10px; line-height: 1.25; }
         .lp-support-body { font-size: 0.9875rem; color: var(--ink-soft); line-height: 1.65; max-width: 520px; margin: 0 0 18px; }
         .lp-support-link { font-size: 0.9375rem; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-        .lp-samples { display: grid; gap: 12px; }
-        .lp-sample { display: flex; gap: 16px; align-items: center; background: var(--white); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; text-decoration: none; color: var(--ink); transition: border-color 0.15s; }
-        .lp-sample:hover, .lp-sample:focus-visible { border-color: var(--accent); outline: none; }
-        .lp-sample-img { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--rule); }
-        .lp-sample-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-        .lp-sample-cat { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-        .lp-sample-title { font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
-        .lp-sample-desc { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.5; }
-        .lp-sample-meta { font-size: 0.8125rem; color: var(--ink-muted); }
+        .lp-mail { display: block; background: #ffffff; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; text-decoration: none; color: #111827; text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: border-color 0.15s; }
+        .lp-mail:hover, .lp-mail:focus-visible { border-color: var(--accent); outline: none; }
+        .lp-mail > span { display: block; }
+        .lp-mail-head { padding: 28px 32px 24px; border-bottom: 1px solid #f3f4f6; }
+        .lp-mail-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+        .lp-mail-brand { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #111827; }
+        .lp-mail-tag { font-size: 13px; color: #9ca3af; }
+        .lp-mail-h { display: block; margin: 18px 0 14px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: #111827; }
+        .lp-mail-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .lp-mail-chip { display: inline-flex; align-items: center; gap: 6px; background: #f3f4f6; color: #4b5563; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+        .lp-mail-dash { display: block; margin-top: 18px; font-size: 15px; font-weight: 600; color: #111827; }
+        .lp-mail-item { display: block; margin: 0 32px; padding: 24px 0; }
+        .lp-mail-item-rule { border-top: 1px solid #f3f4f6; }
+        .lp-mail-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9ca3af; }
+        .lp-mail-title { display: block; margin: 8px 0 6px; font-size: 1.3rem; font-weight: 700; line-height: 1.3; color: #111827; }
+        .lp-mail-meta { display: block; font-size: 14px; font-weight: 500; color: #9ca3af; }
+        .lp-mail-sum { display: block; margin-top: 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.75; color: #374151; }
+        .lp-mail-sum strong { color: #111827; white-space: nowrap; }
+        @media (max-width: 520px) {
+          .lp-mail-head { padding: 22px 20px 20px; }
+          .lp-mail-item { margin: 0 20px; }
+          .lp-mail-h { font-size: 1.3rem; }
+          .lp-mail-title { font-size: 1.15rem; }
+        }
 
         .lp-cta-bottom { text-align: center; padding: 96px 5vw; max-width: 560px; margin: 0 auto; }
         .lp-cta-bottom h2 { font-family: 'Lora', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 600; color: var(--ink); margin-bottom: 16px; line-height: 1.25; }
@@ -414,7 +454,7 @@ export default function HomePage() {
 
         {/* SAMPLE */}
         <div className="lp-band">
-          <div className="lp-band-inner" style={{maxWidth: 640}}>
+          <div className="lp-band-inner" style={{maxWidth: 680}}>
             <p className="lp-label lp-accent-label">A taste of what you'll read</p>
             <h2 className="lp-h2">This is what arrives in your inbox.</h2>
           <div style={{ marginTop: 14, marginBottom: 32 }}>
@@ -422,24 +462,31 @@ export default function HomePage() {
               See full demo page →
             </Link>
           </div>
-            <div className="lp-samples">
-              {[
-                { cat: "philosophy", label: "Philosophy & Ethics", title: "What makes a good life?", desc: "Exploring how ancient ideas can help us navigate modern life.", minutes: 8, img: "/home/sample-philosophy.jpg" },
-                { cat: "science_environment", label: "Science & Environment", title: "Looking beyond our own world", desc: "What our exploration of the universe reveals about ourselves.", minutes: 12, img: "/home/sample-science.jpg" },
-                { cat: "history", label: "History & Culture", title: "What the past leaves behind", desc: "Discovering the everyday lives of people who lived centuries ago.", minutes: 10, img: "/home/sample-history.jpg" },
-              ].map((a) => (
-                <a key={a.title} href="/register/" className="lp-sample" onClick={handleSignupCta}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={a.img} alt="" width={96} height={96} loading="lazy" decoding="async" className="lp-sample-img" />
-                  <span className="lp-sample-body">
-                    <span className="lp-sample-cat">{a.label}</span>
-                    <span className="lp-sample-title">{a.title}</span>
-                    <span className="lp-sample-desc">{a.desc}</span>
-                    <span className="lp-sample-meta">Illustrative article · {a.minutes} min read</span>
-                  </span>
-                </a>
+            {/* Gercek gunluk e-postanin sade bir kopyasi (tarih yok). Ornek
+                makaleler statik; tiklamak kayit akisina gider. */}
+            <a href="/register/" className="lp-mail" onClick={handleSignupCta} aria-label="Sample Cogletta email — start reading">
+              <span className="lp-mail-head">
+                <span className="lp-mail-top">
+                  <span className="lp-mail-brand">Cogletta</span>
+                  <span className="lp-mail-tag">Your daily read</span>
+                </span>
+                <span className="lp-mail-h">Your 3 articles for today are ready.</span>
+                <span className="lp-mail-chips">
+                  {INBOX_SAMPLE.map(a => (
+                    <span key={a.cat} className="lp-mail-chip"><CategoryIcon id={a.cat} size={13} /> {categoryLabel(a.cat)}</span>
+                  ))}
+                </span>
+                <span className="lp-mail-dash">Go to your dashboard →</span>
+              </span>
+              {INBOX_SAMPLE.map((a, i) => (
+                <span key={a.title} className={`lp-mail-item${i > 0 ? " lp-mail-item-rule" : ""}`}>
+                  <span className="lp-mail-cat"><CategoryIcon id={a.cat} size={13} /> {categoryLabel(a.cat)}</span>
+                  <span className="lp-mail-title">{a.title}</span>
+                  <span className="lp-mail-meta">{a.source} · {a.minutes} min read</span>
+                  <span className="lp-mail-sum">{a.summary} <strong>Read full article →</strong></span>
+                </span>
               ))}
-            </div>
+            </a>
           </div>
         </div>
 
