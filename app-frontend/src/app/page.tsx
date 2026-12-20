@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useState, MouseEvent as ReactMouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import Navbar from "@/components/Navbar";
@@ -14,6 +14,16 @@ import { BookOpen, Coffee, HeartHandshake, Headphones, Lightbulb, PenLine, Star,
 
 export default function HomePage() {
   const [showModal, setShowModal] = useState(false);
+  const [lensPreview, setLensPreview] = useState<string | null>(null);
+  const previewLens = CATEGORIES.find(c => c.id === lensPreview) ?? null;
+
+  // Lens onizlemesi Escape ile kapanir.
+  useEffect(() => {
+    if (!lensPreview) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setLensPreview(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lensPreview]);
   const { user, loading } = useAuth();
   const router = useRouter();
 
@@ -83,31 +93,40 @@ export default function HomePage() {
         /* Hero konu kartları — onboarding'deki 9 kategorinin önizlemesi.
            align-items:start bilinçli: satırdaki kartlar kendi yüksekliğinde kalır
            (tasarımda uzun başlıklı kart diğerlerinden uzun). */
-        .lp-topics { max-width: 960px; margin-left: auto; margin-right: auto; margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 48px; }
-        .lp-topics-h2 { font-family: 'Lora', serif; font-size: clamp(1.4rem, 2.6vw, 1.75rem); font-weight: 600; color: var(--ink); margin: 0; }
-        .lp-topics-intro { color: var(--ink-muted); margin: 8px 0 28px; font-size: 0.9375rem; }
-        .lp-topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 760px; margin: 0 auto; text-align: left; }
-                @media (min-width: 900px) { .lp-topic-grid { grid-template-columns: repeat(3, 1fr); } }
-        .lp-topic {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-          min-height: 92px;
-          background: var(--white);
-          border: 1px solid var(--rule);
-          border-radius: 10px;
-          padding: 16px 16px 18px;
-          text-decoration: none;
-          color: var(--ink);
-          transition: border-color 0.15s, box-shadow 0.15s;
+        .lp-hero-break { display: inline; }
+        .lp-lenses { max-width: 1080px; margin: 0 auto; padding: 56px 5vw 72px; scroll-margin-top: 24px; }
+        .lp-lenses-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+        .lp-lenses-head h2 { font-family: 'Lora', serif; font-size: clamp(1.75rem, 3.6vw, 2.4rem); font-weight: 600; line-height: 1.2; color: var(--ink); margin: 0 0 12px; text-wrap: balance; }
+        .lp-lenses-head p { color: var(--ink-soft); font-size: 1rem; line-height: 1.7; margin: 0; }
+        .lp-lens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .lp-lens { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 222px; text-align: left; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+        .lp-lens:hover { border-color: var(--accent); box-shadow: 0 10px 24px rgba(30, 26, 22, 0.04); }
+        .lp-lens-icon { display: block; line-height: 0; margin-bottom: 14px; color: var(--accent); }
+        .lp-lens-title { font-family: 'Lora', serif; font-size: 1.4rem; font-weight: 600; line-height: 1.2; color: var(--ink); margin: 0 0 8px; }
+        .lp-lens-desc { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.65; margin: 0; }
+        .lp-lens-action { align-self: flex-start; background: none; border: 0; padding: 3px 0; color: var(--accent); font-size: 0.8125rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .lp-lens-action:hover { text-decoration: underline; }
+        .lp-lens-backdrop { position: fixed; inset: 0; z-index: 300; background: rgba(33, 26, 19, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .lp-lens-dialog { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; width: 100%; max-width: 620px; max-height: calc(100dvh - 32px); overflow: auto; padding: 32px; box-shadow: 0 24px 80px rgba(39, 28, 21, 0.22); text-align: left; }
+        .lp-lens-dialog-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+        .lp-lens-dialog-top h2 { font-family: 'Lora', serif; font-size: 1.875rem; font-weight: 600; line-height: 1.15; color: var(--ink); margin: 0; }
+        .lp-lens-close { border: 1px solid var(--rule); background: var(--white); border-radius: 50%; width: 34px; height: 34px; flex: none; font-size: 22px; line-height: 1; color: var(--accent); cursor: pointer; }
+        .lp-lens-dialog-desc { color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.65; margin: 14px 0 22px; }
+        .lp-lens-dialog-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+        .lp-focus-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 26px; }
+        .lp-focus-list li { border: 1px solid var(--rule); border-radius: 999px; padding: 7px 12px; font-size: 0.8125rem; background: var(--paper-warm); color: var(--ink); }
+        .lp-lens-dialog-cta { display: inline-block; }
+        @media (max-width: 760px) {
+          .lp-lens-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+          .lp-lens { padding: 19px; min-height: 220px; }
+          .lp-lens-title { font-size: 1.3rem; }
+          .lp-lens-dialog { padding: 24px; }
         }
-        .lp-topic:hover, .lp-topic:focus-visible {
-          border-color: var(--accent);
-          box-shadow: 0 0 0 1px var(--accent);
-          outline: none;
+        @media (max-width: 450px) {
+          .lp-lens-grid { grid-template-columns: 1fr; }
+          .lp-lens { min-height: 0; }
+          .lp-hero-break { display: none; }
         }
-        .lp-topic-icon { display: block; line-height: 0; }
-        .lp-topic-title { display: block; font-size: 0.9375rem; font-weight: 500; line-height: 1.35; color: var(--ink); }
 
         @media (max-width: 760px) {
           .lp-hero { padding-top: 56px; }
@@ -184,41 +203,71 @@ export default function HomePage() {
 
         {/* HERO */}
         <section className="lp-hero">
-          <span className="lp-eyebrow">Curated for you. Every morning.</span>
-          <h1 className="lp-h1">Spend less time scrolling.<br /><em>Read more of what interests you.</em></h1>
+          <span className="lp-eyebrow">A daily ritual for curious minds</span>
+          <h1 className="lp-h1">Every morning, something<br className="lp-hero-break" /> worth discovering.</h1>
           <p className="lp-hero-sub">
-            Thoughtfully selected articles around the topics you care about, ready for you every morning.
+            Thoughtful articles and podcasts, selected for your Lenses. Discover fresh perspectives, unexpected ideas and stories.
           </p>
-          <a href="/register/" className="lp-cta lp-cta-hero" onClick={handleSignupCta}>
-            Start reading for free →
+          <a href="#lenses" className="lp-cta lp-cta-hero">
+            Explore your lenses <span aria-hidden="true">↓</span>
           </a>
-          <span className="lp-note">No credit card required.</span>
-          <div style={{ marginTop: 14 }}>
-            <Link href="/demo" style={{ color: "var(--ink-soft)", fontSize: "0.9375rem", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>
-              or see a demo →
-            </Link>
-          </div>
+          <span className="lp-note">Make a little time for reading, every day.</span>
+        </section>
 
-          {/* TOPICS — kartlar CATEGORIES'ten gelir; yeni kategori eklenince
-              burası da otomatik güncellenir. Karta tıklamak kayıt akışını açar. */}
-          <div className="lp-topics">
-            <h2 className="lp-topics-h2">What do you want to read more about?</h2>
-            <p className="lp-topics-intro">Choose the topics that genuinely interest you.</p>
-            <div className="lp-topic-grid">
-              {CATEGORIES.map(cat => (
-                <a
-                  key={cat.id}
-                  href="/register/"
-                  className="lp-topic"
-                  onClick={handleSignupCta}
+        <div className="lp-divider" />
+
+        {/* LENSES — kartlar CATEGORIES'ten gelir (ad, aciklama, Focus Areas).
+            "Explore this lens" bir onizleme penceresi acar; oradaki CTA kayit
+            akisina gider. */}
+        <section className="lp-lenses" id="lenses" aria-labelledby="lenses-heading">
+          <div className="lp-lenses-head">
+            <h2 id="lenses-heading">Nine lenses to see the world more clearly.</h2>
+            <p>Choose three lenses that genuinely interest you. Each morning brings a fresh selection, one carefully chosen read per lens.</p>
+          </div>
+          <div className="lp-lens-grid">
+            {CATEGORIES.map(cat => (
+              <article key={cat.id} className="lp-lens">
+                <div>
+                  <span className="lp-lens-icon"><CategoryIcon id={cat.id} size={22} /></span>
+                  <h3 className="lp-lens-title">{cat.label}</h3>
+                  <p className="lp-lens-desc">{cat.description}</p>
+                </div>
+                <button
+                  type="button"
+                  className="lp-lens-action"
+                  aria-haspopup="dialog"
+                  aria-label={`Explore ${cat.label}`}
+                  onClick={() => setLensPreview(cat.id)}
                 >
-                  <span className="lp-topic-icon"><CategoryIcon id={cat.id} size={18} /></span>
-                  <span className="lp-topic-title">{cat.label}</span>
-                </a>
-              ))}
-            </div>
+                  Explore this lens <span aria-hidden="true">↗</span>
+                </button>
+              </article>
+            ))}
           </div>
         </section>
+
+        {previewLens && (
+          <div
+            className="lp-lens-backdrop"
+            onClick={e => { if (e.target === e.currentTarget) setLensPreview(null); }}
+          >
+            <div className="lp-lens-dialog" role="dialog" aria-modal="true" aria-labelledby="lens-dialog-title">
+              <div className="lp-lens-dialog-top">
+                <h2 id="lens-dialog-title">{previewLens.label}</h2>
+                <button type="button" className="lp-lens-close" aria-label="Close lens preview" onClick={() => setLensPreview(null)} autoFocus>×</button>
+              </div>
+              <p className="lp-lens-dialog-desc">{previewLens.description}</p>
+              <h3 className="lp-lens-dialog-label">Focus areas</h3>
+              <ul className="lp-focus-list">
+                {previewLens.subTopics.map(t => <li key={t}>{t}</li>)}
+              </ul>
+              <a href="/register/" className="lp-cta lp-lens-dialog-cta" onClick={e => { setLensPreview(null); handleSignupCta(e); }}>
+                Start with this lens →
+              </a>
+            </div>
+          </div>
+        )}
+
          <div className="lp-divider" />
 
         
