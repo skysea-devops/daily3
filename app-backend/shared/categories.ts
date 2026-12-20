@@ -65,7 +65,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: "technology",
     label: "Technology & Humanity",
     emoji: "💡",
-    description: "How the tools we build change the way we live and think",
+    description: "How the tools we build, from software to AI, reshape the way we think, work and live.",
     subTopics: [
       "Artificial Intelligence",
       "Software & Engineering Craft",
@@ -80,7 +80,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: "geopolitics",
     label: "Power & Global Shifts",
     emoji: "🌍",
-    description: "Who shapes the world, and how power moves between states",
+    description: "Beyond the daily headlines: the geography, diplomacy, and rivalries quietly redrawing the map.",
     subTopics: [
       "Global Politics & Diplomacy",
       "Military Strategy & Defence",
@@ -95,7 +95,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: "business_economics",
     label: "Markets, Money & Strategy",
     emoji: "📈",
-    description: "The forces behind markets, companies and the work we do",
+    description: "The human stories behind companies, economies, and the shifting nature of work.",
     subTopics: [
       "Business & Company Stories",
       "Economics & Economic Policy",
@@ -110,7 +110,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: "science_environment",
     label: "Science & the Natural World",
     emoji: "🔬",
-    description: "What research and the living world reveal about how things work",
+    description: "A closer look at the natural world, from the farthest reaches of space to the soil beneath our feet.",
     subTopics: [
       "Scientific Discovery",
       "Cosmos & Physics",
@@ -125,7 +125,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: "life_work",
     label: "Modern Life & Meaning",
     emoji: "💛",
-    description: "The habits, relationships and choices behind a well-lived life",
+    description: "How we spend our days, build lasting relationships, and find focus in a noisy world.",
     subTopics: [
       "Focus, Habits & Productivity",
       "Relationships & Connection",
@@ -140,7 +140,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: "culture_style",
     label: "Art, Culture & Taste",
     emoji: "🎭",
-    description: "Books, film, art and style — and why we find things beautiful",
+    description: "What books, film, design and personal style reveal about who we are.",
     subTopics: [
       "Literature & Books",
       "Film & Music",
@@ -155,7 +155,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: "philosophy",
     label: "Philosophy & Big Ideas",
     emoji: "🧠",
-    description: "Ethics, meaning and the questions of how to live",
+    description: "Timeless questions about what we know, what we value, and how to live well.",
     subTopics: [
       "Ethics & Moral Dilemmas",
       "Political Philosophy",
@@ -170,7 +170,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: "history",
     label: "History & Legacy",
     emoji: "🏛️",
-    description: "How the past explains the present",
+    description: "Forgotten lives, fallen empires, and the turning points that still echo in our present.",
     subTopics: [
       "Ancient Civilisations",
       "The Medieval World",
@@ -185,7 +185,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: "health",
     label: "Mind & Body",
     emoji: "🧬",
-    description: "How we live with our bodies, our minds and time",
+    description: "What science reveals about our brains, our habits, and what it really takes to stay well.",
     subTopics: [
       "Nutrition & Longevity",
       "Brain & Neuroscience",
