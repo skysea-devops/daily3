@@ -39,6 +39,7 @@ What might it have meant for a chamber housing the dead to fill with sunlight on
 We do not know exactly what prayers were said in the chamber, or whether the returning light was meant to honour a deity or simply mark the turning of the seasons. The stones tell us which way the builders looked, but not quite what they believed.
 
 In Neolithic Ireland, the longest night was marked in stone. Half a world away, the same astronomical event took on a very different form.
+
 ![Interior view of the stone passage of Newgrange looking towards the entrance.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-passage.jpg "Inside the Newgrange passage, Dieglop, 2022 — Wikimedia Commons (CC BY-SA 4.0)")
 
 ## The Order of Heaven
