@@ -459,7 +459,7 @@ function SettingsContent() {
               description={
                 isTrial
                   ? "Your trial ends automatically. Subscribe to keep choosing your own three topics."
-                  : "Three topics of your choice, 3 articles and 2 podcasts every day, personalized sub-topics and The Sunday Supplement. $36/year."
+                  : "Three lenses of your choice, 3 articles and 2 podcasts every day, personalized focus areas and The Sunday Supplement. $36/year."
               }
             >
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>

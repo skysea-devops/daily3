@@ -59,7 +59,7 @@ function ProSubtopicOverlay({ category, onClose }: { category: string; onClose: 
         <div style={{ marginBottom: 20 }}>
           <p style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 6 }}>Pro feature</p>
           <h3 style={{ fontFamily: "'Lora', serif", fontSize: "1.25rem", fontWeight: 600, color: "var(--ink)", marginBottom: 6 }}>
-            {category} — sub-topics
+            {category} — focus areas
           </h3>
           <p style={{ fontSize: "0.875rem", color: "var(--ink-soft)", lineHeight: 1.6 }}>
             With Pro, choose the areas within {category} you want to focus on. 
@@ -142,12 +142,12 @@ function SubtopicModal({
         borderRadius: 16, padding: "36px 32px",
       }}>
         <div style={{ marginBottom: 20 }}>
-          <p style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 6 }}>Pro · Sub-topics</p>
+          <p style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 6 }}>Pro · Focus Areas</p>
           <h3 style={{ fontFamily: "'Lora', serif", fontSize: "1.25rem", fontWeight: 600, color: "var(--ink)", marginBottom: 6 }}>
             {category}
           </h3>
           <p style={{ fontSize: "0.875rem", color: "var(--ink-soft)", lineHeight: 1.6 }}>
-            Select up to 3 sub-topics. Leave all unselected to get content from across the whole category.
+            Select up to 3 focus areas. Leave all unselected to get content from across the whole lens.
           </p>
         </div>
 
@@ -191,7 +191,7 @@ function SubtopicModal({
             padding: "11px 0", fontSize: "0.9375rem",
             fontWeight: 600, cursor: "pointer",
           }}>
-            Save sub-topics
+            Save focus areas
           </button>
         </div>
       </div>
@@ -303,7 +303,7 @@ function InterestsForm() {
       }
     } catch (error) {
       console.error("Failed to save interests:", error);
-      alert("Failed to save interests. Please try again.");
+      alert("Failed to save lenses. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -334,19 +334,19 @@ function InterestsForm() {
       <main style={{ maxWidth: 900, margin: "0 auto", padding: "56px 5vw" }}>
 
         <h1 style={{ fontFamily: "'Lora', serif", fontSize: "2rem", fontWeight: 600, color: "var(--ink)", marginBottom: 8 }}>
-          Your interests
+          Your lenses
         </h1>
         <p style={{ fontSize: "0.9375rem", color: "var(--ink-soft)", marginBottom: isPro ? 32 : 8 }}>
           {isPro
-            ? "Pick 3 topics. Your content refreshes every morning"
-            : "A different topic every morning."}
+            ? "Pick 3 lenses. Your content refreshes every morning"
+            : "A different lens every morning."}
         </p>
         {!isPro && (
           <p style={{ fontSize: "0.9375rem", color: "var(--ink-soft)", lineHeight: 1.6, marginBottom: 32 }}>
             <a href="/register#pro" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>
               Upgrade to Pro
             </a>{" "}
-            to pick your own three, with an article for each — plus sub-topics and The Sunday Supplement.
+            to pick your own three, with an article for each — plus focus areas and The Sunday Supplement.
           </p>
         )}
 
@@ -355,7 +355,7 @@ function InterestsForm() {
             background: "#f0fdf4", border: "1px solid #bbf7d0",
             borderRadius: 12, padding: "16px 20px", marginBottom: 28,
           }}>
-            <p style={{ fontSize: "0.9375rem", fontWeight: 600, color: "#166534", display: "flex", alignItems: "center", gap: 6 }}><Check size={16} strokeWidth={2.2} aria-hidden="true" /> Interests saved!</p>
+            <p style={{ fontSize: "0.9375rem", fontWeight: 600, color: "#166534", display: "flex", alignItems: "center", gap: 6 }}><Check size={16} strokeWidth={2.2} aria-hidden="true" /> Lenses saved!</p>
             <p style={{ fontSize: "0.875rem", color: "#15803d", marginTop: 4 }}>
               Your new articles will arrive tomorrow. Today's articles are still available.
             </p>
@@ -423,10 +423,10 @@ function InterestsForm() {
                     <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--accent)", flex: 1, textAlign: "left" }}>
                       {hasSubTopics
                         ? catSubTopics.join(", ")
-                        : "Add sub-topics"}
+                        : "Add focus areas"}
                     </span>
                     {isPro ? (
-                      <Pencil size={13} strokeWidth={1.8} color="var(--accent)" aria-label="Edit sub-topics" />
+                      <Pencil size={13} strokeWidth={1.8} color="var(--accent)" aria-label="Edit focus areas" />
                     ) : (
                       <span style={{ fontSize: "0.7rem", background: "var(--accent)", color: "var(--white)", padding: "2px 7px", borderRadius: 10, fontWeight: 700, letterSpacing: "0.05em", flexShrink: 0 }}>
                         PRO
@@ -445,7 +445,7 @@ function InterestsForm() {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <p style={{ fontSize: "0.875rem", color: "var(--ink-muted)" }}>
             {selected.length === maxTopics
-              ? `Ready! ${maxTopics === 1 ? "Topic" : `${maxTopics} topics`} selected`
+              ? `Ready! ${maxTopics === 1 ? "Lens" : `${maxTopics} lenses`} selected`
               : `${selected.length}/${maxTopics} selected`}
           </p>
           <button onClick={handleSave} disabled={selected.length !== maxTopics || loading || showTomorrow}
@@ -455,7 +455,7 @@ function InterestsForm() {
               padding: "12px 28px", fontSize: "0.9375rem", fontWeight: 600,
               cursor: "pointer", opacity: (selected.length !== maxTopics || loading || showTomorrow) ? 0.3 : 1,
             }}>
-            {loading ? "Saving..." : saved ? <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>Saved! <Check size={16} strokeWidth={2.2} aria-hidden="true" /></span> : "Save interests"}
+            {loading ? "Saving..." : saved ? <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>Saved! <Check size={16} strokeWidth={2.2} aria-hidden="true" /></span> : "Save lenses"}
           </button>
         </div>
         )}

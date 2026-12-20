@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
+import { CATEGORIES } from "@/lib/categories";
 import CategoryIcon from "@/components/CategoryIcon";
 import { Headphones } from "lucide-react";
 
@@ -11,25 +12,15 @@ function DemoIcon({ icon, size = 15, color }: { icon: string; size?: number; col
     : <CategoryIcon id={icon} size={size} color={color} />;
 }
 
-// STATİK SNAPSHOT — bilerek constants'tan bağımsız. Demo bir pazarlama anlık
-// görüntüsü; canlı kategoriler değişse bile burası sabit kalır. Gerekirse ELLE güncelle.
-const DEMO_CATEGORIES: { id: string; label: string; description: string; subTopics: string[] }[] = [
-  { id: "technology", label: "Technology & Software", description: "AI, engineering, hardware, and the industry around them", subTopics: ["Software & DevOps", "Emerging Tech", "AI & Machine Learning", "Security & Cybersecurity", "Hardware & Semiconductors", "Tech Policy & Society"] },
-  { id: "geopolitics", label: "Geopolitics & Security", description: "Strategy, defence, and how states contend with each other", subTopics: ["World Politics", "Military & Defence", "Europe", "Middle East", "Asia & the Pacific", "Russia & Eurasia"] },
-  { id: "business_economics", label: "Business & Economics", description: "Markets, management, and the forces behind them", subTopics: ["Business", "Economics", "Startups & Venture", "Strategy & Leadership", "Markets & Finance", "Future of Work"] },
-  { id: "science_environment", label: "Science, Environment & Agriculture", description: "Research, climate, farming, and the living world", subTopics: ["Science", "Space & Physics", "Biology & Genetics", "Environment", "Climate & Energy", "Nature & Conservation", "Agriculture", "Livestock & Animals", "Plants & Botany"] },
-  { id: "life_work", label: "Life, Work & Wellbeing", description: "Focus, habits, relationships, and living well", subTopics: ["Productivity", "Life & Relationships", "Focus & Deep Work", "Habits & Systems", "Career & Life Balance", "Self-Development"] },
-  { id: "culture_style", label: "Culture & Style", description: "Literature, film, art, design, and what we wear", subTopics: ["Arts & Culture", "Fashion & Style", "Literature & Books", "Film & Music", "Menswear", "Womenswear"] },
-  { id: "philosophy", label: "Philosophy & Ethics", description: "Moral thought, political philosophy, and how to think", subTopics: ["Moral Philosophy", "Political Philosophy", "Existentialism", "Applied Ethics", "Philosophy of Mind", "Logic & Epistemology"] },
-  { id: "history", label: "History", description: "Ancient to modern — events, people, civilisations", subTopics: ["Ancient History", "Medieval", "Modern History", "Military History", "Social History", "Cultural History"] },
-  { id: "health", label: "Health", description: "Medicine, longevity, mental health, public health", subTopics: ["Nutrition & Longevity", "Mental Health", "Neuroscience", "Exercise Science", "Medicine & Research", "Public Health"] },
-];
+// Lens'ler ve Focus Area'lar canli tanimdan gelir; yeniden adlandirmada demo
+// eskimesin (2026-12-20 Lens gecisi).
+const DEMO_CATEGORIES = CATEGORIES;
 
 // Statik, gerçekçi örnek kartlar. CANLI ÜRETİM DEĞİL — demo amaçlı sabit veri.
 const SAMPLE_ARTICLES = [
   {
     icon: "life_work",
-    category: "Life, Work & Wellbeing",
+    category: "Modern Life & Meaning",
     title: "How Can We Feel Loved If We Don’t Feel Known?",
     source: "Behavioral Scientist",
     readingTime: "8 min read",
@@ -39,28 +30,28 @@ const SAMPLE_ARTICLES = [
       "Explores decades of psychological research and argues that the deepest relationships begin with something surprisingly simple: feeling genuinely known by another person..",
   },
   {
-    icon: "science_environment",
-    category: "Science & Environment",
+    icon: "health",
+    category: "Mind & Body",
     title: "The Quiet Revolution in How We Map the Brain",
     source: "Quanta Magazine",
     readingTime: "6 min read",
     summary:
       "New imaging techniques are changing what neuroscientists can see, opening fresh questions about memory, attention, and how the brain reorganizes itself.",
     reason:
-      "A deep, well-sourced explainer that fits your Neuroscience sub-topic without drowning you in jargon.",
+      "A deep, well-sourced explainer that fits your Brain & Neuroscience focus area without drowning you in jargon.",
   },
 ];
 
 const SAMPLE_PODCAST = {
   icon: "podcast",
-  category: "Technology & Software",
+  category: "Technology & Humanity",
   title: "What Small AI Models Change for Everyone",
   source: "The World Unpacked",
   readingTime: "42 min listen",
   summary:
     "A conversation on why compact, efficient models may matter more than the largest ones — for cost, privacy, and who gets to build with AI.",
   reason:
-    "Picked for your Emerging Tech interest: a considered discussion, not a news recap.",
+    "Picked for your Artificial Intelligence focus area: a considered discussion, not a news recap.",
 };
 
 export default function DemoPage() {
@@ -84,9 +75,6 @@ export default function DemoPage() {
       {/* Sample dashboard */}
       <main style={{ maxWidth: 720, margin: "0 auto", padding: "16px 5vw 8px" }}>
         <div style={{ marginBottom: 20 }}>
-          <p style={{ fontSize: "0.8125rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--ink-muted)" }}>
-            Monday, 14 July
-          </p>
           <h2 style={{ fontFamily: "'Lora', serif", fontSize: "1.6rem", fontWeight: 600, color: "var(--ink)", marginTop: 4 }}>
             Your Cogletta
           </h2>
@@ -118,7 +106,7 @@ export default function DemoPage() {
               From <strong style={{ color: "var(--ink)" }}>Cogletta</strong> &lt;read@cogletta.com&gt;
             </div>
             <div style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--ink)", marginTop: 2 }}>
-              Your Cogletta for Monday, 14 July is ready
+              Your Cogletta is ready
             </div>
           </div>
 
@@ -157,8 +145,8 @@ export default function DemoPage() {
 
         <div style={{ background: "var(--white)", border: "1px solid var(--rule)", borderRadius: 16, overflow: "hidden" }}>
           {[
-            ["Interests you can follow", "-", "3"],
-            ["Sub-topics within each interest", "—", "Yes"],
+            ["Lenses you can follow", "1", "3"],
+            ["Focus areas within each lens", "—", "Yes"],
             ["Daily curated article", "1", "3"],
             ["Daily podcast pick", "1", "2"],
             ["Sunday Supplement", "—", "Yes"],
@@ -186,13 +174,13 @@ export default function DemoPage() {
         </div>
       </section>
 
-      {/* All interests + sub-topics */}
+      {/* All lenses + focus areas */}
       <section style={{ maxWidth: 900, margin: "0 auto", padding: "48px 5vw 8px" }}>
         <h2 style={{ fontFamily: "'Lora', serif", fontSize: "1.5rem", fontWeight: 600, color: "var(--ink)", marginBottom: 6, textAlign: "center" }}>
           Choose what you follow
         </h2>
         <p style={{ fontSize: "0.9375rem", color: "var(--ink-soft)", textAlign: "center", marginBottom: 28, maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
-          {DEMO_CATEGORIES.length} interests, each with focused sub-topics. On Pro, pick the sub-topics you want and every pick gets even more relevant.
+          {DEMO_CATEGORIES.length} lenses, each with its own focus areas. On Pro, pick the focus areas you want and every pick gets even more relevant.
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 14 }}>
@@ -225,7 +213,7 @@ export default function DemoPage() {
           Build your reading habit
         </h2>
         <p style={{ fontSize: "1rem", color: "var(--ink-soft)", lineHeight: 1.7, marginBottom: 24, maxWidth: 500, marginLeft: "auto", marginRight: "auto" }}>
-          Start your free trial today with all  Pro features. Preview the full Pro experience — 3 topics, 3 daily articles, podcasts, and more.
+          Start your free trial today with all  Pro features. Preview the full Pro experience — 3 lenses, 3 daily articles, podcasts, and more.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <Link href="/register" style={{

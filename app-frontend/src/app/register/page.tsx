@@ -59,10 +59,10 @@ const FREE_FEATURES: Feature[] = [
 
 const PRO_FEATURES: Feature[] = [
   { Icon: Check, text: "Everything in Free" },
-  { Icon: Layers, text: "Choose 3 topics that interest you" },
+  { Icon: Layers, text: "Choose 3 lenses on the world" },
   { Icon: BookOpen, text: "3 curated articles every day" },
   { Icon: Headphones, text: "2 daily podcast recommendations" },
-  { Icon: SlidersHorizontal, text: "Personalized sub-topics" },
+  { Icon: SlidersHorizontal, text: "Personalized focus areas" },
   { Icon: Sun, text: "Sunday Supplement" },
 ];
 

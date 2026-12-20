@@ -2,18 +2,53 @@
 "use client";
 
 import Link from "next/link";
-import { useState, MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useState, MouseEvent as ReactMouseEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import Navbar from "@/components/Navbar";
 import RegisterModal from "@/components/RegisterModal";
-import { CATEGORIES } from "@/lib/categories";
+import { CATEGORIES, categoryLabel } from "@/lib/categories";
 import CategoryIcon from "@/components/CategoryIcon";
 import { BookOpen, Coffee, HeartHandshake, Headphones, Lightbulb, PenLine, Star, Sun } from "lucide-react";
 
 
+// Ana sayfadaki ornek e-posta. Gercek gunluk e-postanin yapisi; tarih yok.
+const INBOX_SAMPLE = [
+  {
+    cat: "science_environment",
+    title: "Foxfire is the key to this wooden necklace's green glow",
+    source: "Ars Technica",
+    minutes: 6,
+    summary: "Bioluminescent fungi, known as foxfire, emit a soft green glow as they break down decaying wood. Researchers have harnessed it to make a necklace that glows without electricity — a small story about how scientists and artisans are bringing nature's light into everyday design.",
+  },
+  {
+    cat: "culture_style",
+    title: "Satish Gujral and the Making of Modern India",
+    source: "JSTOR Daily",
+    minutes: 6,
+    summary: "Satish Gujral was a pioneering painter and architect who turned personal and collective trauma into modernist work. This essay follows how his art helped shape the visual identity of a newly independent India.",
+  },
+  {
+    cat: "life_work",
+    title: "How Can We Feel Loved If We Don't Feel Known?",
+    source: "Behavioral Scientist",
+    minutes: 8,
+    summary: "We often assume that success, beauty or status will make us feel more loved. Drawing on decades of research, this piece argues that the deepest relationships start with something simpler: being genuinely known by another person.",
+  },
+];
+
 export default function HomePage() {
   const [showModal, setShowModal] = useState(false);
+  const [lensPreview, setLensPreview] = useState<string | null>(null);
+  const previewLens = CATEGORIES.find(c => c.id === lensPreview) ?? null;
+
+  // Lens onizlemesi Escape ile kapanir.
+  useEffect(() => {
+    if (!lensPreview) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setLensPreview(null); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lensPreview]);
   const { user, loading } = useAuth();
   const router = useRouter();
 
@@ -83,31 +118,40 @@ export default function HomePage() {
         /* Hero konu kartları — onboarding'deki 9 kategorinin önizlemesi.
            align-items:start bilinçli: satırdaki kartlar kendi yüksekliğinde kalır
            (tasarımda uzun başlıklı kart diğerlerinden uzun). */
-        .lp-topics { max-width: 960px; margin-left: auto; margin-right: auto; margin-top: 64px; border-top: 1px solid var(--rule); padding-top: 48px; }
-        .lp-topics-h2 { font-family: 'Lora', serif; font-size: clamp(1.4rem, 2.6vw, 1.75rem); font-weight: 600; color: var(--ink); margin: 0; }
-        .lp-topics-intro { color: var(--ink-muted); margin: 8px 0 28px; font-size: 0.9375rem; }
-        .lp-topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 760px; margin: 0 auto; text-align: left; }
-                @media (min-width: 900px) { .lp-topic-grid { grid-template-columns: repeat(3, 1fr); } }
-        .lp-topic {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-          min-height: 92px;
-          background: var(--white);
-          border: 1px solid var(--rule);
-          border-radius: 10px;
-          padding: 16px 16px 18px;
-          text-decoration: none;
-          color: var(--ink);
-          transition: border-color 0.15s, box-shadow 0.15s;
+        .lp-hero-break { display: inline; }
+        .lp-lenses { max-width: 1080px; margin: 0 auto; padding: 56px 5vw 72px; scroll-margin-top: 24px; }
+        .lp-lenses-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+        .lp-lenses-head h2 { font-family: 'Lora', serif; font-size: clamp(1.75rem, 3.6vw, 2.4rem); font-weight: 600; line-height: 1.2; color: var(--ink); margin: 0 0 12px; text-wrap: balance; }
+        .lp-lenses-head p { color: var(--ink-soft); font-size: 1rem; line-height: 1.7; margin: 0; }
+        .lp-lens-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+        .lp-lens { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-height: 222px; text-align: left; transition: border-color 0.18s ease, box-shadow 0.18s ease; }
+        .lp-lens:hover { border-color: var(--accent); box-shadow: 0 10px 24px rgba(30, 26, 22, 0.04); }
+        .lp-lens-icon { display: block; line-height: 0; margin-bottom: 14px; color: var(--accent); }
+        .lp-lens-title { font-family: 'Lora', serif; font-size: 1.4rem; font-weight: 600; line-height: 1.2; color: var(--ink); margin: 0 0 8px; }
+        .lp-lens-desc { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.65; margin: 0; }
+        .lp-lens-action { align-self: flex-start; background: none; border: 0; padding: 3px 0; color: var(--accent); font-size: 0.8125rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+        .lp-lens-action:hover { text-decoration: underline; }
+        .lp-lens-backdrop { position: fixed; inset: 0; z-index: 300; background: rgba(33, 26, 19, 0.45); display: flex; align-items: center; justify-content: center; padding: 16px; }
+        .lp-lens-dialog { background: var(--white); border: 1px solid var(--rule); border-radius: 16px; width: 100%; max-width: 620px; max-height: calc(100dvh - 32px); overflow: auto; padding: 32px; box-shadow: 0 24px 80px rgba(39, 28, 21, 0.22); text-align: left; }
+        .lp-lens-dialog-top { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+        .lp-lens-dialog-top h2 { font-family: 'Lora', serif; font-size: 1.875rem; font-weight: 600; line-height: 1.15; color: var(--ink); margin: 0; }
+        .lp-lens-close { border: 1px solid var(--rule); background: var(--white); border-radius: 50%; width: 34px; height: 34px; flex: none; font-size: 22px; line-height: 1; color: var(--accent); cursor: pointer; }
+        .lp-lens-dialog-desc { color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.65; margin: 14px 0 22px; }
+        .lp-lens-dialog-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+        .lp-focus-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 26px; }
+        .lp-focus-list li { border: 1px solid var(--rule); border-radius: 999px; padding: 7px 12px; font-size: 0.8125rem; background: var(--paper-warm); color: var(--ink); }
+        .lp-lens-dialog-cta { display: inline-block; }
+        @media (max-width: 760px) {
+          .lp-lens-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+          .lp-lens { padding: 19px; min-height: 220px; }
+          .lp-lens-title { font-size: 1.3rem; }
+          .lp-lens-dialog { padding: 24px; }
         }
-        .lp-topic:hover, .lp-topic:focus-visible {
-          border-color: var(--accent);
-          box-shadow: 0 0 0 1px var(--accent);
-          outline: none;
+        @media (max-width: 450px) {
+          .lp-lens-grid { grid-template-columns: 1fr; }
+          .lp-lens { min-height: 0; }
+          .lp-hero-break { display: none; }
         }
-        .lp-topic-icon { display: block; line-height: 0; }
-        .lp-topic-title { display: block; font-size: 0.9375rem; font-weight: 500; line-height: 1.35; color: var(--ink); }
 
         @media (max-width: 760px) {
           .lp-hero { padding-top: 56px; }
@@ -155,15 +199,30 @@ export default function HomePage() {
         .lp-support-title { font-family: 'Lora', serif; font-size: clamp(1.5rem, 3vw, 1.875rem); font-weight: 600; color: var(--ink); margin: 0 0 10px; line-height: 1.25; }
         .lp-support-body { font-size: 0.9875rem; color: var(--ink-soft); line-height: 1.65; max-width: 520px; margin: 0 0 18px; }
         .lp-support-link { font-size: 0.9375rem; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-        .lp-samples { display: grid; gap: 12px; }
-        .lp-sample { display: flex; gap: 16px; align-items: center; background: var(--white); border: 1px solid var(--rule); border-radius: 10px; padding: 14px; text-decoration: none; color: var(--ink); transition: border-color 0.15s; }
-        .lp-sample:hover, .lp-sample:focus-visible { border-color: var(--accent); outline: none; }
-        .lp-sample-img { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--rule); }
-        .lp-sample-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-        .lp-sample-cat { font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-        .lp-sample-title { font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
-        .lp-sample-desc { font-size: 0.875rem; color: var(--ink-soft); line-height: 1.5; }
-        .lp-sample-meta { font-size: 0.8125rem; color: var(--ink-muted); }
+        .lp-mail { display: block; background: #ffffff; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; text-decoration: none; color: #111827; text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: border-color 0.15s; }
+        .lp-mail:hover, .lp-mail:focus-visible { border-color: var(--accent); outline: none; }
+        .lp-mail > span { display: block; }
+        .lp-mail-head { padding: 28px 32px 24px; border-bottom: 1px solid #f3f4f6; }
+        .lp-mail-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+        .lp-mail-brand { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #111827; }
+        .lp-mail-tag { font-size: 13px; color: #9ca3af; }
+        .lp-mail-h { display: block; margin: 18px 0 14px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: #111827; }
+        .lp-mail-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .lp-mail-chip { display: inline-flex; align-items: center; gap: 6px; background: #f3f4f6; color: #4b5563; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
+        .lp-mail-dash { display: block; margin-top: 18px; font-size: 15px; font-weight: 600; color: #111827; }
+        .lp-mail-item { display: block; margin: 0 32px; padding: 24px 0; }
+        .lp-mail-item-rule { border-top: 1px solid #f3f4f6; }
+        .lp-mail-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9ca3af; }
+        .lp-mail-title { display: block; margin: 8px 0 6px; font-size: 1.3rem; font-weight: 700; line-height: 1.3; color: #111827; }
+        .lp-mail-meta { display: block; font-size: 14px; font-weight: 500; color: #9ca3af; }
+        .lp-mail-sum { display: block; margin-top: 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.75; color: #374151; }
+        .lp-mail-sum strong { color: #111827; white-space: nowrap; }
+        @media (max-width: 520px) {
+          .lp-mail-head { padding: 22px 20px 20px; }
+          .lp-mail-item { margin: 0 20px; }
+          .lp-mail-h { font-size: 1.3rem; }
+          .lp-mail-title { font-size: 1.15rem; }
+        }
 
         .lp-cta-bottom { text-align: center; padding: 96px 5vw; max-width: 560px; margin: 0 auto; }
         .lp-cta-bottom h2 { font-family: 'Lora', serif; font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 600; color: var(--ink); margin-bottom: 16px; line-height: 1.25; }
@@ -184,41 +243,71 @@ export default function HomePage() {
 
         {/* HERO */}
         <section className="lp-hero">
-          <span className="lp-eyebrow">Curated for you. Every morning.</span>
-          <h1 className="lp-h1">Spend less time scrolling.<br /><em>Read more of what interests you.</em></h1>
+          <span className="lp-eyebrow">A daily ritual for curious minds</span>
+          <h1 className="lp-h1">Every morning, something<br className="lp-hero-break" /> worth discovering.</h1>
           <p className="lp-hero-sub">
-            Thoughtfully selected articles around the topics you care about, ready for you every morning.
+            Thoughtful articles and podcasts, selected for your Lenses. Discover fresh perspectives, unexpected ideas and stories.
           </p>
-          <a href="/register/" className="lp-cta lp-cta-hero" onClick={handleSignupCta}>
-            Start reading for free →
+          <a href="#lenses" className="lp-cta lp-cta-hero">
+            Explore your lenses <span aria-hidden="true">↓</span>
           </a>
-          <span className="lp-note">No credit card required.</span>
-          <div style={{ marginTop: 14 }}>
-            <Link href="/demo" style={{ color: "var(--ink-soft)", fontSize: "0.9375rem", fontWeight: 600, textDecoration: "underline", textUnderlineOffset: 3 }}>
-              or see a demo →
-            </Link>
-          </div>
+          <span className="lp-note">Make a little time for reading, every day.</span>
+        </section>
 
-          {/* TOPICS — kartlar CATEGORIES'ten gelir; yeni kategori eklenince
-              burası da otomatik güncellenir. Karta tıklamak kayıt akışını açar. */}
-          <div className="lp-topics">
-            <h2 className="lp-topics-h2">What do you want to read more about?</h2>
-            <p className="lp-topics-intro">Choose the topics that genuinely interest you.</p>
-            <div className="lp-topic-grid">
-              {CATEGORIES.map(cat => (
-                <a
-                  key={cat.id}
-                  href="/register/"
-                  className="lp-topic"
-                  onClick={handleSignupCta}
+        <div className="lp-divider" />
+
+        {/* LENSES — kartlar CATEGORIES'ten gelir (ad, aciklama, Focus Areas).
+            "Explore this lens" bir onizleme penceresi acar; oradaki CTA kayit
+            akisina gider. */}
+        <section className="lp-lenses" id="lenses" aria-labelledby="lenses-heading">
+          <div className="lp-lenses-head">
+            <h2 id="lenses-heading">Nine lenses to see the world more clearly.</h2>
+            <p>Choose three lenses that genuinely interest you. Each morning brings a fresh selection, one carefully chosen read per lens.</p>
+          </div>
+          <div className="lp-lens-grid">
+            {CATEGORIES.map(cat => (
+              <article key={cat.id} className="lp-lens">
+                <div>
+                  <span className="lp-lens-icon"><CategoryIcon id={cat.id} size={22} /></span>
+                  <h3 className="lp-lens-title">{cat.label}</h3>
+                  <p className="lp-lens-desc">{cat.description}</p>
+                </div>
+                <button
+                  type="button"
+                  className="lp-lens-action"
+                  aria-haspopup="dialog"
+                  aria-label={`Explore ${cat.label}`}
+                  onClick={() => setLensPreview(cat.id)}
                 >
-                  <span className="lp-topic-icon"><CategoryIcon id={cat.id} size={18} /></span>
-                  <span className="lp-topic-title">{cat.label}</span>
-                </a>
-              ))}
-            </div>
+                  Explore this lens <span aria-hidden="true">↗</span>
+                </button>
+              </article>
+            ))}
           </div>
         </section>
+
+        {previewLens && (
+          <div
+            className="lp-lens-backdrop"
+            onClick={e => { if (e.target === e.currentTarget) setLensPreview(null); }}
+          >
+            <div className="lp-lens-dialog" role="dialog" aria-modal="true" aria-labelledby="lens-dialog-title">
+              <div className="lp-lens-dialog-top">
+                <h2 id="lens-dialog-title">{previewLens.label}</h2>
+                <button type="button" className="lp-lens-close" aria-label="Close lens preview" onClick={() => setLensPreview(null)} autoFocus>×</button>
+              </div>
+              <p className="lp-lens-dialog-desc">{previewLens.description}</p>
+              <h3 className="lp-lens-dialog-label">Focus areas</h3>
+              <ul className="lp-focus-list">
+                {previewLens.subTopics.map(t => <li key={t}>{t}</li>)}
+              </ul>
+              <a href="/register/" className="lp-cta lp-lens-dialog-cta" onClick={e => { setLensPreview(null); handleSignupCta(e); }}>
+                Start with this lens →
+              </a>
+            </div>
+          </div>
+        )}
+
          <div className="lp-divider" />
 
         
@@ -365,7 +454,7 @@ export default function HomePage() {
 
         {/* SAMPLE */}
         <div className="lp-band">
-          <div className="lp-band-inner" style={{maxWidth: 640}}>
+          <div className="lp-band-inner" style={{maxWidth: 680}}>
             <p className="lp-label lp-accent-label">A taste of what you'll read</p>
             <h2 className="lp-h2">This is what arrives in your inbox.</h2>
           <div style={{ marginTop: 14, marginBottom: 32 }}>
@@ -373,24 +462,31 @@ export default function HomePage() {
               See full demo page →
             </Link>
           </div>
-            <div className="lp-samples">
-              {[
-                { cat: "philosophy", label: "Philosophy & Ethics", title: "What makes a good life?", desc: "Exploring how ancient ideas can help us navigate modern life.", minutes: 8, img: "/home/sample-philosophy.jpg" },
-                { cat: "science_environment", label: "Science & Environment", title: "Looking beyond our own world", desc: "What our exploration of the universe reveals about ourselves.", minutes: 12, img: "/home/sample-science.jpg" },
-                { cat: "history", label: "History & Culture", title: "What the past leaves behind", desc: "Discovering the everyday lives of people who lived centuries ago.", minutes: 10, img: "/home/sample-history.jpg" },
-              ].map((a) => (
-                <a key={a.title} href="/register/" className="lp-sample" onClick={handleSignupCta}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={a.img} alt="" width={96} height={96} loading="lazy" decoding="async" className="lp-sample-img" />
-                  <span className="lp-sample-body">
-                    <span className="lp-sample-cat">{a.label}</span>
-                    <span className="lp-sample-title">{a.title}</span>
-                    <span className="lp-sample-desc">{a.desc}</span>
-                    <span className="lp-sample-meta">Illustrative article · {a.minutes} min read</span>
-                  </span>
-                </a>
+            {/* Gercek gunluk e-postanin sade bir kopyasi (tarih yok). Ornek
+                makaleler statik; tiklamak kayit akisina gider. */}
+            <a href="/register/" className="lp-mail" onClick={handleSignupCta} aria-label="Sample Cogletta email — start reading">
+              <span className="lp-mail-head">
+                <span className="lp-mail-top">
+                  <span className="lp-mail-brand">Cogletta</span>
+                  <span className="lp-mail-tag">Your daily read</span>
+                </span>
+                <span className="lp-mail-h">Your 3 articles for today are ready.</span>
+                <span className="lp-mail-chips">
+                  {INBOX_SAMPLE.map(a => (
+                    <span key={a.cat} className="lp-mail-chip"><CategoryIcon id={a.cat} size={13} /> {categoryLabel(a.cat)}</span>
+                  ))}
+                </span>
+                <span className="lp-mail-dash">Go to your dashboard →</span>
+              </span>
+              {INBOX_SAMPLE.map((a, i) => (
+                <span key={a.title} className={`lp-mail-item${i > 0 ? " lp-mail-item-rule" : ""}`}>
+                  <span className="lp-mail-cat"><CategoryIcon id={a.cat} size={13} /> {categoryLabel(a.cat)}</span>
+                  <span className="lp-mail-title">{a.title}</span>
+                  <span className="lp-mail-meta">{a.source} · {a.minutes} min read</span>
+                  <span className="lp-mail-sum">{a.summary} <strong>Read full article →</strong></span>
+                </span>
               ))}
-            </div>
+            </a>
           </div>
         </div>
 
