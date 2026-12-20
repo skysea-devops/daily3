@@ -40,8 +40,6 @@ What might it have meant for a chamber housing the dead to fill with sunlight on
 
 Archaeologists suggest that the monument may have served as a symbolic link between death and rebirth, with the ancestors resting in darkness becoming part of a new cycle as the light returned.
 
-We do not know exactly what prayers were said in the chamber, or whether the returning light was meant to honour a deity or simply mark the turning of the seasons. The stones tell us which way the builders looked, but not quite what they believed.
-
 In Neolithic Ireland, the longest night was marked in stone. Half a world away, the same astronomical event took on a very different form.
 
 
