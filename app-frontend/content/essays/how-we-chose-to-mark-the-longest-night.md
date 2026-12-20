@@ -40,9 +40,9 @@ Today, as a result, the sunlight entering Newgrange falls a few metres short of 
 
 The monument was remarkably well aligned with the sky of the Neolithic builders’ own time.
 
-![Interior view of the stone passage of Newgrange looking towards the entrance.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-passage.jpg "Inside the Newgrange passage, Dieglop, 2022 — Wikimedia Commons (CC BY-SA 4.0)")
-
 What might it have meant for a chamber housing the dead to fill with sunlight on the morning after the longest night of the year? Archaeologists suggest that the monument may have served as a symbolic link between death and rebirth, with the ancestors resting in darkness becoming part of a new cycle as the light returned.
+
+![Interior view of the stone passage of Newgrange looking towards the entrance.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-passage.jpg "Inside the Newgrange passage, Dieglop, 2022 — Wikimedia Commons (CC BY-SA 4.0)")
 
 We do not know exactly what prayers were said in the chamber, or whether the returning light was meant to honour a deity or simply mark the turning of the seasons. The stones tell us which way the builders looked, but not quite what they believed.
 
@@ -56,11 +56,11 @@ At the heart of this tradition are the concepts of yin and yang. Rather than phy
 
 In this view, the winter solstice is the point at which yin, associated with darkness and cold, is at its strongest. Yet nothing in nature stays the same forever. From that moment, yang, associated with light and vitality, begins to grow stronger. The darkest night of the year also marks the beginning of the return of light.
 
+![An archival photograph of the gates and altar at the Temple of Heaven in Beijing.](/essays/how-we-chose-to-mark-the-longest-night/altar-of-heaven-1920s.jpg "Altar of Heaven, Beijing, Harold Stephen Bucklin, c. 1923–1924 — Digital Commonwealth via Wikimedia Commons (public domain)")
+
 The winter solstice was the occasion for one of imperial China’s most important religious ceremonies. The emperor, known as the “Son of Heaven”, was seen as a link between Heaven and Earth. During the Ming and Qing dynasties, emperors visited the Temple of Heaven (Tiantan) in Beijing each winter solstice.
 
 For three days beforehand, they abstained from meat, alcohol and worldly pursuits. The ceremony began before dawn, with offerings to Heaven, the burning of incense and prayers for a fruitful year and peace throughout the country.
-
-![An archival photograph of the gates and altar at the Temple of Heaven in Beijing.](/essays/how-we-chose-to-mark-the-longest-night/altar-of-heaven-1920s.jpg "Altar of Heaven, Beijing, Harold Stephen Bucklin, c. 1923–1924 — Digital Commonwealth via Wikimedia Commons (public domain)")
 
 This understanding of the cosmos is reflected in the temple’s architecture. In traditional Chinese belief, Heaven was thought to be round and Earth square. This is why the temple’s main buildings and altar are circular.
 
