@@ -11,9 +11,13 @@ access: free
 ---
 ## A Turning Point in the Sky
 
-On the morning of 21 December 1967, in County Meath, Ireland, archaeologist Michael J. O’Kelly walked through a narrow stone passage and stood waiting in the centre of a pitch-dark chamber. Outside, the sky had not yet emerged from its leaden grey. O’Kelly was there to investigate a story whispered among local people for generations: on the shortest day of the year, sunlight was said to reach the heart of this enclosed stone structure.
+On the morning of 21 December 1967, in County Meath, Ireland, archaeologist Michael J. O’Kelly walked through a narrow stone passage and stood waiting in the centre of a pitch-dark chamber. 
 
-As the minutes passed, a narrow beam of light began to filter through an opening above the entrance. It first touched the floor of the sloping passage, then slowly advanced towards O’Kelly’s feet, reaching the very centre of the burial chamber. For a few minutes, reflected sunlight illuminated the stone walls before quietly retreating the way it had come.
+Outside, the sky had not yet emerged from its leaden grey. O’Kelly was there to investigate a story whispered among local people for generations: on the shortest day of the year, sunlight was said to reach the heart of this enclosed stone structure.
+
+As the minutes passed, a narrow beam of light began to filter through an opening above the entrance. It first touched the floor of the sloping passage, then slowly advanced towards O’Kelly’s feet, reaching the very centre of the burial chamber. 
+
+For a few minutes, reflected sunlight illuminated the stone walls before quietly retreating the way it had come.
 
 ![A narrow stone passage at Newgrange, seen from inside the tomb.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-tomb-interior.jpg "The interior of Newgrange, Kevin Higgins, 2019 — Geograph Ireland (CC BY-SA 2.0)")
 
@@ -31,9 +35,9 @@ But the real secret of Newgrange lies in a small rectangular opening just above 
 
 The narrow beam of light that O’Kelly witnessed has, in fact, been keeping the same winter appointment for more than five thousand years.
 
-The precision of this alignment reveals an even more remarkable detail when examined through modern science. Calculations published by physicist Tom Ray in Nature in 1989, along with a more recent assessment by archaeoastronomer Frank Prendergast in 2024, remind us that the Earth’s axial tilt changes slightly over thousands of years.
+The precision of this alignment reveals an even more remarkable detail when examined through modern science. The Earth’s axial tilt changes slightly over thousands of years.
 
-Because of this astronomical shift, the sunlight entering Newgrange today no longer reaches the rear wall of the burial chamber, stopping a few metres short. When the monument was built around 3200 BCE, however, the beam travelled the entire length of the passage and struck the deepest part of the chamber directly, reaching the rear recess where bones and stone basins were located.
+Because of this astronomical shift, the sunlight entering Newgrange today no longer reaches the rear wall of the burial chamber, stopping a few metres short. When the monument was built around 3200 BCE, however, the beam travelled the entire length of the passage and struck the deepest part of the chamber directly.
 
 In other words, the Neolithic builders had designed the structure with remarkable precision according to the skies of their own time.
 
@@ -51,9 +55,13 @@ Thousands of kilometres east of Ireland’s misty valleys, the winter solstice i
 
 To understand this tradition, we need to look at the concepts of yin and yang. These are not physical forces or forms of energy, but concepts developed by ancient Chinese thinkers to explain changes in nature: night and day, cold and warmth, stillness and movement.
 
-According to this way of thinking, the winter solstice marks the moment when yin, representing darkness and cold, reaches its peak. Yet no condition in nature lasts forever. When yin reaches its highest point, yang, representing light and vitality, begins to grow stronger again. In other words, the darkest night of the year also marks the beginning of the return of light.
+According to this way of thinking, the winter solstice marks the moment when yin, representing darkness and cold, reaches its peak. Yet no condition in nature lasts forever. When yin reaches its highest point, yang, representing light and vitality, begins to grow stronger again. 
 
-In imperial China, the winter solstice was the occasion for one of the state’s most important religious ceremonies. Known as the “Son of Heaven”, the emperor was regarded as an intermediary between Heaven and Earth. During the Ming and Qing dynasties, emperors visited the Temple of Heaven (Tiantan) in Beijing each winter solstice.
+In other words, the darkest night of the year also marks the beginning of the return of light.
+
+In imperial China, the winter solstice was the occasion for one of the state’s most important religious ceremonies. Known as the “Son of Heaven”, the emperor was regarded as an intermediary between Heaven and Earth. 
+
+During the Ming and Qing dynasties, emperors visited the Temple of Heaven (Tiantan) in Beijing each winter solstice.
 
 For three days before the ceremony, they abstained from meat, alcohol and worldly pursuits. During the ceremony, which began before dawn, offerings were presented to Heaven, incense was burned, and prayers were said for a fruitful year and peace throughout the country.
 
@@ -65,7 +73,9 @@ The number nine and its multiples stand out in the marble altar. Nine marble sla
 
 ![The marble terraces and central staircase of the Circular Mound Altar at the Temple of Heaven.](/essays/how-we-chose-to-mark-the-longest-night/circular-mound-altar.jpg "Circular Mound Altar, Beijing, Zcm11, 2011 — Wikimedia Commons (CC BY-SA 3.0)")
 
-These ceremonies had political as well as religious significance. The movements of the heavens followed a certain order, and the emperor’s duty was to bring the earthly order into harmony with it. It was believed that performing the ceremonies correctly would ensure that the seasons changed at the proper time, harvests were plentiful and the country remained at peace.
+These ceremonies had political as well as religious significance. The movements of the heavens followed a certain order, and the emperor’s duty was to bring the earthly order into harmony with it. 
+
+It was believed that performing the ceremonies correctly would ensure that the seasons changed at the proper time, harvests were plentiful and the country remained at peace.
 
 In this way, an astronomical event caused by the Earth’s axial tilt became one of the foundations of the emperor’s right to rule.
 
@@ -91,7 +101,9 @@ Associated with darkness and loneliness in poetry, this night has acquired a dif
 
 Today, celebrations known as Yalda or Chella in Iran, Afghanistan and neighbouring regions preserve a long-standing tradition of gathering, recognised on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity.
 
-On the longest night of the year, families and neighbours gather around the same table, intending to stay awake until the first light of morning and spend the darkness together. Pomegranates and watermelons almost always take pride of place on these tables. Their red colours evoke the dawn and the warmth of the sun. People eat nuts, elders tell old stories, and Hafez’s Divan is opened to read fortunes for the coming year.
+On the longest night of the year, families and neighbours gather around the same table, intending to stay awake until the first light of morning and spend the darkness together. 
+
+Pomegranates and watermelons almost always take pride of place on these tables. Their red colours evoke the dawn and the warmth of the sun. People eat nuts, elders tell old stories, and Hafez’s Divan is opened to read fortunes for the coming year.
 
 ![A Yalda table with pomegranates, watermelon, candles, nuts and a book.](/essays/how-we-chose-to-mark-the-longest-night/yalda-night-table.jpg "Yalda night table, Amsterdam, 2011, Pejman Akbarzadeh / Persian Dutch Network — Wikimedia Commons (CC BY-SA 3.0)")
 
@@ -99,7 +111,9 @@ In China, Dongzhi remains an important occasion for families to come together. I
 
 We can also trace the place of this tradition in everyday life through historical records. In his twelfth-century account of Kaifeng, the capital of the Song dynasty, Meng Yuanlao writes in Dongjing Meng Hua Lu that even the poorest families saved money in advance for Dongzhi, acquired new clothes and visited one another.
 
-It would be misleading, however, to assume that today’s traditions have survived unchanged for thousands of years. Rituals evolve over time, transformed by migration, urbanisation and new ways of life. Yet even as their forms change, the underlying impulse remains the same: different societies have chosen to welcome the darkest night of the calendar by coming together.
+It would be misleading, however, to assume that today’s traditions have survived unchanged for thousands of years. Rituals evolve over time, transformed by migration, urbanisation and new ways of life. 
+
+Yet even as their forms change, the underlying impulse remains the same: different societies have chosen to welcome the darkest night of the calendar by coming together.
 
 Nature determines how long the night lasts; we determine how we remember it.
 
