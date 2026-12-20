@@ -91,6 +91,8 @@ In Iranian culture, the longest night of the year is known as Shab-e Yalda. Mean
 
 The thirteenth-century poet Saadi of Shiraz uses Yalda to express longing for the beloved. In his verses, a night spent away from the beloved resembles a Yalda night whose morning never seems to arrive.
 
+![A Yalda table with pomegranates, watermelon, candles, nuts and a book.](/essays/how-we-chose-to-mark-the-longest-night/yalda-night-table.jpg "Yalda night table, Amsterdam, 2011, Pejman Akbarzadeh / Persian Dutch Network — Wikimedia Commons (CC BY-SA 3.0)")
+
 A century later, Hafez of Shiraz gives Yalda a political meaning. In his poetry, the darkness of the night symbolises injustice and oppression, while the anticipated dawn represents the hope that they will come to an end.
 
 The same astronomical event becomes hope in the verses of Du Fu, longing in those of Saadi, and a protest against injustice in those of Hafez.
@@ -105,9 +107,9 @@ On the longest night of the year, families and neighbours gather around the same
 
 Pomegranates and watermelons almost always take pride of place on these tables. Their red colours evoke the dawn and the warmth of the sun. People eat nuts, elders tell old stories, and Hafez’s Divan is opened to read fortunes for the coming year.
 
-![A Yalda table with pomegranates, watermelon, candles, nuts and a book.](/essays/how-we-chose-to-mark-the-longest-night/yalda-night-table.jpg "Yalda night table, Amsterdam, 2011, Pejman Akbarzadeh / Persian Dutch Network — Wikimedia Commons (CC BY-SA 3.0)")
-
 In China, Dongzhi remains an important occasion for families to come together. In the south of the country, people share round rice-flour sweets called tangyuan, which symbolise unity and reunion, while in the north, warm jiaozi (dumplings) are eaten to ward off the cold.
+
+![The Seventeen-Arch Bridge illuminated by the setting sun near the winter solstice in Beijing.](/essays/how-we-chose-to-mark-the-longest-night/seventeen-arch-bridge.jpg "Seventeen-Arch Bridge, Summer Palace, Beijing, 2020, N509FZ — Wikimedia Commons (CC BY-SA 4.0)")
 
 We can also trace the place of this tradition in everyday life through historical records. In his twelfth-century account of Kaifeng, the capital of the Song dynasty, Meng Yuanlao writes in Dongjing Meng Hua Lu that even the poorest families saved money in advance for Dongzhi, acquired new clothes and visited one another.
 
