@@ -30,23 +30,16 @@ Newgrange is a Neolithic passage tomb built in Ireland around 3200 BCE. Some 85 
 
 Newgrange’s real secret, however, lies in a small rectangular opening just above the entrance, known to archaeologists as the roof-box. For just a few days each year around the winter solstice, the rising sun shines through this opening and along the sloping passage, illuminating the burial chamber for about 17 minutes.
 
-![The entrance to Newgrange with the carved entrance stone and roof-box above the doorway.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-entrance-roof-box.jpg "The entrance and roof-box at Newgrange, Allen Karsina, 2006 — Wikimedia Commons (public domain)")
-
 The beam of light O’Kelly witnessed has been keeping the same winter appointment for more than five thousand years.
 
-One detail makes this alignment all the more remarkable: the tilt of the Earth’s axis changes slightly over thousands of years.
-
-Today, as a result, the sunlight entering Newgrange falls a few metres short of the chamber’s rear wall. When the monument was built around 3200 BCE, however, the beam travelled the full length of the passage and reached the deepest part of the chamber directly.
-
-The monument was remarkably well aligned with the sky of the Neolithic builders’ own time.
+![The entrance to Newgrange with the carved entrance stone and roof-box above the doorway.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-entrance-roof-box.jpg "The entrance and roof-box at Newgrange, Allen Karsina, 2006 — Wikimedia Commons (public domain)")
 
 What might it have meant for a chamber housing the dead to fill with sunlight on the morning after the longest night of the year? Archaeologists suggest that the monument may have served as a symbolic link between death and rebirth, with the ancestors resting in darkness becoming part of a new cycle as the light returned.
-
-![Interior view of the stone passage of Newgrange looking towards the entrance.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-passage.jpg "Inside the Newgrange passage, Dieglop, 2022 — Wikimedia Commons (CC BY-SA 4.0)")
 
 We do not know exactly what prayers were said in the chamber, or whether the returning light was meant to honour a deity or simply mark the turning of the seasons. The stones tell us which way the builders looked, but not quite what they believed.
 
 In Neolithic Ireland, the longest night was marked in stone. Half a world away, the same astronomical event took on a very different form.
+![Interior view of the stone passage of Newgrange looking towards the entrance.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-passage.jpg "Inside the Newgrange passage, Dieglop, 2022 — Wikimedia Commons (CC BY-SA 4.0)")
 
 ## The Order of Heaven
 
@@ -64,8 +57,6 @@ For three days beforehand, they abstained from meat, alcohol and worldly pursuit
 
 This understanding of the cosmos is reflected in the temple’s architecture. In traditional Chinese belief, Heaven was thought to be round and Earth square. This is why the temple’s main buildings and altar are circular.
 
-The design of the marble altar makes repeated use of the number nine and its multiples. Nine marble slabs surround a circular stone at the centre, with eighteen and twenty-seven stones in the two rings that follow. In Chinese thought, nine represents the principle of yang and celestial completeness.
-
 ![The marble terraces and central staircase of the Circular Mound Altar at the Temple of Heaven.](/essays/how-we-chose-to-mark-the-longest-night/circular-mound-altar.jpg "Circular Mound Altar, Beijing, Zcm11, 2011 — Wikimedia Commons (CC BY-SA 3.0)")
 
 The ceremonies carried political as well as religious significance. As the heavens followed their own order, the emperor’s duty was to keep life on Earth in harmony with it. Performing the rites correctly was believed to ensure that the seasons changed on time, harvests were plentiful and the country remained at peace.
@@ -82,9 +73,9 @@ Du Fu, one of the great poets of eighth-century China, had known war, exile and 
 
 In Iranian culture, the longest night of the year is known as Shab-e Yalda. Taking its name from a Syriac word meaning “birth”, Yalda symbolises the rebirth of the sun and the return of light. In classical Persian poetry, however, the night also evokes darkness, waiting and separation.
 
-Saadi of Shiraz, the thirteenth-century poet, uses Yalda to express the longing of someone separated from their beloved. In his verses, a night spent apart seems as endless as a Yalda night.
-
 ![A Yalda table with pomegranates, watermelon, candles, nuts and a book.](/essays/how-we-chose-to-mark-the-longest-night/yalda-night-table.jpg "Yalda night table, Amsterdam, 2011, Pejman Akbarzadeh / Persian Dutch Network — Wikimedia Commons (CC BY-SA 3.0)")
+
+Saadi of Shiraz, the thirteenth-century poet, uses Yalda to express the longing of someone separated from their beloved. In his verses, a night spent apart seems as endless as a Yalda night.
 
 A century later, Hafez of Shiraz gives Yalda a political meaning. In his poetry, the darkness of the night stands for injustice and oppression, while the long-awaited dawn offers hope that both will come to an end.
 
@@ -97,8 +88,6 @@ Yet a night that poets have associated with darkness and loneliness has also bec
 Across Iran, Afghanistan and neighbouring regions, the celebration of Yalda, also known as Chella, keeps alive a long-standing tradition of gathering. It is recognised on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity.
 
 On the longest night of the year, families and neighbours gather around a table to stay up until dawn and see the night through together.
-
-Pomegranates and watermelons almost always take pride of place on the table, their red colour evoking the dawn and the warmth of the sun. People share nuts, elders tell old stories, and families open Hafez’s Divan to seek clues to their fortunes in the coming year.
 
 In China, Dongzhi is still an important occasion for family reunions. In the south, people share tangyuan, round sweets made from rice flour that symbolise unity and reunion. In the north, they eat hot jiaozi (dumplings) to ward off the cold.
 
