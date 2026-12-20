@@ -4,7 +4,7 @@ description: "How can a single astronomical event find expression in architectur
 date: "2026-12-20"
 readingMinutes: 8
 coverImage: "/essays/how-we-chose-to-mark-the-longest-night/cover.jpg"
-coverCredit: "Winter solstice light in a stone passage."
+coverCredit: "The Sun, Edvard Munch, 1911 — Wikimedia Commons (public domain)"
 ogImage: "/essays/how-we-chose-to-mark-the-longest-night/og.jpg"
 tags: ["history", "culture_style", "science_environment", "philosophy"]
 access: "free"
