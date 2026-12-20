@@ -16,9 +16,11 @@ On the morning of 21 December 1967, in County Meath, Ireland, archaeologist Mich
 
 Outside, the sky was still a leaden grey. O’Kelly had come to test a story that local people had passed down for generations: on the shortest day of the year, sunlight was said to reach the very heart of this stone structure.
 
-As he waited, a narrow beam of light began to shine through an opening above the entrance. It fell first on the floor of the sloping passage, then crept towards O’Kelly’s feet until it reached the centre of the burial chamber. For a few minutes, the reflected light illuminated the stone walls before quietly withdrawing.
-
 ![A narrow stone passage at Newgrange, seen from inside the tomb.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-tomb-interior.jpg "The interior of Newgrange, Kevin Higgins, 2019 — Geograph Ireland (CC BY-SA 2.0)")
+
+As he waited, a narrow beam of light began to shine through an opening above the entrance. It fell first on the floor of the sloping passage, then crept towards O’Kelly’s feet until it reached the centre of the burial chamber. 
+
+For a few minutes, the reflected light illuminated the stone walls before quietly withdrawing.
 
 Could what O’Kelly saw that morning have been nothing more than an architectural coincidence?
 
@@ -34,13 +36,14 @@ The beam of light O’Kelly witnessed has been keeping the same winter appointme
 
 ![The entrance to Newgrange with the carved entrance stone and roof-box above the doorway.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-entrance-roof-box.jpg "The entrance and roof-box at Newgrange, Allen Karsina, 2006 — Wikimedia Commons (public domain)")
 
-What might it have meant for a chamber housing the dead to fill with sunlight on the morning after the longest night of the year? Archaeologists suggest that the monument may have served as a symbolic link between death and rebirth, with the ancestors resting in darkness becoming part of a new cycle as the light returned.
+What might it have meant for a chamber housing the dead to fill with sunlight on the morning after the longest night of the year? 
+
+Archaeologists suggest that the monument may have served as a symbolic link between death and rebirth, with the ancestors resting in darkness becoming part of a new cycle as the light returned.
 
 We do not know exactly what prayers were said in the chamber, or whether the returning light was meant to honour a deity or simply mark the turning of the seasons. The stones tell us which way the builders looked, but not quite what they believed.
 
 In Neolithic Ireland, the longest night was marked in stone. Half a world away, the same astronomical event took on a very different form.
 
-![Interior view of the stone passage of Newgrange looking towards the entrance.](/essays/how-we-chose-to-mark-the-longest-night/newgrange-passage.jpg "Inside the Newgrange passage, Dieglop, 2022 — Wikimedia Commons (CC BY-SA 4.0)")
 
 ## The Order of Heaven
 
@@ -48,9 +51,9 @@ Thousands of kilometres east of Ireland, the winter solstice is known in Chinese
 
 At the heart of this tradition are the concepts of yin and yang. Rather than physical forces or forms of energy, they are ways in which ancient Chinese thinkers understood the changes in nature: night and day, cold and warmth, stillness and movement.
 
-In this view, the winter solstice is the point at which yin, associated with darkness and cold, is at its strongest. Yet nothing in nature stays the same forever. From that moment, yang, associated with light and vitality, begins to grow stronger. The darkest night of the year also marks the beginning of the return of light.
-
 ![An archival photograph of the gates and altar at the Temple of Heaven in Beijing.](/essays/how-we-chose-to-mark-the-longest-night/altar-of-heaven-1920s.jpg "Altar of Heaven, Beijing, Harold Stephen Bucklin, c. 1923–1924 — Digital Commonwealth via Wikimedia Commons (public domain)")
+
+In this view, the winter solstice is the point at which yin, associated with darkness and cold, is at its strongest. Yet nothing in nature stays the same forever. From that moment, yang, associated with light and vitality, begins to grow stronger. The darkest night of the year also marks the beginning of the return of light.
 
 The winter solstice was the occasion for one of imperial China’s most important religious ceremonies. The emperor, known as the “Son of Heaven”, was seen as a link between Heaven and Earth. During the Ming and Qing dynasties, emperors visited the Temple of Heaven (Tiantan) in Beijing each winter solstice.
 
