@@ -1,3 +1,14 @@
+---
+title: "How We Chose to Mark the Longest Night"
+description: "Can a single astronomical event shape human architecture, belief, literature and ritual across millennia?"
+date: "2026-12-20"
+readingMinutes: 8
+coverImage: "/essays/how-we-chose-to-mark-the-longest-night/Tas%CC%A7%20gec%CC%A7itte%20ince%20gu%CC%88nes%CC%A7%20%C4%B1s%CC%A7%C4%B1g%CC%86%C4%B1.webp"
+coverCredit: "Winter solstice sunlight in a stone passage — AI-generated editorial illustration, ChatGPT, 2026"
+tags: ["history", "culture_style", "science_environment", "philosophy"]
+access: "free"
+---
+
 ## A Turning Point in the Sky
 
 On the morning of 21 December 1967, in County Meath, Ireland, archaeologist Michael J. O’Kelly walked down a narrow stone passage and waited in the centre of a pitch-dark chamber.
@@ -99,3 +110,53 @@ Of course, it would be misleading to assume that these traditions have survived 
 Yet one impulse has endured: in different societies, people have chosen to welcome the darkest night of the year in one another’s company.
 
 Nature determines how long the night lasts; we determine how we remember it.
+
+<!--
+EDITORIAL NOTES — NOT FOR PUBLICATION
+
+Suggested URL: https://cogletta.com/essays/how-we-chose-to-mark-the-longest-night/
+
+LinkedIn introduction:
+The winter solstice has inspired more than calendars and seasonal traditions. From the passage tomb at Newgrange to imperial ceremonies in China and the verses of Persian poets, the longest night has acquired remarkably different meanings. This essay explores how an astronomical event shaped architecture, belief, literature and the ways people gather.
+Read: https://cogletta.com/essays/how-we-chose-to-mark-the-longest-night/
+
+Bibliography:
+- Heritage Ireland. Newgrange Winter Solstice. https://heritageireland.ie/visit/newgrange-winter-solstice/
+- T. P. Ray (1989). Nature 337, 343–345. https://www.nature.com/articles/337343a0
+- Frank Prendergast (2024). TU Dublin research repository. https://doi.org/10.21427/vnzh-1355
+- UNESCO. The twenty-four solar terms, knowledge of time and practices developed in China through observation of the sun’s annual motion. https://ich.unesco.org/en/RL/the-twenty-four-solar-terms-knowledge-of-time-and-practices-developed-in-china-through-observation-of-the-suns-annual-motion-00647
+- UNESCO World Heritage Centre. Temple of Heaven: an Imperial Sacrificial Altar in Beijing. https://whc.unesco.org/en/list/881/
+- Columbia University, Asia for Educators. The Emperor and the Mandate of Heaven (background on imperial cosmology). https://afe.easia.columbia.edu/cosmos/irc/emperor.htm
+- Du Fu. 小至 (Xiaozhi), original Chinese text. https://zh.wikisource.org/wiki/%E5%B0%8F%E8%87%B3
+- Saadi of Shiraz. Ghazal 423, original Persian text. https://ganjoor.net/saadi/divan/ghazals/sh423/
+- Hafez of Shiraz. Ghazal 232, original Persian text. https://ganjoor.net/hafez/ghazal/sh232
+- UNESCO. Yaldā/Chella. https://ich.unesco.org/en/RL/yalda-chella-01877
+- Meng Yuanlao. Dongjing Meng Hua Lu, winter solstice entry, original Chinese text. https://www.shidianguji.com/zh/book/HY0001/chapter/HY0001_85
+
+Image sources and rights:
+- Cover: AI-generated editorial illustration, ChatGPT, 2026. Illustrative rather than a documentary photograph or an accurate archaeological reconstruction.
+- The interior of Newgrange — Kevin Higgins, 2019, [Geograph Ireland](https://www.geograph.ie/photo/6290030), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). WebP copy.
+  Asset: /essays/how-we-chose-to-mark-the-longest-night/Tomb_Interior_-_geograph.org.uk_-_6290030.webp
+- Newgrange, County Meath — MPhernambucq, 2024, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Newgrange_%2874749%29.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized WebP copy.
+  Asset: /essays/how-we-chose-to-mark-the-longest-night/1280px-Newgrange_%2874749%29.webp
+- The entrance and roof-box at Newgrange — Allen Karsina, 2006, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NewgrangeTombEntrance.jpg), public domain. Resized WebP copy.
+  Asset: /essays/how-we-chose-to-mark-the-longest-night/1280px-NewgrangeTombEntrance.webp
+- Inside the Newgrange passage — Dieglop, 2022, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:County_Meath_-_Newgrange_-_20220213132707.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Resized WebP copy.
+  Asset: /essays/how-we-chose-to-mark-the-longest-night/1280px-County_Meath_-_Newgrange_-_20220213132707.webp
+- Altar of Heaven, Beijing — Harold Stephen Bucklin, c. 1923–1924, Digital Commonwealth via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Altar_of_Heaven%2C_by_Harold_Stephen_Bucklin%2C_c._1923-1924%2C_from_the_Digital_Commonwealth_-_commonwealth_bn99d155p.jpg), public domain in the United States. Resized WebP copy.
+  Asset: /essays/how-we-chose-to-mark-the-longest-night/1280px-Altar_of_Heaven%2C_by_Harold_Stephen_Bucklin%2C_c._1923-1924%2C_from_the_Digital_Commonwealth_-_commonwealth_bn99d155p.webp
+- Circular Mound Altar, Beijing — Zcm11, 2011, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Circular_Mound_Altar.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized WebP copy.
+  Asset: /essays/how-we-chose-to-mark-the-longest-night/1280px-Circular_Mound_Altar.webp
+- *Divan (Anthology) of Hafiz*, Kashmir, last quarter of the 18th century — artist unrecorded, Gift of Alexander Smith Cochran, 1913, [The Metropolitan Museum of Art](https://www.metmuseum.org/art/collection/search/446549), public domain (Open Access). WebP copy.
+  Asset: /essays/how-we-chose-to-mark-the-longest-night/DP155766.webp
+- Yalda night table, Amsterdam, 2011 — Pejman Akbarzadeh / Persian Dutch Network, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Yalda_Night_Table_Amsterdam_2011_Photo_by_Pejman_Akbarzadeh_Persian_Dutch_Network.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Resized WebP copy.
+  Asset: /essays/how-we-chose-to-mark-the-longest-night/1280px-Yalda_Night_Table_Amsterdam_2011_Photo_by_Pejman_Akbarzadeh_Persian_Dutch_Network.webp
+
+Publication checklist / changes:
+- Final English text and section sequence preserved verbatim; the title, description, date, reading time and tags sit in YAML frontmatter.
+- Added eight supplied inline images and the supplied cover illustration. Added captions, attribution, rights and relevant source links; no prose rewritten.
+- All asset paths use the supplied WebP filenames (URL encoded where necessary). Copy the original nine image files to public/essays/how-we-chose-to-mark-the-longest-night/ in the website repository. The Markdown file does not embed image bytes.
+- The prose has not undergone a new line-by-line factual review; the bibliography links are provided for reference. The archival photograph is marked public domain in the United States.
+- No closely related published essay in the supplied index warranted a forced internal link.
+- Free access; no paywall.
+-->
