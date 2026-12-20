@@ -80,7 +80,7 @@ export const CATEGORIES: CategoryDefinition[] = [
     id: "geopolitics",
     label: "Power & Global Shifts",
     emoji: "🌍",
-    description: "Beyond the daily headlines: the geography, diplomacy, and rivalries quietly redrawing the map.",
+    description: "Beyond the daily headlines: the diplomacy, strategy, and shifting alliances shaping global affairs.",
     subTopics: [
       "Global Politics & Diplomacy",
       "Military Strategy & Defence",
