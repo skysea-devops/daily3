@@ -1018,12 +1018,12 @@ export function buildEmailHtml(articles: Article[], podcasts: Podcast[], isPro: 
     year: "numeric",
   });
 
-  // "One thoughtful read and one listen, handpicked for your morning."
+  // "One thoughtful read and one listen, selected for your morning."
   const reads = countWord(articles.length, "thoughtful read", "thoughtful reads");
   const listens = podcasts.length
     ? ` and ${countWord(podcasts.length, "listen", "listens").toLowerCase()}`
     : "";
-  const intro = `${reads}${listens}, handpicked for your morning.`;
+  const intro = `${reads}${listens}, selected for your morning.`;
   const preheader = intro;
 
   // Lens rozetleri (tekrarsiz). Tek Lens'te "Today's lens: X".
@@ -1091,7 +1091,7 @@ export function buildEmailHtml(articles: Article[], podcasts: Podcast[], isPro: 
               <div style="font-size:12px;color:${EM.faint};margin-bottom:8px;">
                 ${upgradeLink}<a href="${APP_URL}/dashboard" style="color:${EM.accent};text-decoration:underline;">Dashboard</a>&nbsp;&middot;&nbsp;<a href="#" style="color:${EM.faint};text-decoration:underline;">View in browser</a>&nbsp;&middot;&nbsp;<a href="#" style="color:${EM.faint};text-decoration:underline;">Unsubscribe</a>
               </div>
-              <div style="font-size:11px;color:#A69D91;">&copy; ${new Date().getFullYear()} Cogletta &middot; Delivered every morning</div>
+              <div style="font-size:11px;color:#A69D91;">Guided by editorial standards, selected daily &middot; &copy; ${new Date().getFullYear()} Cogletta</div>
             </td>
           </tr>
         </table>

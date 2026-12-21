@@ -28,11 +28,22 @@ export type CategoryId =
 
 export interface CategoryDefinition {
   id:          CategoryId;
+  /**
+   * Sabit URL/veri slug'i (ör. /lenses/technology-humanity). Lens adi
+   * degisse bile DEGISMEZ; arsiv kayitlari ve public sayfalar buna baglidir.
+   */
+  slug:        string;
   label:       string;
   emoji:       string;
   description: string;
   /** Pro kullanıcı kategori başına en fazla 3 tanesini seçer. */
   subTopics:   string[];
+  /**
+   * Focus Area'larin sabit slug'lari, subTopics ile AYNI SIRADA. Ad degisse
+   * bile slug korunur; yeni alan eklenirken yeni slug eklenir, eskisi silinmez
+   * (arsivde kullaniliyor olabilir).
+   */
+  subTopicSlugs: string[];
   /**
    * Bu kategoride bir makalenin havuza girebileceği azami yaş (gün).
    *
@@ -63,6 +74,7 @@ export interface CategoryDefinition {
 export const CATEGORIES: CategoryDefinition[] = [
   {
     id: "technology",
+    slug: "technology-humanity",
     label: "Technology & Humanity",
     emoji: "💡",
     description: "How the tools we build, from software to AI, reshape the way we think, work and live.",
@@ -74,10 +86,19 @@ export const CATEGORIES: CategoryDefinition[] = [
       "Hardware & Computing",
       "Technology & Society",
     ],
+    subTopicSlugs: [
+      "artificial-intelligence",
+      "software-engineering-craft",
+      "emerging-technologies",
+      "cybersecurity-privacy",
+      "hardware-computing",
+      "technology-society",
+    ],
     maxAgeDays: 21,
   },
   {
     id: "geopolitics",
+    slug: "power-global-shifts",
     label: "Power & Global Shifts",
     emoji: "🌍",
     description: "Beyond the daily headlines: the diplomacy, strategy, and shifting alliances shaping global affairs.",
@@ -89,10 +110,19 @@ export const CATEGORIES: CategoryDefinition[] = [
       "Asia & the Pacific",
       "Russia & Eurasia",
     ],
+    subTopicSlugs: [
+      "global-politics-diplomacy",
+      "military-strategy-defence",
+      "europe",
+      "middle-east",
+      "asia-the-pacific",
+      "russia-eurasia",
+    ],
     maxAgeDays: 21,
   },
   {
     id: "business_economics",
+    slug: "markets-money-strategy",
     label: "Markets, Money & Strategy",
     emoji: "📈",
     description: "The human stories behind companies, economies, and the shifting nature of work.",
@@ -104,10 +134,19 @@ export const CATEGORIES: CategoryDefinition[] = [
       "Financial Markets & Investing",
       "The Future of Work",
     ],
+    subTopicSlugs: [
+      "business-company-stories",
+      "economics-economic-policy",
+      "entrepreneurship-startups",
+      "strategy-leadership",
+      "financial-markets-investing",
+      "the-future-of-work",
+    ],
     maxAgeDays: 21,
   },
   {
     id: "science_environment",
+    slug: "science-natural-world",
     label: "Science & the Natural World",
     emoji: "🔬",
     description: "A closer look at the natural world, from the farthest reaches of space to the soil beneath our feet.",
@@ -119,10 +158,19 @@ export const CATEGORIES: CategoryDefinition[] = [
       "Nature & Biodiversity",
       "Agriculture & Food Systems",
     ],
+    subTopicSlugs: [
+      "scientific-discovery",
+      "cosmos-physics",
+      "biology-genetics-evolution",
+      "climate-energy",
+      "nature-biodiversity",
+      "agriculture-food-systems",
+    ],
     maxAgeDays: 45,
   },
   {
     id: "life_work",
+    slug: "modern-life-meaning",
     label: "Modern Life & Meaning",
     emoji: "💛",
     description: "How we spend our days, build lasting relationships, and find focus in a noisy world.",
@@ -134,10 +182,19 @@ export const CATEGORIES: CategoryDefinition[] = [
       "Creativity & the Creative Process",
       "Travel & Places",
     ],
+    subTopicSlugs: [
+      "focus-habits-productivity",
+      "relationships-connection",
+      "career-work-life-balance",
+      "personal-growth-self-knowledge",
+      "creativity-the-creative-process",
+      "travel-places",
+    ],
     maxAgeDays: 45,
   },
   {
     id: "culture_style",
+    slug: "art-culture-taste",
     label: "Art, Culture & Taste",
     emoji: "🎭",
     description: "What books, film, design and personal style reveal about who we are.",
@@ -149,10 +206,19 @@ export const CATEGORIES: CategoryDefinition[] = [
       "Menswear & Style",
       "Womenswear & Style",
     ],
+    subTopicSlugs: [
+      "literature-books",
+      "film-music",
+      "visual-arts-art-history",
+      "essays-cultural-criticism",
+      "menswear-style",
+      "womenswear-style",
+    ],
     maxAgeDays: 45,
   },
   {
     id: "philosophy",
+    slug: "philosophy-big-ideas",
     label: "Philosophy & Big Ideas",
     emoji: "🧠",
     description: "Timeless questions about what we know, what we value, and how to live well.",
@@ -164,10 +230,19 @@ export const CATEGORIES: CategoryDefinition[] = [
       "Knowledge & Reasoning",
       "Religion, Myth & Belief",
     ],
+    subTopicSlugs: [
+      "ethics-moral-dilemmas",
+      "political-philosophy",
+      "meaning-existence",
+      "mind-consciousness",
+      "knowledge-reasoning",
+      "religion-myth-belief",
+    ],
     maxAgeDays: 60,
   },
   {
     id: "history",
+    slug: "history-legacy",
     label: "History & Legacy",
     emoji: "🏛️",
     description: "Forgotten lives, fallen empires, and the turning points that still echo in our present.",
@@ -179,10 +254,19 @@ export const CATEGORIES: CategoryDefinition[] = [
       "Everyday Life in the Past",
       "Lives & Historical Figures",
     ],
+    subTopicSlugs: [
+      "ancient-civilisations",
+      "the-medieval-world",
+      "the-making-of-the-modern-world",
+      "military-history-conflict",
+      "everyday-life-in-the-past",
+      "lives-historical-figures",
+    ],
     maxAgeDays: 60,
   },
   {
     id: "health",
+    slug: "mind-body",
     label: "Mind & Body",
     emoji: "🧬",
     description: "What science reveals about our brains, our habits, and what it really takes to stay well.",
@@ -193,6 +277,14 @@ export const CATEGORIES: CategoryDefinition[] = [
       "Medicine & Medical Research",
       "Mental Health & Resilience",
       "Public Health & Society",
+    ],
+    subTopicSlugs: [
+      "nutrition-longevity",
+      "brain-neuroscience",
+      "movement-exercise",
+      "medicine-medical-research",
+      "mental-health-resilience",
+      "public-health-society",
     ],
     maxAgeDays: 21,
   },
@@ -208,6 +300,21 @@ const BY_ID = new Map<string, CategoryDefinition>(CATEGORIES.map((c) => [c.id, c
 
 export function getCategory(id: string): CategoryDefinition | undefined {
   return BY_ID.get(id);
+}
+
+const BY_SLUG = new Map(CATEGORIES.map((c) => [c.slug, c]));
+
+/** /lenses/[slug] gibi public adreslerden Lens'e. */
+export function getCategoryBySlug(slug: string): CategoryDefinition | undefined {
+  return BY_SLUG.get(slug);
+}
+
+/** Focus Area adinin sabit slug'i; bilinmeyen ad icin undefined. */
+export function focusAreaSlug(categoryId: string, name: string): string | undefined {
+  const cat = BY_ID.get(categoryId);
+  if (!cat) return undefined;
+  const i = cat.subTopics.findIndex((t) => t.toLowerCase() === name.trim().toLowerCase());
+  return i >= 0 ? cat.subTopicSlugs[i] : undefined;
 }
 
 /** Kullanıcı girdisini doğrulamak için — update-interests bunu kullanır. */

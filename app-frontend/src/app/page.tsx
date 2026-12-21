@@ -262,7 +262,7 @@ export default function HomePage() {
         <section className="lp-lenses" id="lenses" aria-labelledby="lenses-heading">
           <div className="lp-lenses-head">
             <h2 id="lenses-heading">Nine lenses to see the world more clearly.</h2>
-            <p>Choose three lenses that genuinely interest you. Each morning brings a fresh selection, one carefully chosen read per lens.</p>
+            <p>Choose three lenses that genuinely interest you. Each morning brings a fresh selection, one read per lens, chosen within our editorial standards.</p>
           </div>
           <div className="lp-lens-grid">
             {CATEGORIES.map(cat => (
@@ -381,7 +381,7 @@ export default function HomePage() {
           <p className="lp-p">
             Not endless scrolling.
             Not constant notifications.
-            Just a few carefully chosen articles on the subjects you genuinely care about.
+            Just a few articles on the subjects you genuinely care about, selected daily within our editorial standards.
           </p>
           
         </section>
@@ -470,7 +470,7 @@ export default function HomePage() {
                   <span className="lp-mail-brand">Cogletta</span>
                 </span>
                 <span className="lp-mail-h">Good morning.</span>
-                <span className="lp-mail-intro">Three thoughtful reads, handpicked for your morning.</span>
+                <span className="lp-mail-intro">Three thoughtful reads, selected for your morning.</span>
                 <span className="lp-mail-chips">
                   {INBOX_SAMPLE.map(a => (
                     <span key={a.cat} className="lp-mail-chip">{categoryLabel(a.cat)}</span>
