@@ -207,8 +207,8 @@ export default function Navbar() {
           ) : (
             <>
               {/* Misafir de denemeleri gezebilir; kilitli olanlarda paywall çıkar. */}
-              {/* Ana sayfadaki Lens kartlarina iner; masaustunde. */}
-              <Link href="/#lenses" style={navLink} className="cg-navlinks">Lenses</Link>
+              {/* Herkese acik Lens dizini; masaustunde. */}
+              <Link href="/lenses/" style={navLink} className="cg-navlinks">Lenses</Link>
               <Link href="/essays" style={navLink}>Essays</Link>
               {/* Dar ekranda yer yok: misafir menüsünde Support yalnızca masaüstünde. */}
               <Link href="/support" style={navLink} className="cg-navlinks">Support</Link>
