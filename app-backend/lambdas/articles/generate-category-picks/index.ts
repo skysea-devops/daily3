@@ -29,6 +29,8 @@ const STALE_MS = 5 * 60 * 1000;
 const POLL_INTERVAL_MS = 5 * 1000;
 const POLL_MAX_MS = 100 * 1000;
 const PLACEHOLDER_TTL = 6 * 60 * 60;
+// Arsiv yalnizca prod'da acik (Terraform: ARCHIVE_ENABLED). Dev'de yazilmaz.
+const ARCHIVE_ENABLED = process.env.ARCHIVE_ENABLED === "true";
 
 interface EnsureEvent { category: string; activeSubTopics?: string[]; }
 interface EnsureResult { status: "ready" | "failed"; category: string; generated: boolean; }
@@ -164,10 +166,12 @@ async function generatePicks(category: string, activeSubTopics: string[], pk: st
     poolVersion: 2,
   };
   await dynamo.send(new PutCommand({ TableName: ARTICLES_TABLE, Item: item }));
-  try {
-    await archivePool(category, item.articles, item.podcasts ?? [], now);
-  } catch (err) {
-    console.warn(`Archive write failed for ${category}:`, err);
+  if (ARCHIVE_ENABLED) {
+    try {
+      await archivePool(category, item.articles, item.podcasts ?? [], now);
+    } catch (err) {
+      console.warn(`Archive write failed for ${category}:`, err);
+    }
   }
   console.log(`Category pool written category=${category} articles=${item.articles.length} podcasts=${item.podcasts.length} activeSubTopics=${activeSubTopics.length}`);
 }
