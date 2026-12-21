@@ -8,7 +8,7 @@
         "url": "https://arstechnica.com/tech-policy/2026/11/surveillance-pricing-uses-our-personal-data-to-make-us-pay-more",
         "readingMinutes": 9,
         "selectedOn": "2026-11-24",
-        "note": ""
+        "note": "Analysis of surveillance pricing—the practice of using personal data to charge different customers different prices for identical products. Examines mechanisms, regulatory responses, and broader implications for digital market fairness and consumer autonomy."
       },
       {
         "title": "I Don’t Trust Visual Recordings Anymore. But One Day I Will Again",
@@ -16,7 +16,7 @@
         "url": "https://spectrum.ieee.org/fighting-back-against-deep-fakes",
         "readingMinutes": 11,
         "selectedOn": "2026-11-24",
-        "note": ""
+        "note": "IEEE Spectrum feature on deepfake detection and verification challenges after the author encounters a manipulated missile-strike video. Explores technical and epistemological questions about visual evidence trustworthiness in an era of synthetic media."
       },
       {
         "title": "How can you trust your code when you didn’t write it?",
@@ -24,7 +24,7 @@
         "url": "https://stackoverflow.blog/2026/12/01/trust-your-code-when-you-didn-t-write-it",
         "readingMinutes": 13,
         "selectedOn": "2026-12-03",
-        "note": ""
+        "note": "Explores verification and trust frameworks for AI-generated code, featuring perspectives from tool builders on building custom software factories and using AI to catch AI-generated defects. Addresses the recursive challenge of code decay and verification at scale."
       }
     ],
     "power-global-shifts": [
@@ -34,7 +34,7 @@
         "url": "https://www.lowyinstitute.org/the-interpreter/us-military-supremacy-in-asia-is-over",
         "readingMinutes": 7,
         "selectedOn": "2026-11-23",
-        "note": ""
+        "note": "Analysis of how US military dominance in Asia has eroded due to Chinese modernization, regional power shifts, and technological parity. Examines strategic implications for alliance structures and regional stability amid great-power competition."
       },
       {
         "title": "Mutually reinforcing and wrong: military AI agents in the agentic interspace",
@@ -42,7 +42,7 @@
         "url": "https://www.aspistrategist.org.au/mutually-reinforcing-and-wrong-military-ai-agents-in-the-agentic-interspace",
         "readingMinutes": 10,
         "selectedOn": "2026-11-27",
-        "note": ""
+        "note": "Examines the escalating risk of autonomous military AI systems triggering uncontrolled escalation cycles through mutual reinforcement, moving beyond simple trustworthiness questions to systemic dangers when multiple AI agents interact without human intervention."
       },
       {
         "title": "Can European middle powers play a role in today’s international crises?",
@@ -50,7 +50,7 @@
         "url": "https://blogs.lse.ac.uk/europpblog/2026/11/30/europe-middle-powers-russia-ukraine-war",
         "readingMinutes": 10,
         "selectedOn": "2026-12-01",
-        "note": ""
+        "note": "Marco Siddi argues that European middle powers—rather than pursuing unified EU consensus—could form flexible coalitions to advance European interests on crises from Ukraine to Iran. He examines how structural constraints on EU decision-making create space for smaller states to shape geopolitical outcomes through strategic alignment and burden-sharing."
       }
     ],
     "markets-money-strategy": [
@@ -60,7 +60,7 @@
         "url": "https://cepr.org/voxeu/columns/explaining-stock-market-why-it-still-so-hard",
         "readingMinutes": 7,
         "selectedOn": "2026-11-26",
-        "note": ""
+        "note": "Explores why finance struggles to explain stock market movements despite centuries of success explaining planetary motion. Identifies foundational failures in empirical asset pricing models and proposes progress toward resolution. Durable analysis of market efficiency and pricing theory."
       },
       {
         "title": "The best money ever spent",
@@ -68,7 +68,7 @@
         "url": "https://worksinprogress.co/issue/how-the-world-wiped-out-smallpox",
         "readingMinutes": 8,
         "selectedOn": "2026-12-05",
-        "note": ""
+        "note": "Historical analysis of smallpox eradication as economic case study in public health investment. Documents how remarkably low costs generated immense returns while nearly failing due to political and organizational obstacles. Durable lessons on cost-benefit analysis and program implementation in global health."
       },
       {
         "title": "Tacit Knowledge, Company Brains, and AI",
@@ -76,7 +76,7 @@
         "url": "https://commoncog.com/tacit-knowledge-company-brains-ai",
         "readingMinutes": 7,
         "selectedOn": "2026-11-26",
-        "note": ""
+        "note": "Examines whether tacit knowledge—implicit expertise held by individuals—can be extracted and augmented by AI systems. Explores practical mechanisms and limitations of knowledge transfer in organizational settings. Bridges organizational behavior and AI capability analysis."
       }
     ],
     "science-natural-world": [
@@ -86,7 +86,7 @@
         "url": "https://www.quantamagazine.org/the-incredible-elegant-dna-repair-system-makes-gene-editing-work-20261123",
         "readingMinutes": 12,
         "selectedOn": "2026-11-24",
-        "note": ""
+        "note": "Quanta Magazine explains how cells' natural DNA repair mechanisms are foundational to gene-editing technologies like CRISPR. The piece explores the elegant biological systems that detect and fix thousands of daily DNA injuries, making deliberate genetic modification possible."
       },
       {
         "title": "What helps land recover after fire? This ecologist looks to the past",
@@ -94,7 +94,7 @@
         "url": "https://www.sciencenews.org/article/land-fire-jennifer-grenz-history-sn10",
         "readingMinutes": 7,
         "selectedOn": "2026-11-22",
-        "note": ""
+        "note": "Ecologist Jennifer Grenz combines Indigenous oral histories with ecological records to understand how landscapes recover after wildfires. Her research reveals patterns of natural resilience and succession that inform modern land management and restoration practices."
       },
       {
         "title": "A Thousand Trunks, One Root: On Clonal Aspens and Conformity",
@@ -102,7 +102,7 @@
         "url": "https://atmos.earth/ecological-wisdom/a-thousand-trunks-one-root-on-clonal-aspens-and-conformity",
         "readingMinutes": 7,
         "selectedOn": "2026-11-28",
-        "note": ""
+        "note": "Philosophical exploration of clonal aspen groves—where thousands of genetically identical trees share one root system—raising fundamental questions about individuality, identity, and ecological conformity. Uses the aspen's biology as a lens for examining what constitutes a single organism versus a colony."
       }
     ],
     "modern-life-meaning": [
@@ -112,7 +112,7 @@
         "url": "https://www.themarginalian.org/2026/11/13/yes-to-life-in-spite-of-everything-viktor-frankl",
         "readingMinutes": 12,
         "selectedOn": "2026-11-22",
-        "note": ""
+        "note": "Maria Popova explores Viktor Frankl's philosophy of meaning-making beyond optimism and pessimism. Drawing from his lost lectures, Frankl argues that individual agency and creative purpose constitute the deepest source of meaning, even amid suffering. The essay examines how personal responsibility and intentional meaning-creation transform one's relationship to life's inevitable hardships."
       },
       {
         "title": "The Everyday Work of Staying Close",
@@ -120,7 +120,7 @@
         "url": "https://www.gottman.com/blog/marriage-advice-in-practice",
         "readingMinutes": 7,
         "selectedOn": "2026-12-02",
-        "note": ""
+        "note": "The Gottman Institute explores how couples who know each other well can still misunderstand one another. Through four realistic scenarios, the piece demonstrates practical techniques for working through common misinterpretations and strengthening relational understanding."
       },
       {
         "title": "The Benefits of Looking Back and Looking Forward",
@@ -128,7 +128,7 @@
         "url": "https://gretchenrubin.com/articles/the-benefits-of-looking-back-and-looking-forward",
         "readingMinutes": 6,
         "selectedOn": "2026-12-03",
-        "note": ""
+        "note": "Gretchen Rubin explains the annual look-back/look-forward reflection exercise as a structured way to review past milestones and set intentions for the year ahead. She provides practical frameworks for conducting meaningful self-assessment that connects past achievements to future aspirations. The technique bridges reflection and forward momentum."
       }
     ],
     "art-culture-taste": [
@@ -138,7 +138,7 @@
         "url": "https://www.dazeddigital.com/art-photography/article/71418/1/rankin-contact-90s-photography-exhibition-photo-book-thom-yorke-bjork-jagger",
         "readingMinutes": 7,
         "selectedOn": "2026-11-29",
-        "note": ""
+        "note": "Dazed co-founder Rankin reflects on his new book Contact, which collates never-before-seen contact sheets from iconic 1990s photo shoots featuring figures like Thom Yorke, Björk, and Mick Jagger. The essay explores the idealism and creative resistance of 90s magazine photography as a golden age now largely forgotten. Rankin contextualizes how editorial photography functioned as cultural commentary and artistic expression before digital transformation."
       },
       {
         "title": "Why Van Gogh Painted a Café Where a Man Could Lose His Mind",
@@ -146,7 +146,7 @@
         "url": "https://www.thecollector.com/van-gogh-cafe-painting",
         "readingMinutes": 6,
         "selectedOn": "2026-11-29",
-        "note": ""
+        "note": "The Collector examines Van Gogh's The Night Café, painted in September 1888, analyzing how the work captures what Van Gogh himself described as the 'terrible passions of humanity.' The essay explores the painting's composition, color symbolism, and psychological depth as a representation of psychological disturbance and urban alienation. This work is contextualized as pivotal to Van Gogh's artistic evolution and emotional expression."
       },
       {
         "title": "Louis Lampertsdörfer of Mogada bespoke and MTM shoes, Germany",
@@ -154,7 +154,7 @@
         "url": "https://www.permanentstyle.com/2026/11/louis-lampertsdorfer-of-mogada-bespoke-and-mtm-shoes-germany.html",
         "readingMinutes": 9,
         "selectedOn": "2026-11-29",
-        "note": ""
+        "note": "Bernard Roetzel profiles Louis Lampertsdörfer, a German bespoke shoemaker who recently won the World Championship of Bespoke Shoemakers in London. The profile explores Lampertsdörfer's craft, methodology, and the significance of his Mogada company in the contemporary bespoke footwear landscape. The piece contextualizes German shoemaking tradition within modern made-to-measure practices."
       }
     ],
     "philosophy-big-ideas": [
@@ -164,7 +164,7 @@
         "url": "https://aeon.co/essays/reading-schopenhauers-the-world-as-will-and-representation",
         "readingMinutes": 12,
         "selectedOn": "2026-12-01",
-        "note": ""
+        "note": "David Bather Woods examines Schopenhauer's metaphysical philosophy of the will as a ceaseless force underlying all existence. The essay traces how Schopenhauer's radical pessimism and vision of blind striving eventually reshaped European intellectual thought decades after publication. This foundational work bridges 19th-century idealism with existential themes of absurdity and human suffering."
       },
       {
         "title": "Lying, Misleading, and Bullshitting",
@@ -172,7 +172,7 @@
         "url": "https://1000wordphilosophy.com/2026/11/10/lying",
         "readingMinutes": 7,
         "selectedOn": "2026-12-05",
-        "note": ""
+        "note": "A systematic philosophical analysis distinguishing lying, misleading, and bullshitting as distinct forms of deception with different relationships to truth. The piece examines the moral and epistemological differences between intentionally stating falsehoods, creating false impressions, and disregarding truth altogether."
       },
       {
         "title": "What is Stupidity?",
@@ -180,7 +180,7 @@
         "url": "https://blog.apaonline.org/2026/11/30/what-is-stupidity",
         "readingMinutes": 7,
         "selectedOn": "2026-12-01",
-        "note": ""
+        "note": "The APA essay investigates the conceptual and semantic territory of stupidity, foolishness, and idiocy across ordinary and philosophical usage. It examines how these terms function in moral and intellectual frameworks while resisting easy definition. The piece explores what we really mean when we judge someone stupid and whether such judgments have philosophical legitimacy."
       }
     ],
     "history-legacy": [
@@ -190,7 +190,7 @@
         "url": "https://acoup.blog/2026/11/27/michael-taylor-on-combined-arms-operations-a-transhistorical-primer",
         "readingMinutes": 12,
         "selectedOn": "2026-11-28",
-        "note": ""
+        "note": "Michael Taylor's transhistorical primer examines combined arms operations from the Iron Age to present day, explaining why coordinated multi-domain warfare matters, the persistent challenges of execution, and how militaries have solved integration problems across centuries."
       },
       {
         "title": "How the Knights of Malta Survived the Great Siege and Built Valletta",
@@ -198,7 +198,7 @@
         "url": "https://www.thecollector.com/knights-malta-great-siege-1565",
         "readingMinutes": 14,
         "selectedOn": "2026-11-24",
-        "note": ""
+        "note": "The Great Siege of Malta (1565) was one of the Ottoman Empire's largest Mediterranean military operations, targeting the strategically vital island defended by the Knights Hospitaller. The siege tested naval power, fortification design, and the limits of Ottoman expansion in the western Mediterranean."
       },
       {
         "title": "Volcanoes, Climate Cooling, Malnutrition and Epidemics Post AD 536",
@@ -206,7 +206,7 @@
         "url": "https://www.medieval.eu/volcanoes-climate-cooling-malnutrition-and-epidemics-post-ad-536",
         "readingMinutes": 10,
         "selectedOn": "2026-11-23",
-        "note": ""
+        "note": "Research article examining the interconnected cascade of volcanic eruptions in AD 536 and 541, their role in triggering climate cooling, and the resulting malnutrition and epidemic outbreaks across the 6th century. Demonstrates how environmental forcing created widespread demographic and societal disruption in the early medieval period."
       }
     ],
     "mind-body": [
@@ -216,7 +216,7 @@
         "url": "https://theconversation.com/preventable-vision-loss-affects-more-than-a-billion-people-globally-and-uneven-access-to-care-is-the-major-culprit-294770",
         "readingMinutes": 7,
         "selectedOn": "2026-11-23",
-        "note": ""
+        "note": "Over one billion people globally suffer preventable vision loss, with unequal access to care as the primary culprit rather than disease prevalence. As aging populations grow, disparities in eye-care infrastructure and screening will compound without systemic intervention."
       },
       {
         "title": "Could a Blow to the Head Appear in the Gut?",
@@ -224,7 +224,7 @@
         "url": "https://undark.org/2026/11/27/concussion-microbiome",
         "readingMinutes": 6,
         "selectedOn": "2026-12-02",
-        "note": ""
+        "note": "Research suggests head trauma leaves detectable biological signatures in the gut microbiome, potentially offering a new diagnostic pathway for concussions beyond symptom-based assessment. Early findings point toward objective biomarkers for brain injury, though the field remains nascent."
       },
       {
         "title": "Schizophrenia was never just a brain disease",
@@ -232,7 +232,7 @@
         "url": "https://psyche.co/ideas/schizophrenia-was-never-just-a-brain-disease",
         "readingMinutes": 7,
         "selectedOn": "2026-12-02",
-        "note": ""
+        "note": "Historical analysis argues that psychiatry erred in reducing schizophrenia to brain biology alone, neglecting social and environmental context. The piece reclaims a broader understanding of mental illness etiology grounded in the field's own archival record."
       }
     ]
   }
