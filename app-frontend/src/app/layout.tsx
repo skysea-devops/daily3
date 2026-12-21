@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://cogletta.com"),
   title: "Cogletta — A simple daily reading habit",
   description:
-    "A few hand-picked articles each morning on the topics you choose — an easy daily reading habit, delivered to your inbox.",
+    "A few articles each morning on the lenses you choose, selected daily within our editorial standards — an easy reading habit, delivered to your inbox.",
   openGraph: {
     siteName: "Cogletta",
     type: "website",
