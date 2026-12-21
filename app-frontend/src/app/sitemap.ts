@@ -4,6 +4,7 @@
 
 import type { MetadataRoute } from "next";
 import { ESSAYS, allSeries, essaysByTag, tagsWithCounts } from "@/lib/essays";
+import { CATEGORIES } from "@/lib/categories";
 
 const BASE = "https://cogletta.com";
 
@@ -23,6 +24,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     },
+    {
+      url: `${BASE}/lenses/`,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    ...CATEGORIES.map((c) => ({
+      url: `${BASE}/lenses/${c.slug}/`,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    })),
     {
       url: `${BASE}/essays/`,
       lastModified: latestEssayDate,

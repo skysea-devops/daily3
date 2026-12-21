@@ -301,6 +301,11 @@ export default function HomePage() {
               <ul className="lp-focus-list">
                 {previewLens.subTopics.map(t => <li key={t}>{t}</li>)}
               </ul>
+              <p style={{ margin: "0 0 18px" }}>
+                <Link href={`/lenses/${previewLens.slug}/`} style={{ color: "var(--accent)", fontWeight: 600, fontSize: "0.875rem", textDecoration: "none" }}>
+                  See sample picks and essays in this lens →
+                </Link>
+              </p>
               <a href="/register/" className="lp-cta lp-lens-dialog-cta" onClick={e => { setLensPreview(null); handleSignupCta(e); }}>
                 Start with this lens →
               </a>
