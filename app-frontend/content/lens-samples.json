@@ -1,0 +1,239 @@
+{
+  "_comment": "Lens sayfasi vitrini (Sample Picks). Editor onayli; 14-30 gun gecikmeli secimlerden. note: arsivdeki editorial_note.",
+  "samples": {
+    "technology-humanity": [
+      {
+        "title": "Surveillance pricing uses our personal data to make us pay more",
+        "source": "Ars Technica",
+        "url": "https://arstechnica.com/tech-policy/2026/11/surveillance-pricing-uses-our-personal-data-to-make-us-pay-more",
+        "readingMinutes": 9,
+        "selectedOn": "2026-11-24",
+        "note": ""
+      },
+      {
+        "title": "I Don’t Trust Visual Recordings Anymore. But One Day I Will Again",
+        "source": "IEEE Spectrum",
+        "url": "https://spectrum.ieee.org/fighting-back-against-deep-fakes",
+        "readingMinutes": 11,
+        "selectedOn": "2026-11-24",
+        "note": ""
+      },
+      {
+        "title": "How can you trust your code when you didn’t write it?",
+        "source": "Stack Overflow Blog",
+        "url": "https://stackoverflow.blog/2026/12/01/trust-your-code-when-you-didn-t-write-it",
+        "readingMinutes": 13,
+        "selectedOn": "2026-12-03",
+        "note": ""
+      }
+    ],
+    "power-global-shifts": [
+      {
+        "title": "US military supremacy in Asia is over",
+        "source": "Lowy Interpreter",
+        "url": "https://www.lowyinstitute.org/the-interpreter/us-military-supremacy-in-asia-is-over",
+        "readingMinutes": 7,
+        "selectedOn": "2026-11-23",
+        "note": ""
+      },
+      {
+        "title": "Mutually reinforcing and wrong: military AI agents in the agentic interspace",
+        "source": "The Strategist (ASPI)",
+        "url": "https://www.aspistrategist.org.au/mutually-reinforcing-and-wrong-military-ai-agents-in-the-agentic-interspace",
+        "readingMinutes": 10,
+        "selectedOn": "2026-11-27",
+        "note": ""
+      },
+      {
+        "title": "Can European middle powers play a role in today’s international crises?",
+        "source": "LSE European Politics and Policy",
+        "url": "https://blogs.lse.ac.uk/europpblog/2026/11/30/europe-middle-powers-russia-ukraine-war",
+        "readingMinutes": 10,
+        "selectedOn": "2026-12-01",
+        "note": ""
+      }
+    ],
+    "markets-money-strategy": [
+      {
+        "title": "Explaining the stock market: Why is it still so hard?",
+        "source": "VoxEU (CEPR)",
+        "url": "https://cepr.org/voxeu/columns/explaining-stock-market-why-it-still-so-hard",
+        "readingMinutes": 7,
+        "selectedOn": "2026-11-26",
+        "note": ""
+      },
+      {
+        "title": "The best money ever spent",
+        "source": "Works in Progress",
+        "url": "https://worksinprogress.co/issue/how-the-world-wiped-out-smallpox",
+        "readingMinutes": 8,
+        "selectedOn": "2026-12-05",
+        "note": ""
+      },
+      {
+        "title": "Tacit Knowledge, Company Brains, and AI",
+        "source": "Commoncog",
+        "url": "https://commoncog.com/tacit-knowledge-company-brains-ai",
+        "readingMinutes": 7,
+        "selectedOn": "2026-11-26",
+        "note": ""
+      }
+    ],
+    "science-natural-world": [
+      {
+        "title": "The Incredible, Elegant DNA Repair System Makes Gene Editing Work",
+        "source": "Quanta Magazine",
+        "url": "https://www.quantamagazine.org/the-incredible-elegant-dna-repair-system-makes-gene-editing-work-20261123",
+        "readingMinutes": 12,
+        "selectedOn": "2026-11-24",
+        "note": ""
+      },
+      {
+        "title": "What helps land recover after fire? This ecologist looks to the past",
+        "source": "Science News",
+        "url": "https://www.sciencenews.org/article/land-fire-jennifer-grenz-history-sn10",
+        "readingMinutes": 7,
+        "selectedOn": "2026-11-22",
+        "note": ""
+      },
+      {
+        "title": "A Thousand Trunks, One Root: On Clonal Aspens and Conformity",
+        "source": "Atmos",
+        "url": "https://atmos.earth/ecological-wisdom/a-thousand-trunks-one-root-on-clonal-aspens-and-conformity",
+        "readingMinutes": 7,
+        "selectedOn": "2026-11-28",
+        "note": ""
+      }
+    ],
+    "modern-life-meaning": [
+      {
+        "title": "Yes to Life, in Spite of Everything: Viktor Frankl’s Lost Lectures on Moving Beyond Optimism and Pessimism to Find the Deepest Source of Meaning",
+        "source": "The Marginalian",
+        "url": "https://www.themarginalian.org/2026/11/13/yes-to-life-in-spite-of-everything-viktor-frankl",
+        "readingMinutes": 12,
+        "selectedOn": "2026-11-22",
+        "note": ""
+      },
+      {
+        "title": "The Everyday Work of Staying Close",
+        "source": "The Gottman Institute",
+        "url": "https://www.gottman.com/blog/marriage-advice-in-practice",
+        "readingMinutes": 7,
+        "selectedOn": "2026-12-02",
+        "note": ""
+      },
+      {
+        "title": "The Benefits of Looking Back and Looking Forward",
+        "source": "Gretchen Rubin",
+        "url": "https://gretchenrubin.com/articles/the-benefits-of-looking-back-and-looking-forward",
+        "readingMinutes": 6,
+        "selectedOn": "2026-12-03",
+        "note": ""
+      }
+    ],
+    "art-culture-taste": [
+      {
+        "title": "‘We were the resistance’: Rankin on the idealism of the 90s",
+        "source": "Dazed",
+        "url": "https://www.dazeddigital.com/art-photography/article/71418/1/rankin-contact-90s-photography-exhibition-photo-book-thom-yorke-bjork-jagger",
+        "readingMinutes": 7,
+        "selectedOn": "2026-11-29",
+        "note": ""
+      },
+      {
+        "title": "Why Van Gogh Painted a Café Where a Man Could Lose His Mind",
+        "source": "The Collector",
+        "url": "https://www.thecollector.com/van-gogh-cafe-painting",
+        "readingMinutes": 6,
+        "selectedOn": "2026-11-29",
+        "note": ""
+      },
+      {
+        "title": "Louis Lampertsdörfer of Mogada bespoke and MTM shoes, Germany",
+        "source": "Permanent Style",
+        "url": "https://www.permanentstyle.com/2026/11/louis-lampertsdorfer-of-mogada-bespoke-and-mtm-shoes-germany.html",
+        "readingMinutes": 9,
+        "selectedOn": "2026-11-29",
+        "note": ""
+      }
+    ],
+    "philosophy-big-ideas": [
+      {
+        "title": "Striving blind and raw",
+        "source": "Aeon",
+        "url": "https://aeon.co/essays/reading-schopenhauers-the-world-as-will-and-representation",
+        "readingMinutes": 12,
+        "selectedOn": "2026-12-01",
+        "note": ""
+      },
+      {
+        "title": "Lying, Misleading, and Bullshitting",
+        "source": "1000-Word Philosophy",
+        "url": "https://1000wordphilosophy.com/2026/11/10/lying",
+        "readingMinutes": 7,
+        "selectedOn": "2026-12-05",
+        "note": ""
+      },
+      {
+        "title": "What is Stupidity?",
+        "source": "Blog of the APA",
+        "url": "https://blog.apaonline.org/2026/11/30/what-is-stupidity",
+        "readingMinutes": 7,
+        "selectedOn": "2026-12-01",
+        "note": ""
+      }
+    ],
+    "history-legacy": [
+      {
+        "title": "Michael Taylor on Combined Arms Operations, a Transhistorical Primer",
+        "source": "ACOUP",
+        "url": "https://acoup.blog/2026/11/27/michael-taylor-on-combined-arms-operations-a-transhistorical-primer",
+        "readingMinutes": 12,
+        "selectedOn": "2026-11-28",
+        "note": ""
+      },
+      {
+        "title": "How the Knights of Malta Survived the Great Siege and Built Valletta",
+        "source": "The Collector",
+        "url": "https://www.thecollector.com/knights-malta-great-siege-1565",
+        "readingMinutes": 14,
+        "selectedOn": "2026-11-24",
+        "note": ""
+      },
+      {
+        "title": "Volcanoes, Climate Cooling, Malnutrition and Epidemics Post AD 536",
+        "source": "Medieval Histories",
+        "url": "https://www.medieval.eu/volcanoes-climate-cooling-malnutrition-and-epidemics-post-ad-536",
+        "readingMinutes": 10,
+        "selectedOn": "2026-11-23",
+        "note": ""
+      }
+    ],
+    "mind-body": [
+      {
+        "title": "Preventable vision loss affects more than a billion people globally",
+        "source": "The Conversation",
+        "url": "https://theconversation.com/preventable-vision-loss-affects-more-than-a-billion-people-globally-and-uneven-access-to-care-is-the-major-culprit-294770",
+        "readingMinutes": 7,
+        "selectedOn": "2026-11-23",
+        "note": ""
+      },
+      {
+        "title": "Could a Blow to the Head Appear in the Gut?",
+        "source": "Undark",
+        "url": "https://undark.org/2026/11/27/concussion-microbiome",
+        "readingMinutes": 6,
+        "selectedOn": "2026-12-02",
+        "note": ""
+      },
+      {
+        "title": "Schizophrenia was never just a brain disease",
+        "source": "Psyche",
+        "url": "https://psyche.co/ideas/schizophrenia-was-never-just-a-brain-disease",
+        "readingMinutes": 7,
+        "selectedOn": "2026-12-02",
+        "note": ""
+      }
+    ]
+  }
+}

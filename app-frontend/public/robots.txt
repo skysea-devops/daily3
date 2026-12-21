@@ -1,3 +1,20 @@
+# Arama ve kaynak gosterme (grounding) botlari: denemeler ve Lens sayfalari acik.
+User-agent: Googlebot
+User-agent: OAI-SearchBot
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+Allow: /essays/
+Allow: /lenses/
+Allow: /llms.txt
+Disallow: /dashboard/
+Disallow: /settings/
+Disallow: /interests/
+Disallow: /onboarding/
+Disallow: /login/
+Disallow: /register/
+Disallow: /verify-email/
+Disallow: /checkout-complete/
+
 User-agent: *
 Allow: /
 Disallow: /dashboard/
@@ -7,5 +24,6 @@ Disallow: /onboarding/
 Disallow: /login/
 Disallow: /register/
 Disallow: /verify-email/
+Disallow: /checkout-complete/
 
 Sitemap: https://cogletta.com/sitemap.xml
