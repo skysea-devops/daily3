@@ -53,6 +53,11 @@ export const Keys = {
   userPK:     (sub: string)            => `USER#${sub}`,
   /** Kategori havuzu anahtarı — free plan günlük ortak seçim, ör. CATEGORY#Technology */
   categoryPK: (category: string)       => `CATEGORY#${category}`,
+  /**
+   * Kalici icerik arsivi — Lens basina. TTL YOK; havuzlar 30 gunde silinir,
+   * arsiv kalir. SK: ITEM#<YYYY-MM-DD>#<article|podcast>#<url-hash>
+   */
+  archivePK:  (category: string)       => `ARCHIVE#${category}`,
   dateSK:    (date: Date = new Date()) => `DATE#${date.toISOString().slice(0, 10)}`,
   ttl30Days: ()                        => Math.floor(Date.now() / 1000) + 30 * 24 * 60 * 60,
   /** Pazar Eki — TÜM kullanıcılar için ortak tek kayıt (haftaya göre SK) */
@@ -172,4 +177,33 @@ export interface WeeklyTrendReport {
   generatedAt: string;
   ttl:         number;
   interests?:  TrendInterest[];
+}
+
+/**
+ * Kalici arsiv kaydi (ARCHIVE#<lens>). Lens sayfalarinin vitrini, ileride
+ * arama/asistan ve lisanslama icin temiz sema. Yayincinin metni TUTULMAZ:
+ * yalnizca link, kaynak ve bizim notumuz.
+ */
+export interface ArchiveItem {
+  PK:               string;
+  SK:               string;
+  content_type:     "curated_article" | "curated_podcast";
+  lens_id:          string;
+  lens_slug:        string;
+  focus_area_slugs: string[];
+  focus_areas:      string[];
+  title:            string;
+  /** Cogletta'nin notu: secim motorunun yazdigi ozet. */
+  editorial_note:   string;
+  /** Kisa kanca ("why we picked this"). */
+  hook:             string;
+  source_name:      string;
+  source_url:       string;
+  reading_time_min: number | null;
+  published_at:     string;
+  selected_at:      string;
+  quality_score:    number | null;
+  pool_rank:        number | null;
+  /** "Editor-defined, AI-selected": secim kurallar dahilinde AI tarafindan. */
+  selection_method: "ai_selected_editor_rules";
 }

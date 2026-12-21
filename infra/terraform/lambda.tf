@@ -615,6 +615,8 @@ resource "aws_lambda_function" "generate_category_picks" {
       ARTICLES_TABLE_NAME = aws_dynamodb_table.articles.name
       BEDROCK_REGION      = var.aws_region
       NODE_OPTIONS        = "--enable-source-maps"
+      # Kalici icerik arsivi yalnizca prod'da tutulur (dev'de gereksiz kayit/maliyet yok).
+      ARCHIVE_ENABLED     = var.environment == "prod" ? "true" : "false"
     }
   }
 

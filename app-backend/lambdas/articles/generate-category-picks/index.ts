@@ -1,6 +1,8 @@
 import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
 import { DynamoDBDocumentClient, GetCommand, PutCommand, QueryCommand, UpdateCommand } from "@aws-sdk/lib-dynamodb";
-import { Article, Podcast, CategoryDailyPicks, Keys } from "../../../shared/types";
+import { createHash } from "crypto";
+import { Article, Podcast, CategoryDailyPicks, Keys, ArchiveItem } from "../../../shared/types";
+import { getCategory, focusAreaSlug } from "../../../shared/categories";
 import { RSS_SOURCES, canonicalizeUrl, pickArticlePool, pickPodcastPool } from "../generate-articles";
 import type { RecentHistory } from "../generate-articles";
 
@@ -27,6 +29,8 @@ const STALE_MS = 5 * 60 * 1000;
 const POLL_INTERVAL_MS = 5 * 1000;
 const POLL_MAX_MS = 100 * 1000;
 const PLACEHOLDER_TTL = 6 * 60 * 60;
+// Arsiv yalnizca prod'da acik (Terraform: ARCHIVE_ENABLED). Dev'de yazilmaz.
+const ARCHIVE_ENABLED = process.env.ARCHIVE_ENABLED === "true";
 
 interface EnsureEvent { category: string; activeSubTopics?: string[]; }
 interface EnsureResult { status: "ready" | "failed"; category: string; generated: boolean; }
@@ -89,6 +93,58 @@ async function fetchCategoryHistory(category: string): Promise<RecentHistory> {
   return { seenUrls, seenSources };
 }
 
+function minutesFrom(text: string | undefined): number | null {
+  const m = /(\d+)/.exec(text ?? "");
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * Havuza giren icerikleri kalici arsive yazar (TTL yok). Ayni URL ayni gun
+ * birden fazla bolge havuzunda cikabilir; kosullu yazma ilk kaydi korur.
+ * Arsiv hatasi havuzu ASLA bozmaz: yalnizca loglanir.
+ */
+async function archivePool(category: string, articles: Article[], podcasts: Podcast[], selectedAt: Date): Promise<void> {
+  const lens = getCategory(category);
+  if (!lens) return;
+  const day = selectedAt.toISOString().slice(0, 10);
+  const toItem = (kind: "article" | "podcast", x: Article | Podcast, i: number): ArchiveItem => {
+    const url = canonicalizeUrl(x.url);
+    const hash = createHash("sha1").update(url).digest("hex").slice(0, 12);
+    const focus = (x.subTopics ?? []).filter(Boolean);
+    return {
+      PK: Keys.archivePK(category),
+      SK: `ITEM#${day}#${kind}#${hash}`,
+      content_type: kind === "article" ? "curated_article" : "curated_podcast",
+      lens_id: category,
+      lens_slug: lens.slug,
+      focus_areas: focus,
+      focus_area_slugs: focus.map((f) => focusAreaSlug(category, f)).filter((v): v is string => !!v),
+      title: x.title,
+      editorial_note: x.summary ?? "",
+      hook: x.reason ?? "",
+      source_name: x.source,
+      source_url: x.url,
+      reading_time_min: minutesFrom(kind === "article" ? (x as Article).readingTime : (x as Podcast).duration),
+      published_at: x.publishedAt ?? "",
+      selected_at: selectedAt.toISOString(),
+      quality_score: typeof x.qualityScore === "number" ? x.qualityScore : null,
+      pool_rank: typeof x.poolRank === "number" ? x.poolRank : i,
+      selection_method: "ai_selected_editor_rules",
+    };
+  };
+  const items = [
+    ...articles.filter((a) => a.url).map((a, i) => toItem("article", a, i)),
+    ...podcasts.filter((p) => p.url).map((p, i) => toItem("podcast", p, i)),
+  ];
+  const results = await Promise.allSettled(items.map((Item) => dynamo.send(new PutCommand({
+    TableName: ARTICLES_TABLE,
+    Item,
+    ConditionExpression: "attribute_not_exists(PK)",
+  }))));
+  const failed = results.filter((r) => r.status === "rejected" && (r.reason as { name?: string })?.name !== "ConditionalCheckFailedException");
+  console.log(`Archive category=${category} items=${items.length} failed=${failed.length}`);
+}
+
 async function generatePicks(category: string, activeSubTopics: string[], pk: string, sk: string): Promise<void> {
   const history = await fetchCategoryHistory(category);
   const [articlePool, podcastPool] = await Promise.all([
@@ -110,6 +166,13 @@ async function generatePicks(category: string, activeSubTopics: string[], pk: st
     poolVersion: 2,
   };
   await dynamo.send(new PutCommand({ TableName: ARTICLES_TABLE, Item: item }));
+  if (ARCHIVE_ENABLED) {
+    try {
+      await archivePool(category, item.articles, item.podcasts ?? [], now);
+    } catch (err) {
+      console.warn(`Archive write failed for ${category}:`, err);
+    }
+  }
   console.log(`Category pool written category=${category} articles=${item.articles.length} podcasts=${item.podcasts.length} activeSubTopics=${activeSubTopics.length}`);
 }
 
