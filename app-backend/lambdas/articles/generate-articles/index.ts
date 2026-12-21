@@ -10,7 +10,6 @@ import {
   PODCAST_MAX_AGE_DAYS,
   LIGHT_CATEGORY_IDS,
   AUDIENCE_BALANCED_CATEGORY_ID,
-  categoryEmoji,
   categoryLabel,
   getCategory,
 } from "../../../shared/categories";
@@ -929,43 +928,52 @@ async function fetchUserEmail(userId: string): Promise<string | null> {
 
 // ─── Email ────────────────────────────────────────────────────────────────────
 
+// 2026-12-21: Lens tasarimi. Sicak kagit tonlari, serif basliklar, emoji yok.
+// E-posta istemcileri icin tablo + satir ici stil.
+const EM = {
+  paper: "#F7F4EE",
+  card: "#FFFFFF",
+  border: "#E5DED1",
+  rule: "#EFEAE0",
+  soft: "#FAF8F3",
+  ink: "#1E1A16",
+  body: "#3D362E",
+  muted: "#6B6257",
+  faint: "#8A8175",
+  label: "#7C6350",
+  accent: "#5C4433",
+  serif: "Georgia,'Times New Roman',serif",
+};
+
 function articleEmailBlock(article: Article, withDivider: boolean): string {
-  const emoji = categoryEmoji(article.category);
-  const divider = withDivider
-    ? "border-top:1px solid #f3f4f6;padding-top:28px;margin-top:4px;"
-    : "";
+  const divider = withDivider ? `border-top:1px solid ${EM.rule};` : "";
   return `
-              <tr>
-                <td style="padding:28px 0;${divider}">
-                  <span style="font-size:11px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.06em;">${emoji} ${categoryLabel(article.category)}</span>
-                  <h2 style="margin:10px 0 4px 0;font-size:21px;font-weight:700;line-height:1.3;color:#111827;">
-                    <a href="${article.url}" style="color:#111827;text-decoration:none;">${article.title}</a>
-                  </h2>
-                  <p style="margin:0 0 14px 0;font-size:13px;color:#6b7280;font-weight:500;">${article.source} &nbsp;·&nbsp; ${article.readingTime}</p>
-                  <p style="margin:0;font-size:15px;line-height:1.75;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-                    ${article.summary} <a href="${article.url}" style="color:#111827;font-weight:600;text-decoration:none;white-space:nowrap;">Read full article &rarr;</a>
-                  </p>
-                </td>
-              </tr>`;
+          <tr>
+            <td class="content-pad" style="padding:30px 40px 28px 40px;${divider}">
+              <div style="font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:${EM.label};margin-bottom:8px;">${categoryLabel(article.category)}</div>
+              <a href="${article.url}" style="text-decoration:none;color:${EM.ink};">
+                <h2 style="margin:0 0 6px 0;font-family:${EM.serif};font-size:22px;font-weight:500;line-height:1.3;color:${EM.ink};">${article.title}</h2>
+              </a>
+              <div style="font-size:13px;color:${EM.faint};margin-bottom:14px;">${article.source} &middot; ${article.readingTime}</div>
+              <p style="margin:0 0 16px 0;font-size:15px;line-height:1.65;color:${EM.body};">${article.summary}</p>
+              <a href="${article.url}" style="font-size:14px;font-weight:600;color:${EM.accent};text-decoration:none;">Read full article &rarr;</a>
+            </td>
+          </tr>`;
 }
 
-function podcastEmailBlock(podcast: Podcast): string {
+function podcastEmailBlock(podcast: Podcast, withDivider: boolean): string {
+  const gap = withDivider ? `padding-top:22px;margin-top:22px;border-top:1px solid ${EM.border};` : "";
   return `
-              <tr>
-                <td style="padding:28px 0;border-top:1px solid #f3f4f6;">
-                  <span style="font-size:11px;font-weight:700;color:#d1d5db;margin-right:8px;">🎙</span>
-                  <span style="font-size:11px;font-weight:600;color:#9ca3af;text-transform:uppercase;letter-spacing:0.06em;">Podcast · ${categoryLabel(podcast.category)}</span>
-                  <h2 style="margin:10px 0 4px 0;font-size:18px;font-weight:700;line-height:1.3;color:#111827;">
-                    <a href="${podcast.url}" style="color:#111827;text-decoration:none;">${podcast.title}</a>
-                  </h2>
-                  <p style="margin:0 0 14px 0;font-size:13px;color:#6b7280;font-weight:500;">${podcast.source} &nbsp;·&nbsp; ${podcast.duration}</p>
-                  <p style="margin:0;font-size:15px;line-height:1.75;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-                    ${podcast.summary} <a href="${podcast.url}" style="color:#111827;font-weight:600;text-decoration:none;white-space:nowrap;">Listen &rarr;</a>
-                  </p>
-                </td>
-              </tr>`;
+              <div style="${gap}">
+                <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:${EM.faint};margin-bottom:6px;">Podcast &middot; ${categoryLabel(podcast.category)}</div>
+                <a href="${podcast.url}" style="text-decoration:none;color:${EM.ink};">
+                  <h3 style="margin:0 0 6px 0;font-family:${EM.serif};font-size:19px;font-weight:500;line-height:1.3;color:${EM.ink};">${podcast.title}</h3>
+                </a>
+                <div style="font-size:13px;color:${EM.faint};margin-bottom:10px;">${podcast.source} &middot; ${podcast.duration}</div>
+                <p style="margin:0 0 12px 0;font-size:14px;line-height:1.6;color:${EM.body};">${podcast.summary}</p>
+                <a href="${podcast.url}" style="font-size:13px;font-weight:600;color:${EM.accent};text-decoration:none;">Listen to episode &rarr;</a>
+              </div>`;
 }
-
 
 /**
  * Free kullanicilara gunluk e-postada gosterilen Pro daveti.
@@ -979,23 +987,30 @@ function podcastEmailBlock(podcast: Podcast): string {
  */
 function upgradeBlock(): string {
   return `
-              <tr>
-                <td style="padding:8px 0 4px 0;">
-                  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9fafb;border-radius:12px;">
-                    <tr><td style="padding:22px 24px;">
-                      <p style="margin:0 0 14px 0;font-size:15px;line-height:1.65;color:#374151;">
-                        <strong style="color:#111827;">One good read is a start.</strong> With Cogletta Pro, every morning brings 3 thoughtful articles and 2 podcast episodes across the topics you care about.
-                      </p>
-                      <a href="${APP_URL}/settings" style="display:inline-block;padding:11px 22px;background:#111827;color:#ffffff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">
-                        See Cogletta Pro &rarr;
-                      </a>
-                    </td></tr>
-                  </table>
-                </td>
-              </tr>`;
+          <tr>
+            <td class="content-pad" style="padding:0 40px 32px 40px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:${EM.soft};border:1px solid ${EM.border};border-radius:12px;">
+                <tr>
+                  <td class="upsell-pad" style="padding:24px 26px;">
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:${EM.label};margin-bottom:8px;">Cogletta Pro</div>
+                    <p style="margin:0 0 18px 0;font-size:14px;line-height:1.6;color:${EM.body};">
+                      <strong style="color:${EM.ink};">One good read is a start.</strong> With Pro, you choose your own three lenses and fine-tune your focus areas, receiving three articles and two podcasts every morning, plus our weekly Sunday Supplement.
+                    </p>
+                    <a href="${APP_URL}/settings" style="display:inline-block;padding:11px 18px;background-color:${EM.accent};color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;border-radius:8px;">Explore Cogletta Pro &rarr;</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>`;
 }
 
-function buildEmailHtml(articles: Article[], podcasts: Podcast[], isPro: boolean): string {
+function countWord(n: number, one: string, many: string): string {
+  const words = ["", "One", "Two", "Three", "Four", "Five"];
+  const w = words[n] ?? String(n);
+  return `${w} ${n === 1 ? one : many}`;
+}
+
+export function buildEmailHtml(articles: Article[], podcasts: Podcast[], isPro: boolean): string {
   const today = new Date().toLocaleDateString("en-GB", {
     weekday: "long",
     day: "numeric",
@@ -1003,63 +1018,85 @@ function buildEmailHtml(articles: Article[], podcasts: Podcast[], isPro: boolean
     year: "numeric",
   });
 
-  const multi = articles.length > 1;
-  const heading = multi
-    ? `Your ${articles.length} articles for today are ready.`
-    : "Your article for today is ready.";
+  // "One thoughtful read and one listen, handpicked for your morning."
+  const reads = countWord(articles.length, "thoughtful read", "thoughtful reads");
+  const listens = podcasts.length
+    ? ` and ${countWord(podcasts.length, "listen", "listens").toLowerCase()}`
+    : "";
+  const intro = `${reads}${listens}, handpicked for your morning.`;
+  const preheader = intro;
 
-  // Başlıktaki kategori rozetleri (tekrarsız)
+  // Lens rozetleri (tekrarsiz). Tek Lens'te "Today's lens: X".
   const cats = Array.from(new Set(articles.map((a) => a.category)));
-  const chips = cats
-    .map((c) => {
-      const e = categoryEmoji(c);
-      return `<span style="display:inline-block;margin:0 6px 6px 0;padding:4px 10px;background:#f3f4f6;border-radius:20px;font-size:11px;color:#6b7280;font-weight:500;">${e} ${categoryLabel(c)}</span>`;
-    })
-    .join("");
+  const pill = (text: string) =>
+    `<span style="display:inline-block;margin:0 6px 6px 0;padding:5px 12px;background-color:${EM.paper};border:1px solid ${EM.border};border-radius:999px;font-size:12px;color:${EM.accent};">${text}</span>`;
+  const pills =
+    cats.length === 1
+      ? pill(`Today&rsquo;s lens: ${categoryLabel(cats[0])}`)
+      : cats.map((c) => pill(categoryLabel(c))).join("");
 
-  const articleBlocks = articles
-    .map((a, i) => articleEmailBlock(a, i > 0))
-    .join("");
-  const podcastBlocks = podcasts.map(podcastEmailBlock).join("");
-  const upsellBlock   = isPro ? "" : upgradeBlock();
+  const articleBlocks = articles.map((a, i) => articleEmailBlock(a, i > 0)).join("");
+  const upsellBlock = isPro ? "" : upgradeBlock();
+  const podcastSection = podcasts.length
+    ? `
+          <tr>
+            <td class="content-pad" style="padding:30px 40px;background-color:${EM.soft};border-top:1px solid ${EM.rule};">
+              <div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:${EM.accent};margin-bottom:18px;">A listen for your walk or commute</div>
+              ${podcasts.map((p, i) => podcastEmailBlock(p, i > 0)).join("")}
+            </td>
+          </tr>`
+    : "";
+  const upgradeLink = isPro
+    ? ""
+    : `<a href="${APP_URL}/settings" style="color:${EM.accent};text-decoration:underline;">Upgrade to Pro</a>&nbsp;&middot;&nbsp;`;
 
   return `<!DOCTYPE html>
-<html>
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Your Cogletta</title></head>
-<body style="margin:0;padding:0;background:#f9fafb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9fafb;">
-    <tr><td style="padding:32px 20px;">
-      <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
-        <tr>
-          <td style="padding:32px 36px 24px 36px;border-bottom:1px solid #f3f4f6;">
-            <table width="100%" cellpadding="0" cellspacing="0">
-              <tr>
-                <td><a href="${APP_URL}/dashboard" style="text-decoration:none;"><span style="font-size:13px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#111827;">Cogletta</span></a>
-                <p style="margin:4px 0 0 0;font-size:13px;color:#9ca3af;">${today}</p></td>
-                <td align="right" valign="top"><span style="font-size:12px;color:#9ca3af;">Your daily read</span></td>
-              </tr>
-            </table>
-            <p style="margin:16px 0 12px 0;font-size:22px;font-weight:700;color:#111827;line-height:1.3;">${heading}</p>
-            ${chips}
-            <p style="margin:10px 0 0 0;font-size:14px;"><a href="${APP_URL}/dashboard" style="color:#111827;font-weight:600;text-decoration:none;">Go to your dashboard &rarr;</a></p>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:0 36px;">
-            <table width="100%" cellpadding="0" cellspacing="0">${articleBlocks}${upsellBlock}${podcastBlocks}
-            </table>
-          </td>
-        </tr>
-        <tr>
-          <td style="padding:24px 36px;background:#f9fafb;border-top:1px solid #f3f4f6;">
-            <p style="margin:0;font-size:12px;color:#9ca3af;line-height:1.6;">
-              Cogletta &nbsp;·&nbsp; delivered every morning.<br>
-              <a href="#" style="color:#9ca3af;">Unsubscribe</a> &nbsp;·&nbsp; <a href="#" style="color:#9ca3af;">View in browser</a>
-            </p>
-          </td>
-        </tr>
-      </table>
-    </td></tr>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Your Cogletta</title>
+  <style>
+    @media only screen and (max-width: 620px) {
+      .container { width: 100% !important; border-radius: 0 !important; }
+      .content-pad { padding: 28px 20px !important; }
+      .header-pad { padding: 28px 20px 24px 20px !important; }
+      .upsell-pad { padding: 22px 20px !important; }
+    }
+  </style>
+</head>
+<body style="margin:0;padding:0;background-color:${EM.paper};color:${EM.ink};font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${preheader}</div>
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:${EM.paper};padding:32px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" class="container" width="600" cellspacing="0" cellpadding="0" border="0" style="width:600px;max-width:600px;background-color:${EM.card};border:1px solid ${EM.border};border-radius:16px;overflow:hidden;">
+          <tr>
+            <td class="header-pad" style="padding:36px 40px 28px 40px;border-bottom:1px solid ${EM.rule};">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td style="font-family:${EM.serif};font-size:20px;font-weight:600;color:${EM.ink};letter-spacing:-0.02em;"><a href="${APP_URL}/dashboard" style="color:${EM.ink};text-decoration:none;">Cogletta</a></td>
+                  <td align="right" style="font-size:12px;color:${EM.faint};">${today}</td>
+                </tr>
+              </table>
+              <h1 style="margin:24px 0 8px 0;font-family:${EM.serif};font-size:28px;font-weight:500;line-height:1.25;color:${EM.ink};letter-spacing:-0.015em;">Good morning.</h1>
+              <p style="margin:0 0 18px 0;font-size:15px;line-height:1.55;color:${EM.muted};">${intro}</p>
+              <div style="margin-bottom:12px;">${pills}</div>
+              <a href="${APP_URL}/dashboard" style="font-size:13px;font-weight:600;color:${EM.accent};text-decoration:none;">Open in your dashboard &rarr;</a>
+            </td>
+          </tr>${articleBlocks}${upsellBlock}${podcastSection}
+          <tr>
+            <td style="padding:28px 40px;border-top:1px solid ${EM.rule};text-align:center;background-color:${EM.card};">
+              <p style="margin:0 0 14px 0;font-family:${EM.serif};font-style:italic;font-size:14px;color:${EM.muted};">Read what speaks to you, leave the rest. See you tomorrow morning.</p>
+              <div style="font-size:12px;color:${EM.faint};margin-bottom:8px;">
+                ${upgradeLink}<a href="${APP_URL}/dashboard" style="color:${EM.accent};text-decoration:underline;">Dashboard</a>&nbsp;&middot;&nbsp;<a href="#" style="color:${EM.faint};text-decoration:underline;">View in browser</a>&nbsp;&middot;&nbsp;<a href="#" style="color:${EM.faint};text-decoration:underline;">Unsubscribe</a>
+              </div>
+              <div style="font-size:11px;color:#A69D91;">&copy; ${new Date().getFullYear()} Cogletta &middot; Delivered every morning</div>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
   </table>
 </body>
 </html>`;
@@ -1073,27 +1110,24 @@ function buildEmailText(articles: Article[], podcasts: Podcast[], isPro: boolean
   });
   const articleLines = articles
     .map(
-      (a) => `${categoryLabel(a.category)} — ${a.source}\n${a.title}\n${a.reason}\n${a.url}`,
+      (a) => `${categoryLabel(a.category)} — ${a.source}\n${a.title}\n${a.summary}\n${a.url}`,
     )
     .join("\n\n");
   const podcastLines = podcasts.length
-    ? "\n\n---\n\n" +
+    ? "\n\n---\n\nA listen for your walk or commute\n\n" +
       podcasts
         .map(
           (p) =>
-            `🎙 Podcast · ${categoryLabel(p.category)} — ${p.source}\n${p.title}\n${p.reason}\n${p.url}`,
+            `Podcast · ${categoryLabel(p.category)} — ${p.source}\n${p.title}\n${p.summary}\n${p.url}`,
         )
         .join("\n\n")
     : "";
-  const intro =
-    articles.length > 1
-      ? "Your articles for today:"
-      : "Your article for today:";
   const upsell = isPro ? "" :
-    `\n\n---\n\nOne good read is a start. With Cogletta Pro, every morning brings 3 thoughtful ` +
-    `articles and 2 podcast episodes across the topics you care about.\n${APP_URL}/settings\n\n---`;
+    `\n\n---\n\nOne good read is a start. With Pro, you choose your own three lenses and fine-tune ` +
+    `your focus areas, receiving three articles and two podcasts every morning, plus our weekly ` +
+    `Sunday Supplement.\n${APP_URL}/settings`;
   // Sira HTML ile ayni: makale → davet → podcast.
-  return `Cogletta — ${today}\n\nGo to your dashboard: ${APP_URL}/dashboard\n\n${intro}\n\n${articleLines}${upsell}${podcastLines}\n\nNew content arrives every morning at 07:00.`;
+  return `Cogletta — ${today}\n\nGood morning.\n\n${articleLines}${upsell}${podcastLines}\n\n---\n\nRead what speaks to you, leave the rest. See you tomorrow morning.\nDashboard: ${APP_URL}/dashboard`;
 }
 
 export async function sendDailyEmail(

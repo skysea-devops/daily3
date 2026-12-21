@@ -199,27 +199,27 @@ export default function HomePage() {
         .lp-support-title { font-family: 'Lora', serif; font-size: clamp(1.5rem, 3vw, 1.875rem); font-weight: 600; color: var(--ink); margin: 0 0 10px; line-height: 1.25; }
         .lp-support-body { font-size: 0.9875rem; color: var(--ink-soft); line-height: 1.65; max-width: 520px; margin: 0 0 18px; }
         .lp-support-link { font-size: 0.9375rem; font-weight: 600; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-        .lp-mail { display: block; background: #ffffff; border: 1px solid var(--rule); border-radius: 16px; overflow: hidden; text-decoration: none; color: #111827; text-align: left; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: border-color 0.15s; }
+        .lp-mail { display: block; background: #FFFFFF; border: 1px solid #E5DED1; border-radius: 16px; overflow: hidden; text-decoration: none; color: #1E1A16; text-align: left; transition: border-color 0.15s; }
         .lp-mail:hover, .lp-mail:focus-visible { border-color: var(--accent); outline: none; }
         .lp-mail > span { display: block; }
-        .lp-mail-head { padding: 28px 32px 24px; border-bottom: 1px solid #f3f4f6; }
+        .lp-mail-head { padding: 32px 36px 26px; border-bottom: 1px solid #EFEAE0; }
         .lp-mail-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-        .lp-mail-brand { font-size: 13px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #111827; }
-        .lp-mail-tag { font-size: 13px; color: #9ca3af; }
-        .lp-mail-h { display: block; margin: 18px 0 14px; font-size: 1.5rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; color: #111827; }
-        .lp-mail-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-        .lp-mail-chip { display: inline-flex; align-items: center; gap: 6px; background: #f3f4f6; color: #4b5563; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 500; }
-        .lp-mail-dash { display: block; margin-top: 18px; font-size: 15px; font-weight: 600; color: #111827; }
-        .lp-mail-item { display: block; margin: 0 32px; padding: 24px 0; }
-        .lp-mail-item-rule { border-top: 1px solid #f3f4f6; }
-        .lp-mail-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9ca3af; }
-        .lp-mail-title { display: block; margin: 8px 0 6px; font-size: 1.3rem; font-weight: 700; line-height: 1.3; color: #111827; }
-        .lp-mail-meta { display: block; font-size: 14px; font-weight: 500; color: #9ca3af; }
-        .lp-mail-sum { display: block; margin-top: 12px; font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.75; color: #374151; }
-        .lp-mail-sum strong { color: #111827; white-space: nowrap; }
+        .lp-mail-brand { font-family: Georgia, 'Times New Roman', serif; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; color: #1E1A16; }
+        .lp-mail-h { display: block; margin: 22px 0 8px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.75rem; font-weight: 500; line-height: 1.25; color: #1E1A16; }
+        .lp-mail-intro { display: block; margin: 0 0 16px; font-size: 15px; line-height: 1.55; color: #6B6257; }
+        .lp-mail-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .lp-mail-chip { display: inline-block; background: #F7F4EE; border: 1px solid #E5DED1; color: #5C4433; border-radius: 999px; padding: 5px 12px; font-size: 12px; }
+        .lp-mail-dash { display: block; margin-top: 14px; font-size: 13px; font-weight: 600; color: #5C4433; }
+        .lp-mail-item { display: block; padding: 28px 36px 26px; }
+        .lp-mail-item-rule { border-top: 1px solid #EFEAE0; }
+        .lp-mail-cat { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #7C6350; }
+        .lp-mail-title { display: block; margin: 8px 0 6px; font-family: Georgia, 'Times New Roman', serif; font-size: 1.375rem; font-weight: 500; line-height: 1.3; color: #1E1A16; }
+        .lp-mail-meta { display: block; font-size: 13px; color: #8A8175; }
+        .lp-mail-sum { display: block; margin-top: 14px; font-size: 15px; line-height: 1.65; color: #3D362E; }
+        .lp-mail-read { display: block; margin-top: 14px; font-size: 14px; font-weight: 600; color: #5C4433; }
         @media (max-width: 520px) {
-          .lp-mail-head { padding: 22px 20px 20px; }
-          .lp-mail-item { margin: 0 20px; }
+          .lp-mail-head { padding: 26px 20px 22px; }
+          .lp-mail-item { padding: 24px 20px; }
           .lp-mail-h { font-size: 1.3rem; }
           .lp-mail-title { font-size: 1.15rem; }
         }
@@ -468,22 +468,23 @@ export default function HomePage() {
               <span className="lp-mail-head">
                 <span className="lp-mail-top">
                   <span className="lp-mail-brand">Cogletta</span>
-                  <span className="lp-mail-tag">Your daily read</span>
                 </span>
-                <span className="lp-mail-h">Your 3 articles for today are ready.</span>
+                <span className="lp-mail-h">Good morning.</span>
+                <span className="lp-mail-intro">Three thoughtful reads, handpicked for your morning.</span>
                 <span className="lp-mail-chips">
                   {INBOX_SAMPLE.map(a => (
-                    <span key={a.cat} className="lp-mail-chip"><CategoryIcon id={a.cat} size={13} /> {categoryLabel(a.cat)}</span>
+                    <span key={a.cat} className="lp-mail-chip">{categoryLabel(a.cat)}</span>
                   ))}
                 </span>
-                <span className="lp-mail-dash">Go to your dashboard →</span>
+                <span className="lp-mail-dash">Open in your dashboard →</span>
               </span>
               {INBOX_SAMPLE.map((a, i) => (
                 <span key={a.title} className={`lp-mail-item${i > 0 ? " lp-mail-item-rule" : ""}`}>
-                  <span className="lp-mail-cat"><CategoryIcon id={a.cat} size={13} /> {categoryLabel(a.cat)}</span>
+                  <span className="lp-mail-cat">{categoryLabel(a.cat)}</span>
                   <span className="lp-mail-title">{a.title}</span>
                   <span className="lp-mail-meta">{a.source} · {a.minutes} min read</span>
-                  <span className="lp-mail-sum">{a.summary} <strong>Read full article →</strong></span>
+                  <span className="lp-mail-sum">{a.summary}</span>
+                  <span className="lp-mail-read">Read full article →</span>
                 </span>
               ))}
             </a>
