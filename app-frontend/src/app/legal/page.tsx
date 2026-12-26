@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 
 const prose: React.CSSProperties = {
@@ -151,10 +151,10 @@ const PRIVACY = (
     <p style={prose}>If you subscribe to our newsletter, we may send daily recommendations, product updates, and service-related notices. You can unsubscribe at any time using the unsubscribe link in our emails.</p>
 
     <h2 style={h2}>4. Analytics</h2>
-    <p style={prose}>We may use analytics tools to understand newsletter performance, user engagement, and product usage trends. Analytics data may be aggregated and anonymized.</p>
+    <p style={prose}>We use Google Analytics 4 on cogletta.com to understand which pages are read, how visitors find us (for example search or social media) and general usage trends such as country and device type. Analytics cookies are set only if you click “Accept” on the cookie banner; if you decline, no analytics cookies are stored and Google may only receive cookieless, anonymous signals. Google signals and ad personalization are turned off, and we do not use analytics data for advertising. We also use aggregated email engagement data to improve our daily emails.</p>
 
     <h2 style={h2}>5. Cookies</h2>
-    <p style={prose}>We may use cookies to remember preferences, maintain sessions, improve functionality, and analyze usage patterns. You can control cookies through your browser settings.</p>
+    <p style={prose}>We use essential browser storage to keep you signed in and remember preferences, including your cookie choice. Analytics cookies (Google Analytics) are used only with your consent. You can change your mind at any time by clearing this site’s data in your browser, which shows the cookie banner again, or control cookies through your browser settings.</p>
 
     <h2 style={h2}>6. Sharing Information</h2>
     <p style={prose}>We do not sell personal information. We may share information with trusted service providers (email delivery, cloud hosting, analytics) that help operate the platform. These providers are permitted to use information only as necessary to provide their services.</p>
@@ -184,6 +184,11 @@ const PRIVACY = (
 
 export default function LegalPage() {
   const [tab, setTab] = useState<"terms" | "privacy">("terms");
+
+  // /legal/#privacy (ör. cerez bandindaki link) dogrudan Gizlilik sekmesini acar.
+  useEffect(() => {
+    if (window.location.hash === "#privacy") setTab("privacy");
+  }, []);
 
   return (
     <>
