@@ -200,10 +200,10 @@ function CancelProModal({ onConfirm, onCancel, busy }: { onConfirm: () => void; 
       <div style={{ background: "var(--white)", borderRadius: 12, padding: "32px", maxWidth: 400, width: "100%", boxShadow: "0 8px 32px rgba(0,0,0,0.12)" }}>
         <h3 style={{ fontFamily: "'Lora', serif", fontSize: "1.25rem", color: "var(--ink)", margin: "0 0 12px" }}>Manage your subscription</h3>
         <p style={{ fontSize: "0.875rem", color: "var(--ink-soft)", margin: "0 0 24px", lineHeight: 1.6 }}>
-          Your subscription will stop renewing. You&apos;ll keep Pro access until the end of your current billing period, and no automatic refund will be issued.
+          Your subscription will stop renewing. You&apos;ll keep your Reader membership until the end of your current billing period, and no automatic refund will be issued.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
-          <button onClick={onCancel} disabled={busy} style={{ padding: "9px 20px", borderRadius: 6, border: "1px solid var(--rule)", background: "none", fontSize: "0.875rem", color: "var(--ink-soft)", cursor: "pointer" }}>Keep Pro</button>
+          <button onClick={onCancel} disabled={busy} style={{ padding: "9px 20px", borderRadius: 6, border: "1px solid var(--rule)", background: "none", fontSize: "0.875rem", color: "var(--ink-soft)", cursor: "pointer" }}>Keep membership</button>
           <button onClick={onConfirm} disabled={busy} style={{ padding: "9px 20px", borderRadius: 6, border: "none", background: "var(--ink)", color: "white", fontSize: "0.875rem", fontWeight: 600, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.7 : 1 }}>
             {busy ? "Cancelling..." : "Cancel subscription"}
           </button>
@@ -364,20 +364,20 @@ function SettingsContent() {
       const days = trialDaysLeft;
       // 0 gun: sure dolmus ama sabah cron'u henuz calismamis. "0 days left"
       // demek yerine ne oldugunu soylemek daha dogru.
-      if (days <= 0) return "Cogletta Pro — free trial, ends today";
-      if (days === 1) return "Cogletta Pro — free trial, ends tomorrow";
-      return `Cogletta Pro — free trial, ${days} days left`;
+      if (days <= 0) return "Cogletta Reader — free trial, ends today";
+      if (days === 1) return "Cogletta Reader — free trial, ends tomorrow";
+      return `Cogletta Reader — free trial, ${days} days left`;
     }
-    if (plan !== "pro") return "Free";
-    if (billingStatus !== "ready" || !subscription) return "Cogletta Pro";
+    if (plan !== "pro") return "Free Reader";
+    if (billingStatus !== "ready" || !subscription) return "Cogletta Reader";
     const cycleLabel = subscription.billingCycle === "yearly" ? "Yearly" : "";
     const price = subscription.billingCycle === "yearly" ? "$36/year" : "";
-    if (String(subscription.status).toLowerCase() === "past_due") return "Cogletta Pro — Payment past due";
+    if (String(subscription.status).toLowerCase() === "past_due") return "Cogletta Reader — Payment past due";
     if (subscription.cancelled) {
       const d = subscription.endsAt ? new Date(subscription.endsAt).toLocaleDateString() : "the end of the period";
-      return cycleLabel ? `Cogletta Pro — ${cycleLabel} · Cancels on ${d}` : `Cogletta Pro — Cancels on ${d}`;
+      return cycleLabel ? `Cogletta Reader — ${cycleLabel} · Cancels on ${d}` : `Cogletta Reader — Cancels on ${d}`;
     }
-    return cycleLabel ? `Cogletta Pro — ${cycleLabel} · ${price}` : "Cogletta Pro";
+    return cycleLabel ? `Cogletta Reader — ${cycleLabel} · ${price}` : "Cogletta Reader";
   }
 
   async function handleDeleteAccount() {
@@ -410,7 +410,7 @@ function SettingsContent() {
           <div style={{ marginBottom: 32, padding: "14px 18px", borderRadius: 10, background: "#f0fdf4", border: "1px solid #bbf7d0" }}>
             <p style={{ fontSize: "0.875rem", color: "#166534", margin: 0, lineHeight: 1.5, display: "flex", alignItems: "flex-start", gap: 8 }}>
               <Check size={16} strokeWidth={2.2} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
-              Welcome to Cogletta Pro! Your upgrade is confirmed — it may take a few seconds to appear below.
+              Welcome to the Cogletta Readers! Your membership is confirmed — it may take a few seconds to appear below.
             </p>
           </div>
         )}
@@ -455,7 +455,7 @@ function SettingsContent() {
           {(plan === "free" || isTrial) && (
             <Row
               topBorder
-              label={isTrial ? "Keep Pro after your trial" : "Upgrade to Pro"}
+              label={isTrial ? "Keep your membership after the trial" : "Become a Cogletta Reader"}
               description={
                 isTrial
                   ? "Your trial ends automatically. Subscribe to keep choosing your own three topics."
@@ -463,7 +463,7 @@ function SettingsContent() {
               }
             >
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "flex-end" }}>
-                <ActionBtn label={billingBusy ? "Redirecting…" : "Get Pro · $36/year"} onClick={() => handleUpgrade("yearly")} disabled={billingBusy} style="accent" />
+                <ActionBtn label={billingBusy ? "Redirecting…" : "Become a Reader · $36/year"} onClick={() => handleUpgrade("yearly")} disabled={billingBusy} style="accent" />
               </div>
             </Row>
           )}
@@ -481,12 +481,12 @@ function SettingsContent() {
                 label={billingStatus === "ready" && subscription?.cancelled ? "Subscription cancelled" : "Cancel subscription"}
                 description={
                   billingStatus === "ready" && subscription?.cancelled
-                    ? `Pro stays active until ${subscription.endsAt ? new Date(subscription.endsAt).toLocaleDateString() : "the end of the billing period"}. Resume anytime before then to keep your subscription — you won't be charged again until it renews.`
-                    : "You'll keep Pro until the end of your billing period."
+                    ? `Your membership stays active until ${subscription.endsAt ? new Date(subscription.endsAt).toLocaleDateString() : "the end of the billing period"}. Resume anytime before then to keep your subscription — you won't be charged again until it renews.`
+                    : "You'll keep your membership until the end of your billing period."
                 }>
                 {billingStatus === "ready" && (subscription?.cancelled
                   ? <ActionBtn label={billingBusy ? "Resuming…" : "Resume subscription"} onClick={handleResumeSubscription} disabled={billingBusy} style="accent" />
-                  : <ActionBtn label="Cancel Pro" onClick={() => setModal("cancelPro")} disabled={billingBusy} style="danger" />)}
+                  : <ActionBtn label="Cancel membership" onClick={() => setModal("cancelPro")} disabled={billingBusy} style="danger" />)}
               </Row>
             </>
           )}

@@ -124,7 +124,7 @@ function Paywall({ signedIn, authLoading }: { signedIn: boolean; authLoading: bo
         }}
       />
       <aside
-        aria-label="Cogletta Pro"
+        aria-label="Cogletta Reader"
         style={{
           marginTop: 8,
           padding: "28px 28px 26px",
@@ -144,17 +144,17 @@ function Paywall({ signedIn, authLoading }: { signedIn: boolean; authLoading: bo
             margin: 0,
           }}
         >
-          Keep reading with Cogletta Pro
+          Keep reading as a Cogletta Reader
         </h2>
         <p style={{ margin: "10px auto 0", maxWidth: 460, fontSize: "0.9375rem", lineHeight: 1.65, color: "var(--ink-soft)" }}>
-          This essay continues for Pro readers, along with the full essay archive, 3 curated articles and 2 podcasts
+          This essay continues for Cogletta Readers, along with the full essay archive, 3 curated articles and 2 podcasts
           every morning.
         </p>
         {signedIn ? (
           // Giriş yapmış Free kullanıcı deneme hakkını kayıt anında kullandı:
           // ona deneme vaat edilmez, doğrudan mevcut checkout akışına gider.
           <Link href="/checkout-complete?plan=yearly" style={buttonStyle}>
-            Upgrade to Pro →
+            Become a Cogletta Reader →
           </Link>
         ) : (
           <>

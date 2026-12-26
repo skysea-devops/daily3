@@ -112,7 +112,7 @@ export default function RegisterModal({ onClose }: { onClose: () => void }) {
                 (post-confirmation → claimTrial). Eski "Free plan" metni yanlıştı
                 ve /register modalıyla da çelişiyordu. */}
             <p style={{ fontSize: "0.875rem", color: "var(--ink-muted)", marginTop: 4 }}>
-              Starting with <strong style={{ color: "var(--ink)" }}>a 14-day Pro trial</strong>
+              Starting with <strong style={{ color: "var(--ink)" }}>14 days of the full Cogletta experience</strong>
             </p>
           </div>
           <button type="button" onClick={onClose} aria-label="Close" style={{ background: "none", border: "none", cursor: "pointer", color: "var(--ink-muted)", lineHeight: 0, padding: 4 }}><X size={20} strokeWidth={1.8} aria-hidden="true" /></button>
