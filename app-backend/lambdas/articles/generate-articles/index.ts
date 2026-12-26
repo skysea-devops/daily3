@@ -992,11 +992,11 @@ function upgradeBlock(): string {
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color:${EM.soft};border:1px solid ${EM.border};border-radius:12px;">
                 <tr>
                   <td class="upsell-pad" style="padding:24px 26px;">
-                    <div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:${EM.label};margin-bottom:8px;">Cogletta Pro</div>
+                    <div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:${EM.label};margin-bottom:8px;">Become a Cogletta Reader</div>
                     <p style="margin:0 0 18px 0;font-size:14px;line-height:1.6;color:${EM.body};">
-                      <strong style="color:${EM.ink};">One good read is a start.</strong> With Pro, you choose your own three lenses and fine-tune your focus areas, receiving three articles and two podcasts every morning, plus our weekly Sunday Supplement.
+                      <strong style="color:${EM.ink};">One good read is a start.</strong> As a Cogletta Reader, you choose your own three lenses and fine-tune your focus areas, receiving three articles and two podcasts every morning, plus our weekly Sunday Supplement.
                     </p>
-                    <a href="${APP_URL}/settings" style="display:inline-block;padding:11px 18px;background-color:${EM.accent};color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;border-radius:8px;">Explore Cogletta Pro &rarr;</a>
+                    <a href="${APP_URL}/settings" style="display:inline-block;padding:11px 18px;background-color:${EM.accent};color:#FFFFFF;font-size:13px;font-weight:600;text-decoration:none;border-radius:8px;">Become a Cogletta Reader &rarr;</a>
                   </td>
                 </tr>
               </table>
@@ -1048,7 +1048,7 @@ export function buildEmailHtml(articles: Article[], podcasts: Podcast[], isPro: 
     : "";
   const upgradeLink = isPro
     ? ""
-    : `<a href="${APP_URL}/settings" style="color:${EM.accent};text-decoration:underline;">Upgrade to Pro</a>&nbsp;&middot;&nbsp;`;
+    : `<a href="${APP_URL}/settings" style="color:${EM.accent};text-decoration:underline;">Become a Cogletta Reader</a>&nbsp;&middot;&nbsp;`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -1123,7 +1123,7 @@ function buildEmailText(articles: Article[], podcasts: Podcast[], isPro: boolean
         .join("\n\n")
     : "";
   const upsell = isPro ? "" :
-    `\n\n---\n\nOne good read is a start. With Pro, you choose your own three lenses and fine-tune ` +
+    `\n\n---\n\nOne good read is a start. As a Cogletta Reader, you choose your own three lenses and fine-tune ` +
     `your focus areas, receiving three articles and two podcasts every morning, plus our weekly ` +
     `Sunday Supplement.\n${APP_URL}/settings`;
   // Sira HTML ile ayni: makale → davet → podcast.

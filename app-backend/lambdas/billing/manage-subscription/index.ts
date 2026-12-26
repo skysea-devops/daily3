@@ -206,7 +206,7 @@ export const handler = async (
 
       // Tek plan (yıllık): periyot değişimi yok.
       return response(event, 400, {
-        message: "Cogletta Pro is available as a yearly plan only.",
+        message: "Cogletta Reader membership is available as a yearly plan only.",
         code: "yearly_only",
       });
     }

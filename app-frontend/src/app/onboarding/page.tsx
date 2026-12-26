@@ -91,7 +91,7 @@ function OnboardingForm() {
         </p>
         {!isPro && (
           <p style={{ fontSize: "0.8125rem", color: "var(--ink-muted)", marginBottom: 32 }}>
-            Pro readers follow 3 topics — with an article for each, every morning. You can upgrade anytime in Settings.
+            Cogletta Readers follow 3 lenses — with an article for each, every morning. You can become a Reader anytime in Settings.
           </p>
         )}
 

@@ -54,16 +54,15 @@ const FREE_FEATURES: Feature[] = [
   { Icon: BookOpen, text: "1 curated article every day" },
   { Icon: Headphones, text: "1 daily podcast recommendation" },
   { Icon: Compass, text: "Discover different topics" },
-  { Icon: PenLine, text: "Full access to Cogletta Essays" },
+  { Icon: PenLine, text: "Access to Cogletta Essays" },
 ];
 
 const PRO_FEATURES: Feature[] = [
-  { Icon: Check, text: "Everything in Free" },
-  { Icon: Layers, text: "Choose 3 lenses on the world" },
-  { Icon: BookOpen, text: "3 curated articles every day" },
+  { Icon: Layers, text: "Choose your three Lenses" },
+  { Icon: BookOpen, text: "3 carefully selected articles daily" },
   { Icon: Headphones, text: "2 daily podcast recommendations" },
   { Icon: SlidersHorizontal, text: "Personalized focus areas" },
-  { Icon: Sun, text: "Sunday Supplement" },
+  { Icon: Sun, text: "The Sunday Supplement" },
 ];
 
 const input: React.CSSProperties = {
@@ -287,7 +286,7 @@ function ProNotifyButton({ onStart, outline = false }: { onStart: (billing: "yea
         }}
         style={outline ? outlineBtn : { ...primaryBtn, background: "var(--accent)" }}
       >
-        Become a Pro reader &rarr;
+        Become a Reader &rarr;
       </button>
     </div>
   );
@@ -301,7 +300,7 @@ function ProNotifyButton({ onStart, outline = false }: { onStart: (billing: "yea
 function GuestFreeCard({ onStart }: { onStart: () => void }) {
   return (
     <div style={highlightCard}>
-      <h2 style={cardTitle}>Cogletta Free</h2>
+      <h2 style={cardTitle}>Free Reader</h2>
       <p style={cardSub}>A little discovery every day.</p>
       <span style={price}>$0</span>
       <p style={priceNote}>Free, always.</p>
@@ -313,9 +312,9 @@ function GuestFreeCard({ onStart }: { onStart: () => void }) {
       <div style={{ flex: 1 }} />
 
       <button onClick={onStart} style={primaryBtn}>
-        Start reading for free →
+        Start reading →
       </button>
-      <p style={cardFootNote}>Includes 14 days of Pro. No credit card required.</p>
+      <p style={cardFootNote}>Includes 14 days of the full Cogletta experience. No credit card required.</p>
     </div>
   );
 }
@@ -332,17 +331,17 @@ const cardFootNote: React.CSSProperties = {
 /** Denemesi süren kullanıcı. */
 function ActiveTrialCard({ daysLeft, onDashboard }: { daysLeft: number | null; onDashboard: () => void }) {
   const dayText =
-    daysLeft === null ? "Your Pro trial is running"
+    daysLeft === null ? "Your full Cogletta experience is running"
     : daysLeft === 1  ? "1 day left"
     : `${daysLeft} days left`;
 
   return (
     <div style={cardStyle}>
       <div>
-        <span style={eyebrow}>Your Pro trial is active</span>
+        <span style={eyebrow}>Your Reader trial is active</span>
         <h2 style={cardTitle}>{dayText}</h2>
         <p style={cardBody}>
-          You already have the full Cogletta Pro experience. Your reading is waiting on the dashboard.
+          You already have the full Cogletta experience. Your reading is waiting on the dashboard.
         </p>
       </div>
 
@@ -356,7 +355,7 @@ function ActiveTrialCard({ daysLeft, onDashboard }: { daysLeft: number | null; o
         Go to my dashboard →
       </button>
       <p style={{ marginTop: 10, textAlign: "center", fontSize: "0.75rem", color: "var(--ink-muted)" }}>
-        When your trial ends you’ll move to the Free plan automatically
+        When your trial ends you’ll continue as a Free Reader automatically
       </p>
     </div>
   );
@@ -368,11 +367,11 @@ function FreePlanCard({ usedTrial, onDashboard }: { usedTrial: boolean; onDashbo
     <div style={cardStyle}>
       <div>
         <span style={{ ...eyebrow, color: "var(--ink-muted)" }}>Your current plan</span>
-        <h2 style={cardTitle}>You’re on the Free plan</h2>
+        <h2 style={cardTitle}>You’re a Free Reader</h2>
         <p style={cardBody}>
           {usedTrial
-            ? "Your Pro trial has ended, so you’re reading on the Free plan. The trial is a one-time thing — but Pro is here whenever you want it."
-            : "You’re reading on the Free plan. Upgrade to Pro whenever you want the full experience."}
+            ? "Your Reader trial has ended, so you’re a Free Reader now. The trial is a one-time thing — but membership is here whenever you want it."
+            : "You’re a Free Reader. Become a Cogletta Reader whenever you want the full experience."}
         </p>
       </div>
 
@@ -386,7 +385,7 @@ function FreePlanCard({ usedTrial, onDashboard }: { usedTrial: boolean; onDashbo
         Go to my dashboard →
       </button>
       <p style={{ marginTop: 10, textAlign: "center", fontSize: "0.75rem", color: "var(--ink-muted)" }}>
-        Choose a Pro plan on the right to upgrade
+        Become a Cogletta Reader on the right
       </p>
     </div>
   );
@@ -398,7 +397,7 @@ function PaidProCard({ onDashboard, onManage }: { onDashboard: () => void; onMan
     <div style={cardStyle}>
       <div>
         <span style={eyebrow}>Your current plan</span>
-        <h2 style={cardTitle}>You’re on Cogletta Pro</h2>
+        <h2 style={cardTitle}>You’re a Cogletta Reader</h2>
         <p style={cardBody}>
           Thanks for supporting Cogletta. Everything below is already included in your subscription.
         </p>
@@ -470,17 +469,17 @@ export default function RegisterPage() {
     },
     trial: {
       eyebrow: "Your trial",
-      title:   "You’re already reading with Pro.",
-      body:    "Your 14-day trial is running. Keep Pro after it ends by choosing the Pro plan below.",
+      title:   "You’re already reading as a Cogletta Reader.",
+      body:    "Your 14-day trial is running. Keep your Reader membership after it ends by choosing it below.",
     },
     free: {
       eyebrow: "Your plan",
       title:   "Keep the full Cogletta experience.",
-      body:    "You’re on Cogletta Free. Upgrade to Pro for three topics of your choice, three daily articles, two podcasts, and the Sunday Supplement.",
+      body:    "You’re a Free Reader. Become a Cogletta Reader for three lenses of your choice, three daily articles, two podcasts, and the Sunday Supplement.",
     },
     pro: {
       eyebrow: "Your plan",
-      title:   "You’re on Cogletta Pro.",
+      title:   "You’re a Cogletta Reader.",
       body:    "Everything is already included. You can change or cancel your plan any time from Settings.",
     },
   };
@@ -524,9 +523,9 @@ export default function RegisterPage() {
           {/* Pro */}
           <div id="pro" style={state === "guest" ? cardStyle : highlightCard}>
             {state !== "guest" && (
-              <span style={eyebrow}>{state === "pro" ? "Your plan" : "Yearly membership"}</span>
+              <span style={eyebrow}>{state === "pro" ? "Your membership" : "Yearly membership"}</span>
             )}
-            <h2 style={cardTitle}>Cogletta Pro</h2>
+            <h2 style={cardTitle}>Cogletta Reader</h2>
             <p style={cardSub}>A reading experience shaped around you.</p>
             {state === "pro" ? (
               <p style={priceNote}>You’re all set. Everything below is included.</p>
@@ -536,7 +535,7 @@ export default function RegisterPage() {
                   <span style={price}>$36</span>
                   <span style={{ fontSize: "0.875rem", color: "var(--ink-muted)", marginLeft: 6 }}>/ year</span>
                 </span>
-                <p style={priceNote}>$3/month, billed yearly.</p>
+                <p style={priceNote}>Just $3 a month, billed annually.</p>
               </>
             )}
 
@@ -569,15 +568,14 @@ export default function RegisterPage() {
         {state !== "loading" && (
           <div style={{ marginTop: 28, background: "var(--paper-warm)", borderRadius: 14, padding: "28px 24px", textAlign: "center" }}>
             <HeartHandshake size={28} strokeWidth={1.5} color="var(--accent)" aria-hidden="true" />
-            <p style={{ ...eyebrow, display: "block", margin: "12px 0 6px" }}>Become a Cogletta Patron</p>
-            <h2 style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--ink)", margin: "0 0 8px" }}>
-              Help us build a more curious world.
+            <h2 style={{ fontSize: "1.25rem", fontWeight: 600, color: "var(--ink)", margin: "12px 0 8px" }}>
+              Become a Cogletta Patron
             </h2>
             <p style={{ fontSize: "0.9375rem", color: "var(--ink-soft)", lineHeight: 1.6, maxWidth: 460, margin: "0 auto 14px" }}>
-              If you believe thoughtful reading matters, help us keep Cogletta independent, accessible, and growing.
+              Help us build a more curious world and keep independent reading accessible.
             </p>
             <Link href="/support/" style={{ fontSize: "0.9375rem", fontWeight: 600, color: "var(--accent)", textDecoration: "none", borderBottom: "1px solid currentColor" }}>
-              Support our mission →
+              Support Cogletta →
             </Link>
           </div>
         )}

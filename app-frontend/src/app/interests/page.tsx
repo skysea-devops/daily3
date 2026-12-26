@@ -57,12 +57,12 @@ function ProSubtopicOverlay({ category, onClose }: { category: string; onClose: 
         borderRadius: 16, padding: "36px 32px",
       }}>
         <div style={{ marginBottom: 20 }}>
-          <p style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 6 }}>Pro feature</p>
+          <p style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 6 }}>Membership benefit</p>
           <h3 style={{ fontFamily: "'Lora', serif", fontSize: "1.25rem", fontWeight: 600, color: "var(--ink)", marginBottom: 6 }}>
             {category} — focus areas
           </h3>
           <p style={{ fontSize: "0.875rem", color: "var(--ink-soft)", lineHeight: 1.6 }}>
-            With Pro, choose the areas within {category} you want to focus on. 
+            As a Cogletta Reader, choose the areas within {category} you want to focus on. 
           </p>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 24 }}>
@@ -86,7 +86,7 @@ function ProSubtopicOverlay({ category, onClose }: { category: string; onClose: 
           fontSize: "0.9375rem", fontWeight: 600,
           textDecoration: "none", marginBottom: 10,
         }}>
-          Unlock with Pro →
+          Become a Cogletta Reader →
         </a>
         <button onClick={onClose} style={{
           display: "block", width: "100%", textAlign: "center",
@@ -142,7 +142,7 @@ function SubtopicModal({
         borderRadius: 16, padding: "36px 32px",
       }}>
         <div style={{ marginBottom: 20 }}>
-          <p style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 6 }}>Pro · Focus Areas</p>
+          <p style={{ fontSize: "0.7rem", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "var(--accent)", marginBottom: 6 }}>Reader · Focus Areas</p>
           <h3 style={{ fontFamily: "'Lora', serif", fontSize: "1.25rem", fontWeight: 600, color: "var(--ink)", marginBottom: 6 }}>
             {category}
           </h3>
@@ -344,7 +344,7 @@ function InterestsForm() {
         {!isPro && (
           <p style={{ fontSize: "0.9375rem", color: "var(--ink-soft)", lineHeight: 1.6, marginBottom: 32 }}>
             <a href="/register#pro" style={{ color: "var(--accent)", fontWeight: 600, textDecoration: "none" }}>
-              Upgrade to Pro
+              Become a Cogletta Reader
             </a>{" "}
             to pick your own three, with an article for each — plus focus areas and The Sunday Supplement.
           </p>

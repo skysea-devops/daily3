@@ -62,7 +62,7 @@ export default function DemoPage() {
       {/* Hero */}
       <section style={{ maxWidth: 720, margin: "0 auto", padding: "56px 5vw 24px", textAlign: "center" }}>
         <p style={{ fontSize: "0.8125rem", fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--accent)" }}>
-          A preview of Cogletta Pro
+          A preview of Cogletta Reader membership
         </p>
         <h1 style={{ fontFamily: "'Lora', serif", fontSize: "2.25rem", fontWeight: 600, color: "var(--ink)", margin: "10px 0 12px", lineHeight: 1.2 }}>
           
@@ -137,10 +137,10 @@ export default function DemoPage() {
       {/* Free vs Pro */}
       <section style={{ maxWidth: 720, margin: "0 auto", padding: "48px 5vw 8px" }}>
         <h2 style={{ fontFamily: "'Lora', serif", fontSize: "1.5rem", fontWeight: 600, color: "var(--ink)", marginBottom: 6, textAlign: "center" }}>
-          Free vs Pro
+          Free Reader vs Cogletta Reader
         </h2>
         <p style={{ fontSize: "0.9375rem", color: "var(--ink-soft)", textAlign: "center", marginBottom: 24 }}>
-          Start with 14 days of Pro. Then continue free or keep the full experience.
+          Start with 14 days of the full Cogletta experience. Then continue free or keep your membership.
         </p>
 
         <div style={{ background: "var(--white)", border: "1px solid var(--rule)", borderRadius: 16, overflow: "hidden" }}>
@@ -168,8 +168,8 @@ export default function DemoPage() {
             fontSize: "0.8125rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em",
           }}>
             <span style={{ color: "var(--ink-muted)" }}></span>
-            <span style={{ color: "var(--ink-muted)", textAlign: "center" }}>Free</span>
-            <span style={{ color: "var(--accent)", textAlign: "center" }}>Pro</span>
+            <span style={{ color: "var(--ink-muted)", textAlign: "center" }}>Free Reader</span>
+            <span style={{ color: "var(--accent)", textAlign: "center" }}>Reader</span>
           </div>
         </div>
       </section>
@@ -180,7 +180,7 @@ export default function DemoPage() {
           Choose what you follow
         </h2>
         <p style={{ fontSize: "0.9375rem", color: "var(--ink-soft)", textAlign: "center", marginBottom: 28, maxWidth: 560, marginLeft: "auto", marginRight: "auto" }}>
-          {DEMO_CATEGORIES.length} lenses, each with its own focus areas. On Pro, pick the focus areas you want and every pick gets even more relevant.
+          {DEMO_CATEGORIES.length} lenses, each with its own focus areas. As a Cogletta Reader, pick the focus areas you want and every pick gets even more relevant.
         </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))", gap: 14 }}>
@@ -213,7 +213,7 @@ export default function DemoPage() {
           Build your reading habit
         </h2>
         <p style={{ fontSize: "1rem", color: "var(--ink-soft)", lineHeight: 1.7, marginBottom: 24, maxWidth: 500, marginLeft: "auto", marginRight: "auto" }}>
-          Start your free trial today with all  Pro features. Preview the full Pro experience — 3 lenses, 3 daily articles, podcasts, and more.
+          Try the full Cogletta experience free for 14 days. Preview membership benefits — 3 lenses, 3 daily articles, podcasts, and more.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <Link href="/register" style={{

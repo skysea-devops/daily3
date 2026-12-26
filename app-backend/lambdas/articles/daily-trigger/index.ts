@@ -192,22 +192,22 @@ async function fanOut(
  * geçti. Kaybı abartmak yerine ne değiştiğini açıkça söylüyoruz.
  */
 async function sendTrialEndedEmail(to: string): Promise<void> {
-  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Your Pro trial has ended</title></head>
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Your Cogletta Reader trial has ended</title></head>
 <body style="margin:0;padding:0;background:#f9fafb;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" style="background:#f9fafb;"><tr><td style="padding:32px 20px;">
     <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
       <tr><td style="padding:32px 36px 24px;border-bottom:1px solid #f3f4f6;">
         <span style="font-size:13px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#111827;">Cogletta</span>
-        <p style="margin:16px 0 0;font-size:22px;font-weight:700;color:#111827;line-height:1.3;">Your Pro trial has ended</p>
+        <p style="margin:16px 0 0;font-size:22px;font-weight:700;color:#111827;line-height:1.3;">Your Cogletta Reader trial has ended</p>
       </td></tr>
       <tr><td style="padding:28px 36px;">
         <p style="margin:0 0 18px;font-size:15px;line-height:1.75;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-          For the last two weeks you've had three articles and two podcast episodes every morning, across the topics you chose — plus The Sunday Supplement.
+          For the last two weeks you've had three articles and two podcast episodes every morning, across the lenses you chose — plus The Sunday Supplement.
         </p>
         <p style="margin:0 0 22px;font-size:15px;line-height:1.75;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-          From tomorrow you'll keep getting one article and one podcast each morning, free, on a different topic each day. If you'd rather keep choosing your own three, Pro is there whenever you want it.
+          From tomorrow you'll keep getting one article and one podcast each morning, free, on a different lens each day. If you'd rather keep choosing your own three lenses, Cogletta Reader membership is there whenever you want it.
         </p>
-        <a href="${APP_URL}/settings" style="display:inline-block;padding:12px 24px;background:#111827;color:#ffffff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">Continue with Pro &rarr;</a>
+        <a href="${APP_URL}/settings" style="display:inline-block;padding:12px 24px;background:#111827;color:#ffffff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">Become a Cogletta Reader &rarr;</a>
 
         <table width="100%" cellpadding="0" cellspacing="0" style="margin:32px 0 24px 0;">
           <tr><td style="border-top:1px solid #f3f4f6;"></td></tr>
@@ -240,11 +240,11 @@ async function sendTrialEndedEmail(to: string): Promise<void> {
   </td></tr></table>
 </body></html>`;
 
-  const text = `Your Pro trial has ended
+  const text = `Your Cogletta Reader trial has ended
 
-For the last two weeks you've had three articles and two podcast episodes every morning, across the topics you chose — plus The Sunday Supplement.
+For the last two weeks you've had three articles and two podcast episodes every morning, across the lenses you chose — plus The Sunday Supplement.
 
-From tomorrow you'll keep getting one article and one podcast each morning, free, on a different topic each day. If you'd rather keep choosing your own three, Pro is there whenever you want it.
+From tomorrow you'll keep getting one article and one podcast each morning, free, on a different lens each day. If you'd rather keep choosing your own three lenses, Cogletta Reader membership is there whenever you want it.
 
 ${APP_URL}/settings
 
@@ -261,7 +261,7 @@ ${APP_URL}`;
     Source: SES_FROM_EMAIL,
     Destination: { ToAddresses: [to] },
     Message: {
-      Subject: { Data: "Your Cogletta Pro trial has ended", Charset: "UTF-8" },
+      Subject: { Data: "Your Cogletta Reader trial has ended", Charset: "UTF-8" },
       Body: { Html: { Data: html, Charset: "UTF-8" }, Text: { Data: text, Charset: "UTF-8" } },
     },
   }));
@@ -288,19 +288,19 @@ async function sendTrialReminderEmail(to: string, daysLeft: number): Promise<voi
     <table width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;margin:0 auto;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,0.06);">
       <tr><td style="padding:32px 36px 24px;border-bottom:1px solid #f3f4f6;">
         <span style="font-size:13px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#111827;">Cogletta</span>
-        <p style="margin:16px 0 0;font-size:22px;font-weight:700;color:#111827;line-height:1.3;">${daysLeft === 1 ? "One day" : `${daysLeft} ${dayWord}`} left with Cogletta Pro</p>
+        <p style="margin:16px 0 0;font-size:22px;font-weight:700;color:#111827;line-height:1.3;">${daysLeft === 1 ? "One day" : `${daysLeft} ${dayWord}`} left as a Cogletta Reader</p>
       </td></tr>
       <tr><td style="padding:28px 36px;">
         <p style="margin:0 0 18px;font-size:15px;line-height:1.8;color:#374151;font-family:Georgia,'Times New Roman',serif;">
           For the past ${elapsed} days, your mornings have included three carefully selected articles on topics you chose, two podcast recommendations, personalized sub-topics, and the Sunday Supplement.
         </p>
         <p style="margin:0 0 18px;font-size:15px;line-height:1.8;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-          Your trial ends in ${daysLeft === 1 ? "one day" : `${daysLeft} ${dayWord}`}, after which you&rsquo;ll automatically switch to the Free plan.
+          Your trial ends in ${daysLeft === 1 ? "one day" : `${daysLeft} ${dayWord}`}, after which you&rsquo;ll automatically continue as a Free Reader.
         </p>
         <p style="margin:0 0 24px;font-size:15px;line-height:1.8;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-          Choose the Pro plan to keep enjoying everything Cogletta has to offer.
+          Become a Cogletta Reader to keep enjoying everything Cogletta has to offer.
         </p>
-        <a href="${APP_URL}/settings" style="display:inline-block;padding:12px 24px;background:#111827;color:#ffffff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">Continue with Pro &rarr;</a>
+        <a href="${APP_URL}/settings" style="display:inline-block;padding:12px 24px;background:#111827;color:#ffffff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">Become a Cogletta Reader &rarr;</a>
       </td></tr>
       <tr><td style="padding:24px 36px;background:#f9fafb;border-top:1px solid #f3f4f6;">
         <p style="margin:0;font-size:12px;color:#9ca3af;line-height:1.6;">Cogletta &nbsp;&middot;&nbsp; a curated read every morning.</p>
@@ -309,13 +309,13 @@ async function sendTrialReminderEmail(to: string, daysLeft: number): Promise<voi
   </td></tr></table>
 </body></html>`;
 
-  const text = `${daysLeft === 1 ? "One day" : `${daysLeft} ${dayWord}`} left with Cogletta Pro
+  const text = `${daysLeft === 1 ? "One day" : `${daysLeft} ${dayWord}`} left as a Cogletta Reader
 
 For the past ${elapsed} days, your mornings have included three carefully selected articles on topics you chose, two podcast recommendations, personalized sub-topics, and the Sunday Supplement.
 
-Your trial ends in ${daysLeft === 1 ? "one day" : `${daysLeft} ${dayWord}`}, after which you'll automatically switch to the Free plan.
+Your trial ends in ${daysLeft === 1 ? "one day" : `${daysLeft} ${dayWord}`}, after which you'll automatically continue as a Free Reader.
 
-Choose the Pro plan to keep enjoying everything Cogletta has to offer.
+Become a Cogletta Reader to keep enjoying everything Cogletta has to offer.
 
 ${APP_URL}/settings`;
 
@@ -323,7 +323,7 @@ ${APP_URL}/settings`;
     Source: SES_FROM_EMAIL,
     Destination: { ToAddresses: [to] },
     Message: {
-      Subject: { Data: `Your Cogletta Pro trial ends in ${daysLeft === 1 ? "1 day" : `${daysLeft} days`}`, Charset: "UTF-8" },
+      Subject: { Data: `Your Cogletta Reader trial ends in ${daysLeft === 1 ? "1 day" : `${daysLeft} days`}`, Charset: "UTF-8" },
       Body: { Html: { Data: html, Charset: "UTF-8" }, Text: { Data: text, Charset: "UTF-8" } },
     },
   }));

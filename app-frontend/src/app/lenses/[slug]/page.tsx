@@ -161,11 +161,11 @@ export default async function LensPage({ params }: Props) {
           <p className={styles.eyebrow}>A finite morning read</p>
           <h2 id="cta-heading">Choose this lens. Get it every morning.</h2>
           <p>
-            Start free with one thoughtful article and one podcast each morning. With Pro, choose three lenses,
+            Start free with one thoughtful article and one podcast each morning. As a Cogletta Reader, choose three lenses,
             fine-tune your focus areas and get three articles and two podcasts a day. No endless feed, no breaking-news noise.
           </p>
           <Link href="/register/" className={styles.cta}>Start reading for free →</Link>
-          <p className={styles.ctaFoot}>Includes 14 days of Pro · No credit card</p>
+          <p className={styles.ctaFoot}>Includes 14 days of the full Cogletta experience · No credit card</p>
         </section>
 
         <nav className={styles.others} aria-label="Other lenses">
