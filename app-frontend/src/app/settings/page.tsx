@@ -198,14 +198,14 @@ function CancelProModal({ onConfirm, onCancel, busy }: { onConfirm: () => void; 
   return (
     <div style={{ position: "fixed", inset: 0, zIndex: 1000, background: "rgba(0,0,0,0.4)", display: "flex", alignItems: "center", justifyContent: "center", padding: "0 20px" }}>
       <div style={{ background: "var(--white)", borderRadius: 12, padding: "32px", maxWidth: 400, width: "100%", boxShadow: "0 8px 32px rgba(0,0,0,0.12)" }}>
-        <h3 style={{ fontFamily: "'Lora', serif", fontSize: "1.25rem", color: "var(--ink)", margin: "0 0 12px" }}>Manage your subscription</h3>
+        <h3 style={{ fontFamily: "'Lora', serif", fontSize: "1.25rem", color: "var(--ink)", margin: "0 0 12px" }}>Cancel your membership</h3>
         <p style={{ fontSize: "0.875rem", color: "var(--ink-soft)", margin: "0 0 24px", lineHeight: 1.6 }}>
-          Your subscription will stop renewing. You&apos;ll keep your Reader membership until the end of your current billing period, and no automatic refund will be issued.
+          Your membership will stop renewing. You&apos;ll keep it until the end of your current billing period, and no automatic refund will be issued.
         </p>
         <div style={{ display: "flex", gap: 12, justifyContent: "flex-end" }}>
           <button onClick={onCancel} disabled={busy} style={{ padding: "9px 20px", borderRadius: 6, border: "1px solid var(--rule)", background: "none", fontSize: "0.875rem", color: "var(--ink-soft)", cursor: "pointer" }}>Keep membership</button>
           <button onClick={onConfirm} disabled={busy} style={{ padding: "9px 20px", borderRadius: 6, border: "none", background: "var(--ink)", color: "white", fontSize: "0.875rem", fontWeight: 600, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.7 : 1 }}>
-            {busy ? "Cancelling..." : "Cancel subscription"}
+            {busy ? "Cancelling..." : "Cancel membership"}
           </button>
         </div>
       </div>
@@ -347,7 +347,7 @@ function SettingsContent() {
         renewsAt: updated.renewsAt ?? cur.renewsAt,
         endsAt: updated.endsAt ?? cur.endsAt,
       } : cur);
-      setBillingNotice("Your subscription has been resumed — it will renew as normal.");
+      setBillingNotice("Your membership has been resumed — it will renew as normal.");
       await refreshSession();
     } catch (error: any) {
       setBillingError(error?.message || "Could not resume subscription. Please try again.");
@@ -450,8 +450,8 @@ function SettingsContent() {
         </Section>
 
         {/* Plan & Billing */}
-        <Section title="Plan & Billing">
-          <Row label="Current plan" value={currentPlanText()} />
+        <Section title="Membership & Billing">
+          <Row label="Current membership" value={currentPlanText()} />
           {(plan === "free" || isTrial) && (
             <Row
               topBorder
@@ -478,14 +478,14 @@ function SettingsContent() {
                 <ActionBtn label={billingBusy ? "Opening…" : "Manage"} onClick={handleManageBilling} disabled={billingBusy || billingStatus !== "ready"} />
               </Row>
               <Row topBorder
-                label={billingStatus === "ready" && subscription?.cancelled ? "Subscription cancelled" : "Cancel subscription"}
+                label={billingStatus === "ready" && subscription?.cancelled ? "Membership cancelled" : "Cancel membership"}
                 description={
                   billingStatus === "ready" && subscription?.cancelled
                     ? `Your membership stays active until ${subscription.endsAt ? new Date(subscription.endsAt).toLocaleDateString() : "the end of the billing period"}. Resume anytime before then to keep your subscription — you won't be charged again until it renews.`
                     : "You'll keep your membership until the end of your billing period."
                 }>
                 {billingStatus === "ready" && (subscription?.cancelled
-                  ? <ActionBtn label={billingBusy ? "Resuming…" : "Resume subscription"} onClick={handleResumeSubscription} disabled={billingBusy} style="accent" />
+                  ? <ActionBtn label={billingBusy ? "Resuming…" : "Resume membership"} onClick={handleResumeSubscription} disabled={billingBusy} style="accent" />
                   : <ActionBtn label="Cancel membership" onClick={() => setModal("cancelPro")} disabled={billingBusy} style="danger" />)}
               </Row>
             </>
