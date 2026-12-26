@@ -79,18 +79,23 @@ resource "aws_route53_record" "mx" {
   }
 }
 
-# SPF kaydı — email deliverability
+# Kok alan adi TXT kayit seti: SPF + arama motoru alan adi dogrulamalari.
+# Route53'te kok alan adinda tek bir TXT seti olabilir; tum degerler burada.
+# (Onceden ignore_changes = all idi; dogrulama degerleri eklenebilsin diye kaldirildi.
+#  dev ve prod ayni kaydi ayni degerlerle yonetir.)
 resource "aws_route53_record" "spf" {
   allow_overwrite = true
   zone_id         = data.aws_route53_zone.cogletta.zone_id
   name            = "cogletta.com"
   type            = "TXT"
   ttl             = 300
-  records         = ["v=spf1 include:amazonses.com ~all"]
-
-  lifecycle {
-    ignore_changes = all
-  }
+  records = [
+    "v=spf1 include:amazonses.com ~all",
+    # Onceden elle eklenmis Google dogrulamasi (baska bir Google hesabi / Workspace) — korunur.
+    "google-site-verification=V-aXoiUCmD2En1GVe8jPFbZ-MXdcYtdfqetQ9nl0xQA",
+    # Google Search Console (Domain property: cogletta.com), 2026-12-26
+    "google-site-verification=41zUWIrp4ch7fmuNUnR4LneYalp46XtAcnE9oPHNI9w",
+  ]
 }
 
 # DMARC kaydı
