@@ -343,7 +343,7 @@ export default function HomePage() {
                 {
                   text: "No endless feed, no doomscrolling — just the topics I actually chose, curated for me each morning.",
                   name: "Melissa",
-                  role: "Pro subscriber",
+                  role: "Cogletta Reader",
                   initial: "M",
                 },
               ].map((q, i) => (
@@ -516,7 +516,7 @@ export default function HomePage() {
           <h2>Start your morning ritual.</h2>
           
           <a href="/register/" className="lp-cta" onClick={handleSignupCta}>
-            Try Pro free for 14 days →
+            Try the full Cogletta experience →
           </a>
           <span className="lp-note">Takes 30 seconds to set up</span>
         </div>

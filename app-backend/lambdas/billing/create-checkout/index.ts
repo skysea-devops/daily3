@@ -82,7 +82,7 @@ export const handler = async (
     const interval = String(parsed?.interval ?? "yearly").toLowerCase();
     if (interval !== "yearly") {
       return response(event, 400, {
-        message: "Cogletta Pro is available as a yearly plan only.",
+        message: "Cogletta Reader membership is available as a yearly plan only.",
         code: "yearly_only",
       });
     }
@@ -112,7 +112,7 @@ export const handler = async (
     if (active.length > 0) {
       return response(event, 409, {
         message:
-          "You already have an active Cogletta Pro subscription. You can manage or change it from Settings.",
+          "You already have an active Cogletta Reader membership. You can manage or change it from Settings.",
         code: "already_subscribed",
       });
     }

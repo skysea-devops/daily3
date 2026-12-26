@@ -115,10 +115,10 @@ function buildWelcomeHtml(email: string, trialGranted: boolean): string {
                 <tr>
                   <td style="padding:20px 22px;">
                     <p style="margin:0 0 6px 0;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#7c5c3e;">A welcome gift</p>
-                    <p style="margin:0 0 12px 0;font-size:16px;font-weight:700;color:#111827;">Your first ${TRIAL_DAYS} days of Pro are on us.</p>
+                    <p style="margin:0 0 12px 0;font-size:16px;font-weight:700;color:#111827;">Your first ${TRIAL_DAYS} days as a Cogletta Reader are on us.</p>
                     <p style="margin:0 0 12px 0;font-size:14px;line-height:1.6;color:#374151;">Until then you get the full ${APP_NAME} experience:</p>
                     ${bulletList(PRO_ITEMS).replace("margin-bottom:28px;", "margin-bottom:12px;")}
-                    <p style="margin:0;font-size:13px;line-height:1.6;color:#6b7280;">When the ${TRIAL_DAYS} days are over, you simply continue on ${APP_NAME} Free. No payment, no automatic charges. Keep Pro any time for $36 a year.</p>
+                    <p style="margin:0;font-size:13px;line-height:1.6;color:#6b7280;">When the ${TRIAL_DAYS} days are over, you simply continue as a Free Reader. No payment, no automatic charges. Become a Cogletta Reader any time for $36 a year.</p>
                   </td>
                 </tr>
               </table>`
@@ -131,8 +131,8 @@ function buildWelcomeHtml(email: string, trialGranted: boolean): string {
               ${bulletList([
                 "Your picks are ready every morning, on your dashboard and in your inbox.",
                 trialGranted
-                  ? "During your Pro days you can <strong>change your topics anytime</strong> from the Interests page. Changes take effect the next morning."
-                  : `On Free, your daily article comes from a different topic each day. <a href="${APP_URL}/register/" style="color:#111827;">Upgrade to Pro</a> to choose your own three topics.`,
+                  ? "During your trial you can <strong>change your lenses anytime</strong> from the Lenses page. Changes take effect the next morning."
+                  : `As a Free Reader, your daily article comes from a different lens each day. <a href="${APP_URL}/register/" style="color:#111827;">Become a Cogletta Reader</a> to choose your own three topics.`,
               ])}
 
               ${HR}
@@ -196,7 +196,7 @@ ${trialGranted
   ? `
 A WELCOME GIFT: YOUR FIRST ${TRIAL_DAYS} DAYS OF PRO ARE ON US
 ${list(PRO_ITEMS)}
-When the ${TRIAL_DAYS} days are over, you simply continue on ${APP_NAME} Free. No payment, no automatic charges. Keep Pro any time for $36 a year.
+When the ${TRIAL_DAYS} days are over, you simply continue as a Free Reader. No payment, no automatic charges. Become a Cogletta Reader any time for $36 a year.
 `
   : ""}
 WHAT YOUR FREE MEMBERSHIP INCLUDES
@@ -205,8 +205,8 @@ ${list(FREE_ITEMS)} (${APP_URL}/essays/)
 A FEW THINGS TO KNOW
 → Your picks are ready every morning, on your dashboard and in your inbox.
 → ${trialGranted
-    ? "During your Pro days you can change your topics anytime from the Interests page. Changes take effect the next morning."
-    : `On Free, your daily article comes from a different topic each day. Upgrade to Pro to choose your own three topics: ${APP_URL}/register/`}
+    ? "During your trial you can change your lenses anytime from the Lenses page. Changes take effect the next morning."
+    : `As a Free Reader, your daily article comes from a different lens each day. Become a Cogletta Reader to choose your own three lenses: ${APP_URL}/register/`}
 
 WHY ${APP_NAME.toUpperCase()}
 There’s already more to read than any of us have time for. The challenge is finding what’s actually worth our attention.
@@ -345,7 +345,7 @@ export const handler = async (event: any): Promise<any> => {
         Message: {
           Subject: {
             Data:    trialGranted
-              ? `Welcome to ${APP_NAME} — your first ${TRIAL_DAYS} days of Pro are on us`
+              ? `Welcome to ${APP_NAME} — your first ${TRIAL_DAYS} days as a Cogletta Reader are on us`
               : `Welcome to ${APP_NAME} — your daily reading starts now`,
             Charset: "UTF-8",
           },

@@ -33,13 +33,13 @@ export default function FocusAreaLock({ lensLabel, focusAreas }: { lensLabel: st
         <div className={styles.lockBackdrop} onClick={(e) => { if (e.target === e.currentTarget) setOpen(null); }}>
           <div className={styles.lockDialog} role="dialog" aria-modal="true" aria-labelledby="lock-title">
             <button type="button" className={styles.lockClose} aria-label="Close" onClick={() => setOpen(null)} autoFocus>×</button>
-            <p className={styles.eyebrow}>Cogletta Pro</p>
+            <p className={styles.eyebrow}>Membership benefits</p>
             <h2 id="lock-title" className={styles.lockTitle}>Filter by focus area &amp; unlock daily picks</h2>
             <p className={styles.lockText}>
-              With Pro, you choose three lenses and fine-tune them with focus areas like <strong>{open}</strong>.
+              As a Cogletta Reader, you choose three lenses and fine-tune them with focus areas like <strong>{open}</strong>.
               Every morning brings three articles and two podcasts matched to them, plus the Sunday Supplement.
             </p>
-            <Link href="/register/" className={styles.cta}>Start with 14 days of Pro →</Link>
+            <Link href="/register/" className={styles.cta}>Try the full Cogletta experience →</Link>
           </div>
         </div>
       )}

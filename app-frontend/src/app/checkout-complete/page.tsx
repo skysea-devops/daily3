@@ -120,7 +120,7 @@ function CheckoutCompleteContent() {
     } catch (e: any) {
       setRedirecting(false);
       if (e?.code === "already_subscribed") {
-        setError("You already have an active Cogletta Pro subscription. You can manage it from Settings.");
+        setError("You already have an active Cogletta Reader membership. You can manage it from Settings.");
       } else {
         setError(e?.message || "Could not start checkout. Please try again.");
       }
@@ -135,7 +135,7 @@ function CheckoutCompleteContent() {
       <Shell>
         <div style={{ ...card }}>
           <h1 style={{ fontFamily: "'Lora', serif", fontSize: "1.8rem", color: "var(--ink)", marginBottom: 12 }}>
-            You&apos;re Pro &mdash; welcome aboard
+            Welcome to the Cogletta Readers
           </h1>
           <p style={{ color: "var(--ink-soft)", lineHeight: 1.7, marginBottom: 24 }}>
             Your payment is confirmed. You can continue to the interests page to select your 3 topics.
@@ -180,10 +180,10 @@ function CheckoutCompleteContent() {
             Choose your plan
           </h1>
           <p style={{ color: "var(--ink-soft)", lineHeight: 1.7, marginBottom: 28 }}>
-            Pick a Cogletta Pro plan to continue.
+            Choose Cogletta Reader membership to continue.
           </p>
           <button onClick={() => router.push("/register#pro")} style={{ ...primaryBtn, width: "100%" }}>
-            See Pro plans &rarr;
+            See membership &rarr;
           </button>
         </div>
       </Shell>
@@ -195,13 +195,13 @@ function CheckoutCompleteContent() {
     <Shell>
       <div style={{ ...card }}>
         <span style={{ fontSize: "0.75rem", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "var(--accent)" }}>
-          Cogletta Pro &middot; {planWord}
+          Cogletta Reader &middot; {planWord}
         </span>
         <h1 style={{ fontFamily: "'Lora', serif", fontSize: "1.8rem", color: "var(--ink)", margin: "10px 0 12px" }}>
           One step left
         </h1>
         <p style={{ color: "var(--ink-soft)", lineHeight: 1.7, marginBottom: 28 }}>
-          We&apos;ll take you to the secure <strong>{planWord}</strong> Cogletta Pro checkout ({planPrice}). You&apos;ll come right back here once your payment completes.
+          We&apos;ll take you to the secure <strong>{planWord}</strong> Cogletta Reader checkout ({planPrice}). You&apos;ll come right back here once your payment completes.
         </p>
         {error && <p style={{ background: "#fef2f2", color: "#991b1b", padding: "12px 16px", borderRadius: 10, fontSize: "0.875rem", marginBottom: 16 }}>{error}</p>}
         <button onClick={openCheckout} disabled={redirecting} style={{ ...primaryBtn, width: "100%", opacity: redirecting ? 0.7 : 1 }}>
