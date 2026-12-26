@@ -91,10 +91,8 @@ resource "aws_route53_record" "spf" {
   ttl             = 300
   records = [
     "v=spf1 include:amazonses.com ~all",
-    # Onceden elle eklenmis Google dogrulamasi (baska bir Google hesabi / Workspace) — korunur.
+    # Google Search Console dogrulamasi (samueldeniz80@gmail.com / admin@cogletta.com)
     "google-site-verification=V-aXoiUCmD2En1GVe8jPFbZ-MXdcYtdfqetQ9nl0xQA",
-    # Google Search Console (Domain property: cogletta.com), 2026-12-26
-    "google-site-verification=41zUWIrp4ch7fmuNUnR4LneYalp46XtAcnE9oPHNI9w",
   ]
 }
 
