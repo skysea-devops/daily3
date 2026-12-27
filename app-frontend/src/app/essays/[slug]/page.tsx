@@ -48,7 +48,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!essay) return {};
   // Sosyal önizleme görseli: kapak varsa kapak, yoksa build'de başlıktan
   // üretilen PNG (/essays/og/<slug>.png). Gövdedeki img blokları buraya geçmez.
-  const images = [ogImageFor(essay)];
+  // ogImage (ve kapak yokken üretilen PNG) 1200×630. Boyutları vermek Meta
+  // (Threads/Facebook) tarafında ilk paylaşımda görselin çıkmasını sağlar.
+  const ogUrl = ogImageFor(essay);
+  const images = [
+    essay.ogImage || !essay.coverImage
+      ? { url: ogUrl, width: 1200, height: 630, alt: essay.title }
+      : { url: ogUrl, alt: essay.title },
+  ];
 
   return {
     title: `${essay.title} — Cogletta Essays`,
