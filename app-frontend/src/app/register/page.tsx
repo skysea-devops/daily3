@@ -218,7 +218,7 @@ function RegisterModal({ plan, onClose }: { plan: "free" | "pro"; onClose: () =>
             </h2>
             <p style={{ fontSize: "0.875rem", color: "var(--ink-muted)", marginTop: 4 }}>
               Starting with <strong style={{ color: plan === "pro" ? "var(--accent)" : "var(--ink)" }}>
-                {plan === "pro" ? "Pro" : "a 14-day Pro trial"}
+                {plan === "pro" ? "Cogletta Reader" : "a 14-day Cogletta Reader trial"}
               </strong>
             </p>
           </div>
