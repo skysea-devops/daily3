@@ -75,7 +75,7 @@ export default function Analytics() {
           }}
         >
           <p style={{ flex: "1 1 260px", margin: 0, fontSize: "0.8125rem", lineHeight: 1.55, color: "var(--ink-soft)" }}>
-            We use cookies for anonymous analytics to understand which pages are read and how people find us. No ads, no tracking across sites.{" "}
+            We use analytics cookies to understand how our website is used and improve your reading experience.{" "}
             <Link href="/legal/#privacy" style={{ color: "var(--accent)" }}>Privacy</Link>
           </p>
           <div style={{ display: "flex", gap: 8 }}>
