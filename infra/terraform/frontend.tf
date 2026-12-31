@@ -164,6 +164,25 @@ resource "aws_cloudfront_function" "rewrite" {
 }
 
 # ==============================================================================
+# Dev ortamı arama motorlarına kapalı
+# ==============================================================================
+# dev.cogletta.com prod'un birebir kopyası (essay'ler, alıntı kartları, lens
+# sayfaları). Google/Bing'in dev'i ayrı kopya olarak dizine eklememesi için
+# prod dışındaki ortamlarda her yanıta X-Robots-Tag: noindex eklenir.
+resource "aws_cloudfront_response_headers_policy" "noindex" {
+  count = var.environment == "prod" ? 0 : 1
+  name  = "${var.project_name}-${var.environment}-noindex"
+
+  custom_headers_config {
+    items {
+      header   = "X-Robots-Tag"
+      value    = "noindex, nofollow"
+      override = true
+    }
+  }
+}
+
+# ==============================================================================
 # CloudFront Distribution
 # ==============================================================================
 
@@ -186,6 +205,8 @@ resource "aws_cloudfront_distribution" "frontend" {
     allowed_methods        = ["GET", "HEAD", "OPTIONS"]
     cached_methods         = ["GET", "HEAD"]
     compress               = true
+
+    response_headers_policy_id = var.environment == "prod" ? null : aws_cloudfront_response_headers_policy.noindex[0].id
 
     forwarded_values {
       query_string = false
