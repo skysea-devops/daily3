@@ -208,6 +208,12 @@ export function loadEssayFile(filePath, categoryIds) {
     throw new EssayError(file, `date must be YYYY-MM-DD (got "${date}")`);
   }
 
+  // Alıntı kartları (opsiyonel): 1–5 cümle, her biri düz metin.
+  const quotes = data.quotes ?? [];
+  if (!Array.isArray(quotes) || quotes.length > 5 || quotes.some((q) => typeof q !== "string" || !q.trim() || q.length > 320)) {
+    throw new EssayError(file, 'frontmatter "quotes" must be a list of up to 5 non-empty strings (max 320 chars each)');
+  }
+
   const tags = data.tags;
   if (!Array.isArray(tags) || tags.length === 0) {
     throw new EssayError(file, "frontmatter \"tags\" must be a non-empty list of category ids");
@@ -297,6 +303,7 @@ export function loadEssayFile(filePath, categoryIds) {
       : {}),
     ...(ogImage ? { ogImage } : {}),
     ...(author ? { author } : {}),
+    ...(quotes.length ? { quotes: quotes.map((q) => q.trim()) } : {}),
     tags,
     ...(series ? { series, seriesSlug: slugify(series), seriesPart } : {}),
     access,

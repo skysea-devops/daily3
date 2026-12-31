@@ -8,6 +8,10 @@ coverCredit: "The Sun, Edvard Munch, 1911 — Wikimedia Commons (public domain)"
 ogImage: "/essays/how-we-chose-to-mark-the-longest-night/og.jpg"
 tags: ["history", "culture_style", "science_environment", "philosophy"]
 access: "free"
+quotes:
+  - "Nature determines how long the night lasts; we determine how we remember it."
+  - "The beam of light O’Kelly witnessed has been keeping the same winter appointment for more than five thousand years."
+  - "The darkest night of the year also marks the beginning of the return of light."
 ---
 
 ## A Turning Point in the Sky
