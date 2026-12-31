@@ -28,6 +28,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.2.7",
     "gray-matter": "^4.0.3",
+    "opentype.js": "^1.3.4",
     "remark-parse": "^11.0.0",
     "tailwindcss": "^4",
     "typescript": "^5",

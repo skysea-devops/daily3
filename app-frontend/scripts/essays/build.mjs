@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadAllEssays } from "./lib.mjs";
+import { buildQuoteCards } from "./quote-cards.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const contentDir = path.join(root, "content/essays");
@@ -66,6 +67,9 @@ for (const e of essays) {
   thumbs.set(e.slug, `/essays/thumbs/${e.slug}.jpg`);
 }
 
+// Alıntı kartları: frontmatter `quotes:` → public/essays/<slug>/quotes/quote-<n>.png
+const quoteCards = await buildQuoteCards({ root, essays, sharp });
+
 const publicData = essays.map(({ lockedBlocks, publicBlocks, ...meta }) => ({
   ...meta,
   ...(thumbs.has(meta.slug) ? { thumbImage: thumbs.get(meta.slug) } : {}),
@@ -99,5 +103,5 @@ fs.writeFileSync(
 
 console.log(
   `[essays] ${essays.length} essays → src/generated/essays.json; ` +
-    `${lockedCount} locked bodies → .essays-private/; ${thumbs.size} thumbnails`,
+    `${lockedCount} locked bodies → .essays-private/; ${thumbs.size} thumbnails; ${quoteCards} quote cards`,
 );
