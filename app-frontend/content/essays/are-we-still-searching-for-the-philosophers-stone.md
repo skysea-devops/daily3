@@ -8,6 +8,10 @@ coverCredit: "The Fountain of Youth, Lucas Cranach the Elder, 1546 — Wikimedia
 ogImage: "/essays/are-we-still-searching-for-the-philosophers-stone/og.jpg"
 tags: ["history", "science_environment", "philosophy"]
 access: "free"
+quotes:
+  - "Perhaps we never stopped searching for the Philosopher's Stone; we simply changed where we look for it."
+  - "Thousands of years before the idea of the Philosopher's Stone emerged, people were already asking a question: could the damage that time inflicts on the human body be stopped?"
+  - "Brand never found the Philosopher's Stone, but his search led to an unexpected scientific discovery."
 ---
 
 ## A Story Older Than Harry Potter
