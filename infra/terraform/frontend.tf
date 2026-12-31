@@ -124,25 +124,38 @@ resource "aws_cloudfront_function" "rewrite" {
       const request = event.request;
       const uri = request.uri;
 
+      function qs() {
+        const q = Object.keys(request.querystring).map(function (k) {
+          const v = request.querystring[k];
+          return v.value ? k + '=' + v.value : k;
+        }).join('&');
+        return q ? '?' + q : '';
+      }
+      function redirect(location) {
+        return {
+          statusCode: 301,
+          statusDescription: 'Moved Permanently',
+          headers: { location: { value: location } },
+        };
+      }
+
       // www -> kok alan adi (301). Google www'yi ayri kopya sayip standart
       // URL olarak secmesin diye tek adres: https://cogletta.com
       const host = request.headers.host && request.headers.host.value;
       if (host && host.indexOf('www.') === 0) {
-        const qs = Object.keys(request.querystring).map(function (k) {
-          const v = request.querystring[k];
-          return v.value ? k + '=' + v.value : k;
-        }).join('&');
-        return {
-          statusCode: 301,
-          statusDescription: 'Moved Permanently',
-          headers: { location: { value: 'https://' + host.slice(4) + uri + (qs ? '?' + qs : '') } },
-        };
+        return redirect('https://' + host.slice(4) + uri + qs());
+      }
+
+      // Uzantisiz ve '/' ile bitmeyen yollar -> sonu '/' olan kanonik adres (301).
+      // Statik export (trailingSlash) sayfalari /yol/index.html; tek adres hem
+      // Analytics'te ayni sayfanin iki satira bolunmesini hem Google'da
+      // kopya URL'yi onler. Dosyalar (.xml, .txt, .jpg, /_next/...) etkilenmez.
+      if (!uri.endsWith('/') && !uri.includes('.')) {
+        return redirect(uri + '/' + qs());
       }
 
       if (uri.endsWith('/')) {
         request.uri = uri + 'index.html';
-      } else if (!uri.includes('.')) {
-        request.uri = uri + '/index.html';
       }
 
       return request;
