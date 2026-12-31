@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
-import ShareCard from "@/components/ShareCard";
+import EssayShare from "@/components/essays/EssayShare";
 import EssayFooterCta from "@/components/EssayFooterCta";
 import EssayBlocks from "@/components/essays/EssayBlocks";
 import EssayContinuation from "@/components/essays/EssayContinuation";
@@ -265,7 +265,7 @@ export default async function EssayPage({ params }: Props) {
         )}
 
         <div style={{ margin: "40px 0" }}>
-          <ShareCard compact />
+          <EssayShare path={`/essays/${essay.slug}/`} title={essay.title} />
         </div>
 
         {related.length > 0 && (
