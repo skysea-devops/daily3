@@ -6,7 +6,7 @@
 // on Cogletta" linki yer alır. Veri kaynağı src/generated/essays.json olduğu için
 // kilitli metin burada zaten yok; build sonrası sızıntı kontrolü rss.xml'i de tarar.
 
-import { ESSAYS, SITE_URL, essayAuthor, tagLabel, type EssayBlock } from "@/lib/essays";
+import { ESSAYS, SITE_URL, essayAuthor, ogImageFor, tagLabel, type EssayBlock } from "@/lib/essays";
 
 export const dynamic = "force-static";
 
@@ -44,6 +44,10 @@ function cdata(html: string): string {
 export async function GET() {
   const items = ESSAYS.map((e) => {
     const url = `${SITE_URL}/essays/${e.slug}/`;
+    // Kapak görseli: Flipboard ve okuyucular kartta gösterir. Kapak yoksa
+    // paylaşım görseli (og.jpg / build'de üretilen PNG).
+    const img = SITE_URL + (e.coverImage ?? ogImageFor(e));
+    const imgType = img.endsWith(".png") ? "image/png" : img.endsWith(".webp") ? "image/webp" : "image/jpeg";
     const body =
       e.blocks.map(blockHtml).join("\n") +
       (e.hasLockedPart ? `\n<p><a href="${url}">Continue reading on Cogletta →</a></p>` : "");
@@ -55,13 +59,16 @@ export async function GET() {
       <dc:creator>${esc(essayAuthor(e).name)}</dc:creator>
 ${e.tags.map((t) => `      <category>${esc(tagLabel(t))}</category>`).join("\n")}
       <description>${esc(e.description)}</description>
+      <enclosure url="${esc(img)}" length="0" type="${imgType}"/>
+      <media:content url="${esc(img)}" medium="image" type="${imgType}"/>
+      <media:thumbnail url="${esc(img)}"/>
       <content:encoded>${cdata(body)}</content:encoded>
     </item>`;
   }).join("\n");
 
   const latest = ESSAYS[0]?.date ?? new Date().toISOString().slice(0, 10);
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
     <title>Cogletta Essays</title>
     <link>${SITE_URL}/essays/</link>

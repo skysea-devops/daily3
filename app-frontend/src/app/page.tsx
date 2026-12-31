@@ -9,7 +9,7 @@ import Navbar from "@/components/Navbar";
 import RegisterModal from "@/components/RegisterModal";
 import { CATEGORIES, categoryLabel } from "@/lib/categories";
 import CategoryIcon from "@/components/CategoryIcon";
-import { BookOpen, Coffee, HeartHandshake, Headphones, Lightbulb, PenLine, Star, Sun } from "lucide-react";
+import { BookOpen, Coffee, Headphones, Lightbulb, PenLine, Star, Sun } from "lucide-react";
 
 
 // Ana sayfadaki ornek e-posta. Gercek gunluk e-postanin yapisi; tarih yok.
@@ -497,19 +497,6 @@ export default function HomePage() {
         </div>
 
 
-
-        {/* SUPPORT OUR MISSION */}
-        <section className="lp-section" style={{ maxWidth: 760 }}>
-          <div className="lp-support">
-            <HeartHandshake size={30} strokeWidth={1.5} color="var(--accent)" aria-hidden="true" />
-            <p className="lp-label lp-accent-label" style={{ margin: "14px 0 8px" }}>Become a Cogletta Patron</p>
-            <h2 className="lp-support-title">Help us build a more curious world.</h2>
-            <p className="lp-support-body">
-              If you believe thoughtful reading matters, help us keep Cogletta independent, accessible, and growing.
-            </p>
-            <Link href="/support/" className="lp-support-link">Support our mission →</Link>
-          </div>
-        </section>
 
         {/* BOTTOM CTA */}
         <div className="lp-cta-bottom">
