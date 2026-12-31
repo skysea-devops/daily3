@@ -151,13 +151,13 @@ const PRIVACY = (
     <p style={prose}>If you subscribe to our newsletter, we may send daily recommendations, product updates, and service-related notices. You can unsubscribe at any time using the unsubscribe link in our emails.</p>
 
     <h2 style={h2}>4. Analytics</h2>
-    <p style={prose}>We use Google Analytics 4 on cogletta.com to understand which pages are read, how visitors find us (for example search or social media) and general usage trends such as country and device type. Analytics cookies are set only if you click “Accept” on the cookie banner; if you decline, no analytics cookies are stored and Google may only receive cookieless, anonymous signals. Google signals and ad personalization are turned off, and we do not use analytics data for advertising. We also use aggregated email engagement data to improve our daily emails.</p>
+    <p style={prose}>We do not use Google Analytics or any third-party analytics or tracking scripts on cogletta.com. We may look at aggregated, anonymous server statistics (such as page request counts) to understand which pages are read, and we use aggregated email engagement data to improve our daily emails.</p>
 
     <h2 style={h2}>5. Cookies</h2>
-    <p style={prose}>We use essential browser storage to keep you signed in and remember preferences, including your cookie choice. Analytics cookies (Google Analytics) are used only with your consent. You can change your mind at any time by clearing this site’s data in your browser, which shows the cookie banner again, or control cookies through your browser settings.</p>
+    <p style={prose}>We use only essential browser storage to keep you signed in and remember your preferences. We do not use advertising or analytics cookies, so there is no cookie banner. You can clear this site’s data at any time through your browser settings.</p>
 
     <h2 style={h2}>6. Sharing Information</h2>
-    <p style={prose}>We do not sell personal information. We may share information with trusted service providers (email delivery, cloud hosting, analytics) that help operate the platform. These providers are permitted to use information only as necessary to provide their services.</p>
+    <p style={prose}>We do not sell personal information. We may share information with trusted service providers (email delivery, cloud hosting, payments) that help operate the platform. These providers are permitted to use information only as necessary to provide their services.</p>
 
     <h2 style={h2}>7. Data Retention</h2>
     <p style={prose}>We retain personal information only for as long as necessary to provide services, meet legal obligations, resolve disputes, and enforce agreements.</p>
