@@ -13,10 +13,10 @@ import { useRouter } from "next/navigation";
 import { signUp } from "@/lib/cognito";
 import { X } from "lucide-react";
 
-export default function RegisterModal({ onClose }: { onClose: () => void }) {
+export default function RegisterModal({ onClose, initialEmail = "" }: { onClose: () => void; initialEmail?: string }) {
   const router = useRouter();
   const [name, setName]               = useState("");
-  const [email, setEmail]             = useState("");
+  const [email, setEmail]             = useState(initialEmail);
   const [password, setPassword]       = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading]         = useState(false);
