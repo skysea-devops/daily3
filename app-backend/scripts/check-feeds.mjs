@@ -130,14 +130,15 @@ const SOURCE_FILE =
 const CATEGORY_FILE_CANDIDATES = [
   getArg("categories"),
 
+  // app-backend/shared önce: yanlış adayın ENOENT'i CONFIG NOTES'a düşmesin.
   path.resolve(
     __dirname,
-    "../../shared/categories.ts",
+    "../shared/categories.ts",
   ),
 
   path.resolve(
     __dirname,
-    "../shared/categories.ts",
+    "../../shared/categories.ts",
   ),
 ].filter(Boolean);
 
@@ -173,6 +174,11 @@ const UA =
   "Mozilla/5.0 (Windows NT 10.0; Win64; x64) " +
   "AppleWebKit/537.36 (KHTML, like Gecko) " +
   "Chrome/125.0.0.0 Safari/537.36";
+
+// Production (fetchRSSFeed) ile aynı: feed tarayıcı UA'sıyla engellenirse
+// (401/403/406 ya da HTML challenge) bir kez açık bot UA'sıyla tekrar dener.
+const BOT_UA =
+  "Mozilla/5.0 (compatible; CoglettaFeedBot/1.0; +https://cogletta.com)";
 
 const FEED_ACCEPT =
   "application/rss+xml, " +
@@ -1413,14 +1419,14 @@ async function fetchText(
   accept =
     FEED_ACCEPT,
 ) {
-  const response =
-    await fetchWithRetry(
+  const request = (ua) =>
+    fetchWithRetry(
       url,
       {
         method: "GET",
 
         headers: {
-          "User-Agent": UA,
+          "User-Agent": ua,
 
           Accept:
             accept,
@@ -1433,6 +1439,22 @@ async function fetchText(
           "follow",
       },
     );
+
+  let response =
+    await request(UA);
+
+  // Yalnız feed isteklerinde (production ile aynı davranış).
+  if (accept === FEED_ACCEPT) {
+    const ct =
+      response.headers.get("content-type") ?? "";
+    const blocked =
+      [401, 403, 406].includes(response.status) ||
+      (response.ok && /text\/html/i.test(ct));
+    if (blocked) {
+      await response.body?.cancel().catch(() => {});
+      response = await request(BOT_UA);
+    }
+  }
 
   const body =
     await response.text();
