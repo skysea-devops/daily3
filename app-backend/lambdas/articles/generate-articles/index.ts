@@ -84,7 +84,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Stack Overflow Blog",      url: "https://stackoverflow.blog/feed/" },
     { name: "Martin Fowler",            url: "https://martinfowler.com/feed.atom" },
     { name: "InfoQ",                    url: "https://feed.infoq.com/" },
-    { name: "The New Stack",            url: "https://thenewstack.io/feed/" },
     { name: "AWS Architecture",         url: "https://aws.amazon.com/blogs/architecture/feed/" },
     { name: "The Pragmatic Engineer",   url: "https://blog.pragmaticengineer.com/rss/" },
     { name: "Cloudflare Blog",          url: "https://blog.cloudflare.com/rss/" },
@@ -100,7 +99,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "EFF Deeplinks",            url: "https://www.eff.org/rss/updates.xml" },
     { name: "Krebs on Security",        url: "https://krebsonsecurity.com/feed/" },
     { name: "Chips and Cheese",         url: "https://chipsandcheese.com/feed" },
-    { name: "The Chip Letter",          url: "https://thechipletter.substack.com/feed" },
     { name: "One Useful Thing",         url: "https://www.oneusefulthing.org/feed" },
     { name: "Asterisk Magazine",        url: "https://asteriskmag.com/feed" },
     { name: "Construction Physics",     url: "https://www.construction-physics.com/feed" },
@@ -111,12 +109,12 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
   // ABD IC siyaseti/hukuku agirlikli. Kategori etiketi "Geopolitics & Security"
   // devletler arasi strateji vaat ediyor; ic siyaset o vaadi bozuyordu.
   geopolitics: [
+    // 2027-01-01: LSE European Politics and Policy ve LSE IR Blog çıkarıldı —
+    // feed adresleri AWS'den (CloudShell) de RSS yerine HTML dönüyor.
     { name: "Atlantic Council",                 url: "https://www.atlanticcouncil.org/feed/" },
     { name: "Responsible Statecraft",           url: "https://responsiblestatecraft.org/feeds/feed.rss" },
     { name: "ECFR",                             url: "https://ecfr.eu/feed/" },
     { name: "Lowy Interpreter",                 url: "https://www.lowyinstitute.org/the-interpreter/rss.xml" },
-    { name: "LSE European Politics and Policy", url: "https://blogs.lse.ac.uk/europpblog/feed/" },
-    { name: "LSE IR Blog",                      url: "https://blogs.lse.ac.uk/internationalrelations/feed/" },
     { name: "Engelsberg Ideas",                 url: "https://engelsbergideas.com/feed/" },
     { name: "Modern War Institute",             url: "https://mwi.westpoint.edu/feed/" },
     { name: "Inkstick Media",                   url: "https://inkstickmedia.com/feed/" },
@@ -131,15 +129,14 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
 
   // Business & Economics
   business_economics: [
-    
+    // 2027-01-01: Knowledge at Wharton ve Econlib çıkarıldı — AWS'den de 403.
+
     { name: "Noema Magazine",        url: "https://www.noemamag.com/?feed=noemarss" },
-    { name: "Knowledge at Wharton",  url: "https://knowledge.wharton.upenn.edu/feed/" },
     { name: "Fast Company",          url: "https://www.fastcompany.com/latest/rss" },
     { name: "Stratechery",           url: "https://stratechery.com/feed/" },
     { name: "Commoncog",             url: "https://commoncog.com/rss/" },
     { name: "Kellogg Insight",       url: "https://insight.kellogg.northwestern.edu/feed/rss" },
     { name: "Rest of World",         url: "https://restofworld.org/feed/latest/" },
-    { name: "Econlib new",           url: "https://econlib.org/?feed=rss" },
     { name: "Noahpinion",            url: "https://www.noahpinion.blog/feed" },
     { name: "Works in Progress",     url: "https://worksinprogress.co/rss.xml" },
     { name: "Conversable Economist", url: "https://conversableeconomist.com/feed/" },
