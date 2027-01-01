@@ -8,6 +8,10 @@ coverCredit: "From the Bosphorus today, back through the pages of deep time."
 ogImage: "/essays/five-hundred-million-years-beneath-our-feet/og.jpg"
 tags: [science_environment, history, philosophy]
 access: free
+quotes:
+  - "Compared to the deep, slow rhythm of the Earth, a human lifetime is barely a blink."
+  - "Everything around us is actually in motion. They only feel permanent because a human life is too short to watch them change."
+  - "We seem almost instinctively to regard ourselves and the world around us as permanent and unchanging."
 ---
 ## A Sunday in Istanbul
 

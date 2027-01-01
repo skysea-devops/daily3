@@ -46,5 +46,6 @@ next-env.d.ts
 /src/generated/
 /public/essays/thumbs/
 /public/essays/cards/
+/public/essays/*/quotes/
 # KİLİTLİ deneme bölümleri — asla commit'lenmez, asla out/ altına girmez
 /.essays-private/
