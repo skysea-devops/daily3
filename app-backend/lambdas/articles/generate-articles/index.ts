@@ -93,12 +93,14 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01: kaynak denetimi (check-feeds --deep ile doğrulandı) —
     // Cybersecurity & Privacy, Hardware & Computing, AI.
     // Çıkarılan kırık kaynaklar: ACM Queue (410). Runner'dan 403/404 dönen
-    // aday kaynaklar (The Chip Letter, East Asia Forum, Boston Review, LARB vb.)
-    // doğrulanamadığı için eklenmedi.
+    // aday kaynaklardan yerelde 200 dönenler (The Chip Letter, Klement, Greater
+    // Good) eklendi; yerelde de 403 verenler (East Asia Forum, Eurasianet,
+    // Senses of Cinema, LARB, Brains Blog, Boston Review) eklenmedi.
     { name: "Schneier on Security",     url: "https://www.schneier.com/feed/atom/" },
     { name: "EFF Deeplinks",            url: "https://www.eff.org/rss/updates.xml" },
     { name: "Krebs on Security",        url: "https://krebsonsecurity.com/feed/" },
     { name: "Chips and Cheese",         url: "https://chipsandcheese.com/feed" },
+    { name: "The Chip Letter",          url: "https://thechipletter.substack.com/feed" },
     { name: "One Useful Thing",         url: "https://www.oneusefulthing.org/feed" },
     { name: "Asterisk Magazine",        url: "https://asteriskmag.com/feed" },
     { name: "Construction Physics",     url: "https://www.construction-physics.com/feed" },
@@ -148,6 +150,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
 
     // 2027-01-01: Financial Markets & Investing, Entrepreneurship & Startups
     { name: "A Wealth of Common Sense", url: "https://awealthofcommonsense.com/feed/" },
+    { name: "Klement on Investing",     url: "https://klementoninvesting.substack.com/feed" },
     { name: "Behavioural Investment",   url: "https://behaviouralinvestment.com/feed/" },
   ],
 
@@ -218,6 +221,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01: Creativity, Travel & Places, Relationships — liste/jenerik
     // kişisel gelişim blogları (Happier Human, Tiny Buddha, Positivity Blog) yerine
     { name: "The Creative Independent", url: "https://thecreativeindependent.com/feed.xml" },
+    { name: "Greater Good Magazine",    url: "https://greatergood.berkeley.edu/site/rss/articles" },
     { name: "Reasons to be Cheerful",   url: "https://reasonstobecheerful.world/feed/" },
   ],
 
