@@ -76,7 +76,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     //{ name: "MIT Technology Review",    url: "https://www.technologyreview.com/feed/" },
     { name: "IEEE Spectrum",            url: "https://spectrum.ieee.org/feeds/feed.rss" },
     { name: "Ars Technica",             url: "https://feeds.arstechnica.com/arstechnica/index" },
-    { name: "Eurozine",                 url: "https://www.eurozine.com/feed/" },
     { name: "Works in Progress",        url: "https://worksinprogress.co/rss.xml" },
     { name: "Rest of World",            url: "https://restofworld.org/feed/latest/" },
     { name: "404 Media",                url: "https://www.404media.co/rss/" },
@@ -91,6 +90,16 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "The Pragmatic Engineer",   url: "https://blog.pragmaticengineer.com/rss/" },
     { name: "Cloudflare Blog",          url: "https://blog.cloudflare.com/rss/" },
     { name: "Yale News (Science & Technology)", url: "https://news.yale.edu/topics/science-technology/rss" },
+
+    // 2027-01-01: kaynak denetimi — Cybersecurity & Privacy, Hardware & Computing, AI
+    { name: "Schneier on Security",     url: "https://www.schneier.com/feed/atom/" },
+    { name: "EFF Deeplinks",            url: "https://www.eff.org/rss/updates.xml" },
+    { name: "Krebs on Security",        url: "https://krebsonsecurity.com/feed/" },
+    { name: "Chips and Cheese",         url: "https://chipsandcheese.com/feed" },
+    { name: "The Chip Letter",          url: "https://thechipletter.substack.com/feed" },
+    { name: "One Useful Thing",         url: "https://www.oneusefulthing.org/feed" },
+    { name: "Asterisk Magazine",        url: "https://asteriskmag.com/feed" },
+    { name: "Construction Physics",     url: "https://www.construction-physics.com/feed" },
   ],
 
   // Geopolitics & Security
@@ -111,6 +120,14 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Breaking Defense",                 url: "https://breakingdefense.com/full-rss-feed/?v=2" },
     { name: "The Strategist (ASPI)",            url: "https://www.aspistrategist.org.au/feed/" },
     { name: "CIMSEC",                           url: "https://cimsec.org/feed/" },
+
+    // 2027-01-01: Middle East, Asia & the Pacific, Russia & Eurasia boşlukları
+    { name: "New Lines Magazine",               url: "https://newlinesmag.com/feed/" },
+    { name: "East Asia Forum",                  url: "https://eastasiaforum.org/feed/" },
+    { name: "The Diplomat",                     url: "https://thediplomat.com/feed/" },
+    { name: "Carnegie Endowment",               url: "https://carnegieendowment.org/rss/" },
+    { name: "Eurasianet",                       url: "https://eurasianet.org/rss.xml" },
+    { name: "Riddle (Russia)",                  url: "https://ridl.io/feed/" },
   ],
 
   // Business & Economics
@@ -131,6 +148,13 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "FRED Blog",             url: "https://fredblog.stlouisfed.org/feed/" },
     { name: "The Big Picture",       url: "https://ritholtz.com/feed/" },
     { name: "Yale News (Business)", url: "https://news.yale.edu/topics/business/rss" },
+
+    // 2027-01-01: Financial Markets & Investing, Entrepreneurship & Startups
+    { name: "A Wealth of Common Sense", url: "https://awealthofcommonsense.com/feed/" },
+    { name: "Klement on Investing",     url: "https://klementoninvesting.substack.com/feed" },
+    { name: "Behavioural Investment",   url: "https://behaviouralinvestment.com/feed/" },
+    { name: "Collaborative Fund",       url: "https://collabfund.com/blog/feed/" },
+    { name: "First Round Review",       url: "https://review.firstround.com/feed.xml" },
   ],
 
   // Science & Environment
@@ -141,7 +165,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Ars Technica Science",       url: "https://feeds.arstechnica.com/arstechnica/science" },
     { name: "Smithsonian (Science)",      url: "https://www.smithsonianmag.com/rss/science-nature/" },
     { name: "Physics World",              url: "https://physicsworld.com/feed/" },
-    { name: "The Conversation (Science)", url: "https://theconversation.com/us/technology/articles.atom" },
+    { name: "The Conversation (Environment)", url: "https://theconversation.com/us/environment/articles.atom" },
     { name: "Science News",               url: "https://www.sciencenews.org/feed" },
     { name: "MIT News (Genetics)",        url: "https://news.mit.edu/rss/topic/genetics" },
     { name: "The Transmitter",            url: "https://www.thetransmitter.org/feed/" },
@@ -164,7 +188,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // blogu (2021'den beri yazi yok; podcast'i asagida aktif).
     { name: "Civil Eats",                 url: "https://civileats.com/feed/" },
     { name: "Our World in Data",          url: "https://ourworldindata.org/atom.xml" },
-    { name: "Hobby Farms",                url: "https://www.hobbyfarms.com/feed/" },
     { name: "Botany One",                 url: "https://www.botany.one/rss/" },
     // 2026-11-08 ikinci tur (check-feeds ile dogrulanacak):
     // Agriculture — uluslararasi denge icin (Civil Eats ABD odakli)
@@ -172,9 +195,12 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "CGIAR",                      url: "https://www.cgiar.org/feed/" },
     { name: "Agricology",                 url: "https://agricology.co.uk/feed/" },
     // Livestock & Animals
-    { name: "Mother Earth News",          url: "https://www.motherearthnews.com/feed/" },
-    { name: "Grit",                       url: "https://www.grit.com/feed/" },
-    { name: "Countryside",                url: "https://www.iamcountryside.com/feed/" },
+
+    // 2027-01-01: Cosmos & Physics, Biology, Nature & Biodiversity
+    { name: "Centauri Dreams",            url: "https://www.centauri-dreams.org/feed/" },
+    { name: "Nautilus",                   url: "https://nautil.us/feed/" },
+    { name: "Asimov Press",               url: "https://www.asimov.press/feed" },
+    { name: "The Revelator",              url: "https://therevelator.org/feed/" },
   ],
 
   // Life, Work & Wellbeing
@@ -183,26 +209,31 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Cal Newport",           url: "https://calnewport.com/feed/" },
     { name: "Scott H. Young",        url: "https://www.scotthyoung.com/blog/feed/" },
     { name: "Raptitude",             url: "https://www.raptitude.com/feed/" },
-    { name: "Happier Human",         url: "https://www.happierhuman.com/feed/" },
     { name: "Behavioral Scientist",  url: "https://behavioralscientist.org/feed/" },
     { name: "Aeon",                  url: "https://aeon.co/feed.rss" },
     { name: "The Marginalian",       url: "https://www.themarginalian.org/feed/" },
     { name: "The Gottman Institute", url: "https://www.gottman.com/blog/feed/" },
-    { name: "Tiny Buddha",           url: "https://tinybuddha.com/feed/" },
     { name: "Kendra Nicole",         url: "https://kendranicole.net/feed/" },
     { name: "Gretchen Rubin",        url: "https://gretchenrubin.com/feed/" },
-    { name: "The Positivity Blog",   url: "https://www.positivityblog.com/feed/" },
     { name: "Kellogg Insight",       url: "https://insight.kellogg.northwestern.edu/feed/rss" },
     { name: "Yale News (Social Sciences)", url: "https://news.yale.edu/topics/social-sciences/rss" },
     { name: "James Clear",           url: "https://jamesclear.com/feed" },
     { name: "Ness Labs",             url: "https://nesslabs.com/feed" },
     { name: "Farnam Street",         url: "https://fs.blog/feed/" },
     { name: "The Collector (Travel)", url: "https://www.thecollector.com/travel/rss/" },
+
+    // 2027-01-01: Creativity, Travel & Places, Relationships — liste/jenerik
+    // kişisel gelişim blogları (Happier Human, Tiny Buddha, Positivity Blog) yerine
+    { name: "The Creative Independent", url: "https://thecreativeindependent.com/feed.xml" },
+    { name: "Austin Kleon",             url: "https://austinkleon.com/feed/" },
+    { name: "Roads & Kingdoms",         url: "https://roadsandkingdoms.com/feed/" },
+    { name: "Strong Towns",             url: "https://www.strongtowns.org/journal?format=RSS" },
+    { name: "Greater Good Magazine",    url: "https://greatergood.berkeley.edu/site/rss/articles" },
+    { name: "Reasons to be Cheerful",   url: "https://reasonstobecheerful.world/feed/" },
   ],
 
   // Culture & Style
   culture_style: [
-    { name: "Literary Hub (Arts)",  url: "https://lithub.com/category/newsandculture/art-and-photography/feed/" },
     { name: "Aeon",                 url: "https://aeon.co/feed.rss" },
     { name: "Smithsonian Magazine", url: "https://www.smithsonianmag.com/rss/latest_articles/" },
     { name: "Public Books",         url: "https://www.publicbooks.org/feed/" },
@@ -215,18 +246,26 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Neal Stephenson",      url: "https://nealstephenson.substack.com/feed" },
     { name: "N + 1 Mag",            url: "https://www.nplusonemag.com/feed/" },
     { name: "OUPblog",              url: "https://blog.oup.com/feed/" },
-    { name: "Business of Fashion",  url: "https://www.businessoffashion.com/arc/outboundfeeds/rss/?outputType=xml" },
     { name: "Dazed (Fashion)",      url: "https://www.dazeddigital.com/rss" },
     { name: "Vestoj",               url: "https://vestoj.com/feed/" },
-    { name: "Who What Wear",        url: "https://www.whowhatwear.com/feeds.xml" },
     { name: "Permanent Style",      url: "https://www.permanentstyle.com/feed" },
     { name: "Corporette",           url: "https://corporette.com/feed/" },
     { name: "Heddels",              url: "https://heddels.com/feed" },
-    { name: "Fashionista",          url: "https://fashionista.com/.rss/feed/28e21eb8-20ac-4617-a448-e845081591ca.xml" },
     { name: "Yale News (Arts & Humanities)", url: "https://news.yale.edu/topics/arts-humanities/rss" },
     { name: "Literary Hub",          url: "https://lithub.com/feed/" },
     { name: "The Collector (Art)",     url: "https://www.thecollector.com/art/rss/" },
     { name: "The Collector (Film)",    url: "https://www.thecollector.com/film/rss/" },
+
+    // 2027-01-01: Film & Music, Visual Arts, Literature, Style — ödeme duvarlı (BoF)
+    // ve trend/alışveriş ağırlıklı (Who What Wear, Fashionista) kaynaklar yerine
+    { name: "Bandcamp Daily",          url: "https://daily.bandcamp.com/feed" },
+    { name: "MUBI Notebook",           url: "https://mubi.com/notebook/posts.rss" },
+    { name: "Senses of Cinema",        url: "https://www.sensesofcinema.com/feed/" },
+    { name: "Hyperallergic",           url: "https://hyperallergic.com/feed/" },
+    { name: "DailyArt Magazine",       url: "https://www.dailyartmagazine.com/feed/" },
+    { name: "Los Angeles Review of Books", url: "https://lareviewofbooks.org/feed/" },
+    { name: "Put This On",             url: "https://putthison.com/rss" },
+    { name: "AnOther Magazine",        url: "https://www.anothermag.com/feed" },
   ],
 
   // Philosophy & Ethics
@@ -248,6 +287,13 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "The Ideas Letter",          url: "https://www.theideasletter.org/feed/" },
     { name: "The Collector (Philosophy)",      url: "https://www.thecollector.com/philosophy/rss/" },
    
+
+    // 2027-01-01: Religion, Myth & Belief; Mind & Consciousness; Political Philosophy
+    { name: "The Immanent Frame",        url: "https://tif.ssrc.org/feed/" },
+    { name: "The Revealer",              url: "https://therevealer.org/feed/" },
+    { name: "Stanford Encyclopedia of Philosophy", url: "https://plato.stanford.edu/rss/sep.xml" },
+    { name: "The Brains Blog",           url: "https://philosophyofbrains.com/feed" },
+    { name: "Boston Review",             url: "https://www.bostonreview.net/feed/" },
   ],
 
   // History
@@ -264,11 +310,16 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "On History (IHR)",          url: "https://blog.history.ac.uk/feed/" },
     { name: "World History Encyclopedia",url: "https://www.worldhistory.org/rss2/?lang=en" },
     { name: "Medievalists.net",          url: "https://www.medievalists.net/feed/" },
-    { name: "Active History",            url: "https://feeds.feedburner.com/Activehistoryca" },
+    { name: "Active History",            url: "https://activehistory.ca/feed/" },
     { name: "The Acoup Blog",            url: "https://acoup.blog/feed" },  // history
     { name: "The Collector (History)",   url: "https://www.thecollector.com/history/rss" },  // history
   
    
+
+    // 2027-01-01: Ancient Civilisations, Everyday Life in the Past, Lives
+    { name: "Antigone Journal",          url: "https://antigonejournal.com/feed/" },
+    { name: "Not Even Past",             url: "https://notevenpast.org/feed/" },
+    { name: "Contingent Magazine",       url: "https://contingentmagazine.org/feed/" },
   ],
 
   // Health
@@ -279,17 +330,22 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Undark",                    url: "https://undark.org/feed/" },
     { name: "Fight Aging",               url: "https://www.fightaging.org/feed" },
     { name: "MIT News (Health)",         url: "https://news.mit.edu/rss/topic/health" },
-    { name: "Medical Xpress",            url: "https://medicalxpress.com/rss-feed/" },
-    { name: "News Medical",              url: "https://www.news-medical.net/syndication.axd" },
     { name: "Yale News (Health & Medicine)", url: "https://news.yale.edu/topics/health-medicine/rss" },
     { name: "Nature Medicine",                 url: "https://www.nature.com/nm.rss" },
     { name: "Buck Institute",                  url: "https://www.buckinstitute.org/feed/" },
-    { name: "ScienceDaily (Top Health)", url: "https://www.sciencedaily.com/rss/top/health.xml" },
-    { name: "Patient.info",              url: "https://patient.info/doctor/rss" },
 
     // Removed 2026-08-16: STAT (First Opinion) — abonelik duvari. Feed acikti
     // ama makale sayfalari kayit/odeme istiyor. Domain PAYWALLED_DOMAINS'e de
     // eklendi: aggregator feed'leri statnews.com'a link verirse o da elenir.
+
+    // 2027-01-01: basın bülteni toplayıcıları (Medical Xpress, News Medical,
+    // ScienceDaily, Patient.info) çıkarıldı. Movement & Exercise, Public Health,
+    // Nutrition ve Brain & Neuroscience boşlukları için:
+    { name: "Stronger by Science",       url: "https://www.strongerbyscience.com/feed/" },
+    { name: "KFF Health News",           url: "https://kffhealthnews.org/feed/" },
+    { name: "Think Global Health",       url: "https://www.thinkglobalhealth.org/rss.xml" },
+    { name: "Food Politics",             url: "https://www.foodpolitics.com/feed/" },
+    { name: "The Transmitter",           url: "https://www.thetransmitter.org/feed/" },
   ],
 
 };
@@ -441,13 +497,14 @@ export const PODCAST_SOURCES: Record<string, { name: string; url: string }[]> = 
 export const SUNDAY_SOURCES: { name: string; url: string }[] = [
   { name: "The MIT Press Reader",  url: "https://thereader.mitpress.mit.edu/feed/" },
   { name: "Colossal",              url: "https://www.thisiscolossal.com/feed/" },
-  { name: "Medievalists.net",      url: "https://www.medievalists.net/feed/" },
   { name: "Shakespeare & Beyond",  url: "https://www.folger.edu/blogs/shakespeare-and-beyond/feed/" },
   { name: "The History Blog",      url: "https://www.thehistoryblog.com/feed" },
   { name: "Disegno",               url: "https://disegnojournal.com/newsfeed?format=rss" },
   { name: "Atlas Obscura",         url: "https://www.atlasobscura.com/feeds/latest" },
   { name: "Taste",                 url: "https://tastecooking.com/feed/" },
-  { name: "Hakai Magazine",        url: "https://hakaimagazine.com/feed/" },
+  // 2027-01-01: Hakai Magazine (Aralık 2024'te kapandı) ve Medievalists.net (hafta
+  // içi history'de de var — SUNDAY kuralı) çıkarıldı.
+  { name: "The Pudding",           url: "https://pudding.cool/feed/index.xml" },
 ];
 
 export const SUNDAY_PODCAST_SOURCES: { name: string; url: string }[] = [
