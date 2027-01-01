@@ -105,7 +105,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01: AWS'den tarayıcı UA'sıyla 403/HTML dönüyordu; fetchRSSFeed
     // artık bot UA'sıyla tekrar deniyor (CloudShell'de 200 doğrulandı).
     { name: "The New Stack",            url: "https://thenewstack.io/feed/" },
-    // 2027-01-01 ikinci tur — boşluk kapatma adayları (CloudShell check-feeds ile doğrulanacak)
+    // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "The Next Platform",         url: "https://www.nextplatform.com/feed" },
     { name: "Semiconductor Engineering", url: "https://semiengineering.com/feed" },
   ],
@@ -133,13 +133,8 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // artık bot UA'sıyla tekrar deniyor (CloudShell'de 200 doğrulandı).
     { name: "LSE European Politics and Policy", url: "https://feeds.feedburner.com/Europp" },
     { name: "LSE IR Blog",                      url: "https://blogs.lse.ac.uk/internationalrelations/feed/" },
-    // 2027-01-01 ikinci tur — boşluk kapatma adayları (CloudShell check-feeds ile doğrulanacak)
+    // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Fulcrum (ISEAS)",                  url: "https://fulcrum.sg/feed/" },
-    { name: "38 North",                         url: "https://www.38north.org/feed/" },
-    { name: "9DASHLINE",                        url: "https://www.9dashline.com/feed" },
-    { name: "PONARS Eurasia",                   url: "https://www.ponarseurasia.org/feed/" },
-    { name: "Russia Matters",                   url: "https://www.russiamatters.org/rss.xml" },
-    { name: "Carnegie Endowment",               url: "https://carnegieendowment.org/rss/solr/?fa=analysis" },
   ],
 
   // Business & Economics
@@ -167,10 +162,8 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // artık bot UA'sıyla tekrar deniyor (CloudShell'de 200 doğrulandı).
     { name: "Knowledge at Wharton",  url: "https://knowledge.wharton.upenn.edu/feed/" },
     { name: "Econlib",               url: "https://www.econlib.org/feed/" },
-    // 2027-01-01 ikinci tur — boşluk kapatma adayları (CloudShell check-feeds ile doğrulanacak)
+    // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Not Boring",            url: "https://www.notboring.co/feed" },
-    { name: "Benedict Evans",        url: "https://www.ben-evans.com/benedictevans?format=rss" },
-    { name: "Bits about Money",      url: "https://www.bitsaboutmoney.com/archive/rss/" },
   ],
 
   // Science & Environment
@@ -243,8 +236,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01: bot UA fallback ile tekrar deneniyor (check-feeds ile doğrula).
     { name: "Farnam Street",         url: "https://fs.blog/feed/" },
     { name: "Greater Good Magazine", url: "https://greatergood.berkeley.edu/site/rss/articles" },
-    // 2027-01-01 ikinci tur — boşluk kapatma adayları (CloudShell check-feeds ile doğrulanacak)
-    { name: "Strong Towns",          url: "https://www.strongtowns.org/journal?format=RSS" },
+    // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Escaping Flatland",     url: "https://www.henrikkarlsson.xyz/feed" },
     { name: "Craig Mod",             url: "https://craigmod.com/index.xml" },
   ],
@@ -266,7 +258,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Dazed (Fashion)",      url: "https://www.dazeddigital.com/rss" },
     { name: "Vestoj",               url: "https://vestoj.com/feed/" },
     { name: "Permanent Style",      url: "https://www.permanentstyle.com/feed" },
-    { name: "Corporette",           url: "https://corporette.com/feed/" },
     { name: "Heddels",              url: "https://heddels.com/feed" },
     { name: "Yale News (Arts & Humanities)", url: "https://news.yale.edu/topics/arts-humanities/rss" },
     { name: "Literary Hub",          url: "https://lithub.com/feed/" },
@@ -279,10 +270,8 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "MUBI Notebook",           url: "https://mubi.com/notebook/posts.rss" },
     { name: "DailyArt Magazine",       url: "https://www.dailyartmagazine.com/feed/" },
     { name: "AnOther Magazine",        url: "https://www.anothermag.com/feed" },
-    // 2027-01-01 ikinci tur — boşluk kapatma adayları (CloudShell check-feeds ile doğrulanacak)
+    // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Design Observer",         url: "https://designobserver.com/feed/" },
-    { name: "It's Nice That",          url: "https://www.itsnicethat.com/rss/index.rss" },
-    { name: "Bright Wall/Dark Room",   url: "https://www.brightwalldarkroom.com/feed/" },
     { name: "Electric Literature",     url: "https://electricliterature.com/feed/" },
   ],
 
@@ -309,7 +298,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "The Immanent Frame",        url: "https://tif.ssrc.org/feed/" },
     { name: "The Revealer",              url: "https://therevealer.org/feed/" },
     { name: "Stanford Encyclopedia of Philosophy", url: "https://plato.stanford.edu/rss/sep.xml" },
-    // 2027-01-01 ikinci tur — boşluk kapatma adayları (CloudShell check-feeds ile doğrulanacak)
+    // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Crooked Timber",            url: "https://crookedtimber.org/feed/" },
     { name: "The Splintered Mind",       url: "https://schwitzsplinters.blogspot.com/feeds/posts/default" },
     { name: "The New Atlantis",          url: "https://www.thenewatlantis.com/feed" },
@@ -350,26 +339,29 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Fight Aging",               url: "https://www.fightaging.org/feed" },
     { name: "MIT News (Health)",         url: "https://news.mit.edu/rss/topic/health" },
     { name: "Yale News (Health & Medicine)", url: "https://news.yale.edu/topics/health-medicine/rss" },
-    { name: "Nature Medicine",                 url: "https://www.nature.com/nm.rss" },
     { name: "Buck Institute",                  url: "https://www.buckinstitute.org/feed/" },
 
     // Removed 2026-08-16: STAT (First Opinion) — abonelik duvari. Feed acikti
     // ama makale sayfalari kayit/odeme istiyor. Domain PAYWALLED_DOMAINS'e de
     // eklendi: aggregator feed'leri statnews.com'a link verirse o da elenir.
 
+    // 2027-01-01 ikinci tur elenenler (AWS'den 403/404/HTML ya da bayat):
+    // Speaking of Medicine (PLOS), Precision Nutrition (66 gün), 38 North,
+    // 9DASHLINE, PONARS Eurasia (arşivlendi), Russia Matters, Carnegie,
+    // Benedict Evans (119 gün), Bits about Money (245 gün), Strong Towns,
+    // It's Nice That, Bright Wall/Dark Room, Corporette (AWS'den 403).
+    // Nature Medicine: çoğu makale abonelik duvarlı; Ground Truths/BJSM geldi.
     // 2027-01-01: basın bülteni toplayıcıları (Medical Xpress, News Medical,
     // ScienceDaily, Patient.info) çıkarıldı. Movement & Exercise, Public Health,
     // Nutrition ve Brain & Neuroscience boşlukları için:
     { name: "KFF Health News",           url: "https://kffhealthnews.org/feed/" },
     { name: "The Transmitter",           url: "https://www.thetransmitter.org/feed/" },
-    // 2027-01-01 ikinci tur — boşluk kapatma adayları (CloudShell check-feeds ile doğrulanacak)
+    // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "MySportScience",            url: "https://www.mysportscience.com/blog-feed.xml" },
     { name: "BJSM Blog",                 url: "https://blogs.bmj.com/bjsm/feed/" },
     { name: "Barbell Medicine",          url: "https://www.barbellmedicine.com/feed/" },
     { name: "Ground Truths",             url: "https://erictopol.substack.com/feed" },
-    { name: "Precision Nutrition",       url: "https://www.precisionnutrition.com/feed" },
     { name: "Public Health Post",        url: "https://www.publichealthpost.org/feed/" },
-    { name: "Speaking of Medicine (PLOS)", url: "https://speakingofmedicine.plos.org/feed/" },
   ],
 
 };
