@@ -145,7 +145,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Works in Progress",     url: "https://worksinprogress.co/rss.xml" },
     { name: "Conversable Economist", url: "https://conversableeconomist.com/feed/" },
     { name: "VoxEU (CEPR)",          url: "https://cepr.org/rss/vox-content" },
-    { name: "FRED Blog",             url: "https://fredblog.stlouisfed.org/feed/" },
+    { name: "FRED Blog",             url: "https://fred.stlouisfed.org/blog/rss/" },
     { name: "The Big Picture",       url: "https://ritholtz.com/feed/" },
     { name: "Yale News (Business)", url: "https://news.yale.edu/topics/business/rss" },
 
