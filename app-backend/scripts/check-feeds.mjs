@@ -130,14 +130,15 @@ const SOURCE_FILE =
 const CATEGORY_FILE_CANDIDATES = [
   getArg("categories"),
 
+  // app-backend/shared önce: yanlış adayın ENOENT'i CONFIG NOTES'a düşmesin.
   path.resolve(
     __dirname,
-    "../../shared/categories.ts",
+    "../shared/categories.ts",
   ),
 
   path.resolve(
     __dirname,
-    "../shared/categories.ts",
+    "../../shared/categories.ts",
   ),
 ].filter(Boolean);
 

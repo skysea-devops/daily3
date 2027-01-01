@@ -328,7 +328,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // ScienceDaily, Patient.info) çıkarıldı. Movement & Exercise, Public Health,
     // Nutrition ve Brain & Neuroscience boşlukları için:
     { name: "KFF Health News",           url: "https://kffhealthnews.org/feed/" },
-    { name: "Food Politics",             url: "https://www.foodpolitics.com/feed/" },
     { name: "The Transmitter",           url: "https://www.thetransmitter.org/feed/" },
   ],
 
