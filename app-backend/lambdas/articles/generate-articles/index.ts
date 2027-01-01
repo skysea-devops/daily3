@@ -93,7 +93,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // Cybersecurity & Privacy, Hardware & Computing, AI.
     // Çıkarılan kırık kaynaklar: ACM Queue (410). Runner'dan 403/404 dönen
     // aday kaynaklardan yerelde 200 dönenler denendi: Klement eklendi; The Chip
-    // Letter (58 gün bayat) ve Greater Good (AWS'den 403) sonra çıkarıldı; yerelde de 403 verenler (East Asia Forum, Eurasianet,
+    // Letter (58 gün bayat) sonra çıkarıldı; yerelde de 403 verenler (East Asia Forum, Eurasianet,
     // Senses of Cinema, LARB, Brains Blog, Boston Review) eklenmedi.
     { name: "Schneier on Security",     url: "https://www.schneier.com/feed/atom/" },
     { name: "EFF Deeplinks",            url: "https://www.eff.org/rss/updates.xml" },
@@ -102,6 +102,9 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "One Useful Thing",         url: "https://www.oneusefulthing.org/feed" },
     { name: "Asterisk Magazine",        url: "https://asteriskmag.com/feed" },
     { name: "Construction Physics",     url: "https://www.construction-physics.com/feed" },
+    // 2027-01-01: AWS'den tarayıcı UA'sıyla 403/HTML dönüyordu; fetchRSSFeed
+    // artık bot UA'sıyla tekrar deniyor (CloudShell'de 200 doğrulandı).
+    { name: "The New Stack",            url: "https://thenewstack.io/feed/" },
   ],
 
   // Geopolitics & Security
@@ -109,8 +112,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
   // ABD IC siyaseti/hukuku agirlikli. Kategori etiketi "Geopolitics & Security"
   // devletler arasi strateji vaat ediyor; ic siyaset o vaadi bozuyordu.
   geopolitics: [
-    // 2027-01-01: LSE European Politics and Policy ve LSE IR Blog çıkarıldı —
-    // feed adresleri AWS'den (CloudShell) de RSS yerine HTML dönüyor.
     { name: "Atlantic Council",                 url: "https://www.atlanticcouncil.org/feed/" },
     { name: "Responsible Statecraft",           url: "https://responsiblestatecraft.org/feeds/feed.rss" },
     { name: "ECFR",                             url: "https://ecfr.eu/feed/" },
@@ -125,11 +126,14 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
 
     // 2027-01-01: Middle East, Asia & the Pacific, Russia & Eurasia boşlukları
     { name: "New Lines Magazine",               url: "https://newlinesmag.com/feed/" },
+    // 2027-01-01: AWS'den tarayıcı UA'sıyla 403/HTML dönüyordu; fetchRSSFeed
+    // artık bot UA'sıyla tekrar deniyor (CloudShell'de 200 doğrulandı).
+    { name: "LSE European Politics and Policy", url: "https://feeds.feedburner.com/Europp" },
+    { name: "LSE IR Blog",                      url: "https://blogs.lse.ac.uk/internationalrelations/feed/" },
   ],
 
   // Business & Economics
   business_economics: [
-    // 2027-01-01: Knowledge at Wharton ve Econlib çıkarıldı — AWS'den de 403.
 
     { name: "Noema Magazine",        url: "https://www.noemamag.com/?feed=noemarss" },
     { name: "Fast Company",          url: "https://www.fastcompany.com/latest/rss" },
@@ -149,6 +153,10 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "A Wealth of Common Sense", url: "https://awealthofcommonsense.com/feed/" },
     { name: "Klement on Investing",     url: "https://klementoninvesting.substack.com/feed" },
     { name: "Behavioural Investment",   url: "https://behaviouralinvestment.com/feed/" },
+    // 2027-01-01: AWS'den tarayıcı UA'sıyla 403/HTML dönüyordu; fetchRSSFeed
+    // artık bot UA'sıyla tekrar deniyor (CloudShell'de 200 doğrulandı).
+    { name: "Knowledge at Wharton",  url: "https://knowledge.wharton.upenn.edu/feed/" },
+    { name: "Econlib",               url: "https://www.econlib.org/feed/" },
   ],
 
   // Science & Environment
@@ -199,7 +207,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
 
   // Life, Work & Wellbeing
   life_work: [
-    // 2027-01-01: Farnam Street çıkarıldı — AWS'den (CloudShell) de 403.
     { name: "Psyche (Aeon)",         url: "https://psyche.co/feed.rss" },
     { name: "Cal Newport",           url: "https://calnewport.com/feed/" },
     { name: "Scott H. Young",        url: "https://www.scotthyoung.com/blog/feed/" },
@@ -219,6 +226,9 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // kişisel gelişim blogları (Happier Human, Tiny Buddha, Positivity Blog) yerine
     { name: "The Creative Independent", url: "https://thecreativeindependent.com/feed.xml" },
     { name: "Reasons to be Cheerful",   url: "https://reasonstobecheerful.world/feed/" },
+    // 2027-01-01: bot UA fallback ile tekrar deneniyor (check-feeds ile doğrula).
+    { name: "Farnam Street",         url: "https://fs.blog/feed/" },
+    { name: "Greater Good Magazine", url: "https://greatergood.berkeley.edu/site/rss/articles" },
   ],
 
   // Culture & Style
@@ -845,23 +855,45 @@ function formatDuration(raw: string): string {
   return minutes > 0 ? `${minutes} min` : "";
 }
 
+// Tarayıcı UA'sı: Aeon/NYT/The Conversation/Knowable gibi yayıncılar bot
+// UA'larını 403 ile engelliyor. Tarayıcı gibi görünmek feed başarısını artırır.
+const BROWSER_UA =
+  "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36";
+
+// Açık bot kimliği. 2027-01-01: The New Stack, Knowledge at Wharton, Econlib,
+// LSE blogları ve Farnam Street AWS IP'sinden gelen "Chrome" UA'sını bot
+// koruması (Cloudflare vb.) ile 403/HTML challenge'a düşürüyor; aynı istek
+// dürüst bir bot UA'sıyla 200 dönüyor (CloudShell'de doğrulandı). Datacenter
+// IP + tarayıcı UA'sı tipik bot imzası sayılıyor.
+const BOT_UA = "Mozilla/5.0 (compatible; CoglettaFeedBot/1.0; +https://cogletta.com)";
+
+const FEED_ACCEPT =
+  "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.7";
+
+/** Feed yerine bot-challenge sayfası mı döndü? (403/401/406 ya da HTML gövde) */
+function looksBlocked(res: Response): boolean {
+  if ([401, 403, 406].includes(res.status)) return true;
+  const ct = res.headers.get("content-type") ?? "";
+  return res.ok && /text\/html/i.test(ct);
+}
+
+async function fetchFeedWithUA(url: string, ua: string): Promise<Response> {
+  return fetch(url, {
+    headers: { "User-Agent": ua, Accept: FEED_ACCEPT, "Accept-Language": "en-US,en;q=0.9" },
+    signal: AbortSignal.timeout(8000),
+  });
+}
+
 export async function fetchRSSFeed(source: {
   name: string;
   url: string;
 }): Promise<RSSItem[]> {
-  const res = await fetch(source.url, {
-    headers: {
-      // Gerçek tarayıcı UA'sı: Aeon/NYT/The Conversation/Knowable gibi yayıncılar
-      // bot UA'larını 403 ile engelliyor. Tarayıcı gibi görünmek feed başarısını
-      // ciddi artırır.
-      "User-Agent":
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
-      Accept:
-        "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, text/html;q=0.8, */*;q=0.7",
-      "Accept-Language": "en-US,en;q=0.9",
-    },
-    signal: AbortSignal.timeout(8000),
-  });
+  // Önce tarayıcı UA'sı; engellenirse bir kez açık bot UA'sıyla tekrar dene.
+  let res = await fetchFeedWithUA(source.url, BROWSER_UA);
+  if (looksBlocked(res)) {
+    await res.body?.cancel().catch(() => {});
+    res = await fetchFeedWithUA(source.url, BOT_UA);
+  }
   if (!res.ok) {
     // GOVDEYI KAPATMADAN THROW ETME.
     //
