@@ -135,15 +135,12 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "LSE IR Blog",                      url: "https://blogs.lse.ac.uk/internationalrelations/feed/" },
     // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Fulcrum (ISEAS)",                  url: "https://fulcrum.sg/feed/" },
-    // 2027-01-01 üçüncü tur — adaylar (CloudShell check-feeds --deep ile doğrulanacak)
+    // 2027-01-01 üçüncü tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "OSW (Centre for Eastern Studies)", url: "https://www.osw.waw.pl/en/rss.xml" },
-    { name: "Jamestown Foundation",             url: "https://jamestown.org/feed/" },
     { name: "Bellingcat",                       url: "https://www.bellingcat.com/feed/" },
-    { name: "ChinaTalk",                        url: "https://www.chinatalk.media/feed" },
     { name: "Pekingnology",                     url: "https://pekingnology.substack.com/feed" },
     { name: "Chatham House (Expert Comment)",   url: "https://www.chathamhouse.org/path/83/feed.xml" },
     { name: "International Crisis Group",       url: "https://www.crisisgroup.org/rss" },
-    { name: "E-International Relations",        url: "https://www.e-ir.info/feed/" },
   ],
 
   // Business & Economics
@@ -173,11 +170,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Econlib",               url: "https://www.econlib.org/feed/" },
     // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Not Boring",            url: "https://www.notboring.co/feed" },
-    // 2027-01-01 üçüncü tur — adaylar (CloudShell check-feeds --deep ile doğrulanacak)
-    { name: "First Round Review",    url: "https://firstround.com/review/feed.xml" },
-    { name: "Net Interest",          url: "https://www.netinterest.co/feed" },
-    { name: "Apricitas Economics",   url: "https://www.apricitas.io/feed" },
-    { name: "Every (Chain of Thought)", url: "https://every.to/chain-of-thought/feed.xml" },
+    // 2027-01-01 üçüncü tur — CloudShell check-feeds --deep ile doğrulandı
   ],
 
   // Science & Environment
@@ -253,8 +246,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Escaping Flatland",     url: "https://www.henrikkarlsson.xyz/feed" },
     { name: "Craig Mod",             url: "https://craigmod.com/index.xml" },
-    // 2027-01-01 üçüncü tur — adaylar (CloudShell check-feeds --deep ile doğrulanacak)
-    { name: "Places Journal",        url: "https://placesjournal.org/feed/" },
+    // 2027-01-01 üçüncü tur — CloudShell check-feeds --deep ile doğrulandı
   ],
 
   // Culture & Style
@@ -289,7 +281,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Design Observer",         url: "https://designobserver.com/feed/" },
     { name: "Electric Literature",     url: "https://electricliterature.com/feed/" },
-    // 2027-01-01 üçüncü tur — adaylar (CloudShell check-feeds --deep ile doğrulanacak)
+    // 2027-01-01 üçüncü tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Film Comment",            url: "https://www.filmcomment.com/feed/" },
     { name: "Letterboxd Journal",      url: "https://letterboxd.com/journal/rss/" },
     { name: "Blackbird Spyplane",      url: "https://www.blackbirdspyplane.com/feed" },
@@ -372,6 +364,10 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // Benedict Evans (119 gün), Bits about Money (245 gün), Strong Towns,
     // It's Nice That, Bright Wall/Dark Room, Corporette (AWS'den 403).
     // Nature Medicine: çoğu makale abonelik duvarlı; Ground Truths/BJSM geldi.
+    // 2027-01-01 üçüncü tur elenenler: Jamestown (403), E-IR (HTML), Harvard
+    // Health (404), First Round Review (404), Every (404), Places Journal (403),
+    // Apricitas (67 gün); ChinaTalk ve Net Interest (örnek yazılar ~600 karakter,
+    // ücretli Substack riski); The History Bureau podcast (350 gün).
     // 2027-01-01: basın bülteni toplayıcıları (Medical Xpress, News Medical,
     // ScienceDaily, Patient.info) çıkarıldı. Movement & Exercise, Public Health,
     // Nutrition ve Brain & Neuroscience boşlukları için:
@@ -383,8 +379,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Barbell Medicine",          url: "https://www.barbellmedicine.com/feed/" },
     { name: "Ground Truths",             url: "https://erictopol.substack.com/feed" },
     { name: "Public Health Post",        url: "https://www.publichealthpost.org/feed/" },
-    // 2027-01-01 üçüncü tur — adaylar (CloudShell check-feeds --deep ile doğrulanacak)
-    { name: "Harvard Health Blog",       url: "https://www.health.harvard.edu/blog/feed" },
+    // 2027-01-01 üçüncü tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Your Local Epidemiologist", url: "https://yourlocalepidemiologist.substack.com/feed" },
     { name: "The Mental Elf",            url: "https://www.nationalelfservice.net/mental-health/feed/" },
   ],
@@ -420,7 +415,7 @@ export const PODCAST_SOURCES: Record<string, { name: string; url: string }[]> = 
     { name: "Trend Lines (WPR)",                    url: "https://feeds.simplecast.com/2cd8WWLc" },
     { name: "Modern War Institute",                 url: "https://mwi.westpoint.edu/category/podcasts/feed/" },
     { name: "Horns of a Dilemma",                   url: "https://rss.libsyn.com/shows/116143/destinations/662418.xml" },
-    // 2027-01-01 üçüncü tur — podcast adayları (doğrulanacak)
+    // 2027-01-01 üçüncü tur — podcast (doğrulandı)
     { name: "The Naked Pravda (Meduza)",            url: "https://meduza.io/rss/en/podcasts/the-naked-pravda" },
   ],
 
@@ -497,7 +492,7 @@ export const PODCAST_SOURCES: Record<string, { name: string; url: string }[]> = 
     { name: "Mindscape",                   url: "https://rss.libsyn.com/shows/604590/destinations/5264190.xml" },
     { name: "The Gray Area",               url: "https://feeds.megaphone.fm/VMP5705694065" },
     { name: "Off the Page (Columbia UP)",  url: "https://feeds.megaphone.fm/NBN2998548382" },
-    // 2027-01-01 üçüncü tur — podcast adayları (doğrulanacak)
+    // 2027-01-01 üçüncü tur — podcast (doğrulandı)
     { name: "History of Philosophy Without Any Gaps", url: "https://feed.podbean.com/hopwag/feed.xml" },
     { name: "Philosophize This!",          url: "https://feeds.megaphone.fm/QCD6036500916" },
     { name: "Hi-Phi Nation",               url: "https://feeds.acast.com/public/shows/hi-phi-nation" },
@@ -512,7 +507,8 @@ export const PODCAST_SOURCES: Record<string, { name: string; url: string }[]> = 
 
   { name: "The Rest Is History",        url: "https://feeds.megaphone.fm/GLT4787413333" },
   { name: "The Ancients",               url: "https://access.acast.com/rss/f2925f7a-eb08-471a-9958-387cb5ee6353" },
-  { name: "The History Bureau",         url: "https://podcasts.files.bbci.co.uk/m002q5dk.rss" },
+  // 2027-01-01 üçüncü tur
+  { name: "Empire: World History",      url: "https://feeds.megaphone.fm/empirepodcast" },
 ],
 
   // Health
@@ -526,11 +522,10 @@ export const PODCAST_SOURCES: Record<string, { name: string; url: string }[]> = 
   
     // 2027-01-01: Movement/beslenme tarafı için (science_environment ile ortak)
     { name: "Huberman Lab",                               url: "https://feeds.megaphone.fm/hubermanlab" },
-    // 2027-01-01 üçüncü tur — podcast adayları (doğrulanacak)
+    // 2027-01-01 üçüncü tur — podcast (doğrulandı)
     { name: "Sigma Nutrition Radio",                      url: "https://sigmanutrition.libsyn.com/rss" },
     { name: "The Body of Evidence",                       url: "https://thebodyofevidence.libsyn.com/rss" },
-    // 2027-01-01 üçüncü tur — podcast adayları (doğrulanacak)
-  { name: "Empire: World History",      url: "https://feeds.megaphone.fm/empirepodcast" },
+    // 2027-01-01 üçüncü tur — podcast (doğrulandı)
   ],
 
 };
