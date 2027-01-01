@@ -135,6 +135,15 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "LSE IR Blog",                      url: "https://blogs.lse.ac.uk/internationalrelations/feed/" },
     // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Fulcrum (ISEAS)",                  url: "https://fulcrum.sg/feed/" },
+    // 2027-01-01 üçüncü tur — adaylar (CloudShell check-feeds --deep ile doğrulanacak)
+    { name: "OSW (Centre for Eastern Studies)", url: "https://www.osw.waw.pl/en/rss.xml" },
+    { name: "Jamestown Foundation",             url: "https://jamestown.org/feed/" },
+    { name: "Bellingcat",                       url: "https://www.bellingcat.com/feed/" },
+    { name: "ChinaTalk",                        url: "https://www.chinatalk.media/feed" },
+    { name: "Pekingnology",                     url: "https://pekingnology.substack.com/feed" },
+    { name: "Chatham House (Expert Comment)",   url: "https://www.chathamhouse.org/path/83/feed.xml" },
+    { name: "International Crisis Group",       url: "https://www.crisisgroup.org/rss" },
+    { name: "E-International Relations",        url: "https://www.e-ir.info/feed/" },
   ],
 
   // Business & Economics
@@ -164,6 +173,11 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Econlib",               url: "https://www.econlib.org/feed/" },
     // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Not Boring",            url: "https://www.notboring.co/feed" },
+    // 2027-01-01 üçüncü tur — adaylar (CloudShell check-feeds --deep ile doğrulanacak)
+    { name: "First Round Review",    url: "https://firstround.com/review/feed.xml" },
+    { name: "Net Interest",          url: "https://www.netinterest.co/feed" },
+    { name: "Apricitas Economics",   url: "https://www.apricitas.io/feed" },
+    { name: "Every (Chain of Thought)", url: "https://every.to/chain-of-thought/feed.xml" },
   ],
 
   // Science & Environment
@@ -239,6 +253,8 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Escaping Flatland",     url: "https://www.henrikkarlsson.xyz/feed" },
     { name: "Craig Mod",             url: "https://craigmod.com/index.xml" },
+    // 2027-01-01 üçüncü tur — adaylar (CloudShell check-feeds --deep ile doğrulanacak)
+    { name: "Places Journal",        url: "https://placesjournal.org/feed/" },
   ],
 
   // Culture & Style
@@ -273,6 +289,11 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01 ikinci tur — CloudShell check-feeds --deep ile doğrulandı
     { name: "Design Observer",         url: "https://designobserver.com/feed/" },
     { name: "Electric Literature",     url: "https://electricliterature.com/feed/" },
+    // 2027-01-01 üçüncü tur — adaylar (CloudShell check-feeds --deep ile doğrulanacak)
+    { name: "Film Comment",            url: "https://www.filmcomment.com/feed/" },
+    { name: "Letterboxd Journal",      url: "https://letterboxd.com/journal/rss/" },
+    { name: "Blackbird Spyplane",      url: "https://www.blackbirdspyplane.com/feed" },
+    { name: "Dezeen (Design)",         url: "https://www.dezeen.com/category/design/feed/" },
   ],
 
   // Philosophy & Ethics
@@ -362,6 +383,10 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Barbell Medicine",          url: "https://www.barbellmedicine.com/feed/" },
     { name: "Ground Truths",             url: "https://erictopol.substack.com/feed" },
     { name: "Public Health Post",        url: "https://www.publichealthpost.org/feed/" },
+    // 2027-01-01 üçüncü tur — adaylar (CloudShell check-feeds --deep ile doğrulanacak)
+    { name: "Harvard Health Blog",       url: "https://www.health.harvard.edu/blog/feed" },
+    { name: "Your Local Epidemiologist", url: "https://yourlocalepidemiologist.substack.com/feed" },
+    { name: "The Mental Elf",            url: "https://www.nationalelfservice.net/mental-health/feed/" },
   ],
 
 };
@@ -395,6 +420,8 @@ export const PODCAST_SOURCES: Record<string, { name: string; url: string }[]> = 
     { name: "Trend Lines (WPR)",                    url: "https://feeds.simplecast.com/2cd8WWLc" },
     { name: "Modern War Institute",                 url: "https://mwi.westpoint.edu/category/podcasts/feed/" },
     { name: "Horns of a Dilemma",                   url: "https://rss.libsyn.com/shows/116143/destinations/662418.xml" },
+    // 2027-01-01 üçüncü tur — podcast adayları (doğrulanacak)
+    { name: "The Naked Pravda (Meduza)",            url: "https://meduza.io/rss/en/podcasts/the-naked-pravda" },
   ],
 
   // Business & Economics
@@ -470,6 +497,10 @@ export const PODCAST_SOURCES: Record<string, { name: string; url: string }[]> = 
     { name: "Mindscape",                   url: "https://rss.libsyn.com/shows/604590/destinations/5264190.xml" },
     { name: "The Gray Area",               url: "https://feeds.megaphone.fm/VMP5705694065" },
     { name: "Off the Page (Columbia UP)",  url: "https://feeds.megaphone.fm/NBN2998548382" },
+    // 2027-01-01 üçüncü tur — podcast adayları (doğrulanacak)
+    { name: "History of Philosophy Without Any Gaps", url: "https://feed.podbean.com/hopwag/feed.xml" },
+    { name: "Philosophize This!",          url: "https://feeds.megaphone.fm/QCD6036500916" },
+    { name: "Hi-Phi Nation",               url: "https://feeds.acast.com/public/shows/hi-phi-nation" },
   ],
 
   // History
@@ -495,6 +526,11 @@ export const PODCAST_SOURCES: Record<string, { name: string; url: string }[]> = 
   
     // 2027-01-01: Movement/beslenme tarafı için (science_environment ile ortak)
     { name: "Huberman Lab",                               url: "https://feeds.megaphone.fm/hubermanlab" },
+    // 2027-01-01 üçüncü tur — podcast adayları (doğrulanacak)
+    { name: "Sigma Nutrition Radio",                      url: "https://sigmanutrition.libsyn.com/rss" },
+    { name: "The Body of Evidence",                       url: "https://thebodyofevidence.libsyn.com/rss" },
+    // 2027-01-01 üçüncü tur — podcast adayları (doğrulanacak)
+  { name: "Empire: World History",      url: "https://feeds.megaphone.fm/empirepodcast" },
   ],
 
 };
@@ -535,6 +571,9 @@ export const SUNDAY_PODCAST_SOURCES: { name: string; url: string }[] = [
   { name: "Twenty Thousand Hertz",   url: "https://feeds.megaphone.fm/20k" },
   { name: "Decoder Ring",            url: "https://feeds.acast.com/public/shows/696572d375c092ac4e159c27" },
   { name: "The Sporkful",            url: "https://feeds.simplecast.com/n91GPFY5" },
+  // 2027-01-01 üçüncü tur (hafta içi haritalarda yok — SUNDAY kuralı):
+  { name: "Ologies with Alie Ward",  url: "https://feeds.simplecast.com/FO6kxYGj" },
+  { name: "Cautionary Tales with Tim Harford", url: "https://omny.fm/shows/cautionary-tales-with-tim-harford/playlists/podcast.rss" },
 ];
 
 /**
