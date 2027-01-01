@@ -1,0 +1,56 @@
+# Kaynak sağlık kontrolü (elle çalıştırılır).
+# app-backend/scripts/check-feeds.mjs'i GitHub runner'ında çalıştırır:
+# feed erişimi, yaş penceresi ve (--deep) makale gövdesi / ödeme duvarı.
+#
+# Actions → "Check feeds" → Run workflow
+#   only : technology | geopolitics | ... | sunday | boş = hepsi
+#   kind : article | podcast | sunday | boş = hepsi
+name: Check feeds
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Kategori (boş = hepsi)"
+        required: false
+        default: ""
+      kind:
+        description: "article | podcast | sunday (boş = hepsi)"
+        required: false
+        default: "article"
+      deep:
+        description: "Makale gövdesi / paywall kontrolü (--deep)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app-backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run check-feeds
+        env:
+          ONLY: ${{ inputs.only }}
+          KIND: ${{ inputs.kind }}
+          DEEP: ${{ inputs.deep }}
+        run: |
+          ARGS=()
+          [ -n "$ONLY" ] && ARGS+=("--only=$ONLY")
+          [ -n "$KIND" ] && ARGS+=("--kind=$KIND")
+          [ "$DEEP" = "true" ] && ARGS+=("--deep")
+          node scripts/check-feeds.mjs "${ARGS[@]}" | tee check-feeds.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: check-feeds-report
+          path: app-backend/check-feeds.txt
