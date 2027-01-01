@@ -92,8 +92,8 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01: kaynak denetimi (check-feeds --deep ile doğrulandı) —
     // Cybersecurity & Privacy, Hardware & Computing, AI.
     // Çıkarılan kırık kaynaklar: ACM Queue (410). Runner'dan 403/404 dönen
-    // aday kaynaklardan yerelde 200 dönenler (The Chip Letter, Klement, Greater
-    // Good) eklendi; yerelde de 403 verenler (East Asia Forum, Eurasianet,
+    // aday kaynaklardan yerelde 200 dönenler denendi: Klement eklendi; The Chip
+    // Letter (58 gün bayat) ve Greater Good (AWS'den 403) sonra çıkarıldı; yerelde de 403 verenler (East Asia Forum, Eurasianet,
     // Senses of Cinema, LARB, Brains Blog, Boston Review) eklenmedi.
     { name: "Schneier on Security",     url: "https://www.schneier.com/feed/atom/" },
     { name: "EFF Deeplinks",            url: "https://www.eff.org/rss/updates.xml" },
@@ -199,6 +199,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
 
   // Life, Work & Wellbeing
   life_work: [
+    // 2027-01-01: Farnam Street çıkarıldı — AWS'den (CloudShell) de 403.
     { name: "Psyche (Aeon)",         url: "https://psyche.co/feed.rss" },
     { name: "Cal Newport",           url: "https://calnewport.com/feed/" },
     { name: "Scott H. Young",        url: "https://www.scotthyoung.com/blog/feed/" },
@@ -212,13 +213,11 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Kellogg Insight",       url: "https://insight.kellogg.northwestern.edu/feed/rss" },
     { name: "Yale News (Social Sciences)", url: "https://news.yale.edu/topics/social-sciences/rss" },
     { name: "Ness Labs",             url: "https://nesslabs.com/feed" },
-    { name: "Farnam Street",         url: "https://fs.blog/feed/" },
     { name: "The Collector (Travel)", url: "https://www.thecollector.com/travel/rss/" },
 
     // 2027-01-01: Creativity, Travel & Places, Relationships — liste/jenerik
     // kişisel gelişim blogları (Happier Human, Tiny Buddha, Positivity Blog) yerine
     { name: "The Creative Independent", url: "https://thecreativeindependent.com/feed.xml" },
-    { name: "Greater Good Magazine",    url: "https://greatergood.berkeley.edu/site/rss/articles" },
     { name: "Reasons to be Cheerful",   url: "https://reasonstobecheerful.world/feed/" },
   ],
 
