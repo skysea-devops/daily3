@@ -86,17 +86,19 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "InfoQ",                    url: "https://feed.infoq.com/" },
     { name: "The New Stack",            url: "https://thenewstack.io/feed/" },
     { name: "AWS Architecture",         url: "https://aws.amazon.com/blogs/architecture/feed/" },
-    { name: "ACM Queue",                url: "https://queue.acm.org/rss/feeds/queuecontent.xml" },
     { name: "The Pragmatic Engineer",   url: "https://blog.pragmaticengineer.com/rss/" },
     { name: "Cloudflare Blog",          url: "https://blog.cloudflare.com/rss/" },
     { name: "Yale News (Science & Technology)", url: "https://news.yale.edu/topics/science-technology/rss" },
 
-    // 2027-01-01: kaynak denetimi — Cybersecurity & Privacy, Hardware & Computing, AI
+    // 2027-01-01: kaynak denetimi (check-feeds --deep ile doğrulandı) —
+    // Cybersecurity & Privacy, Hardware & Computing, AI.
+    // Çıkarılan kırık kaynaklar: ACM Queue (410). Runner'dan 403/404 dönen
+    // aday kaynaklar (The Chip Letter, East Asia Forum, Boston Review, LARB vb.)
+    // doğrulanamadığı için eklenmedi.
     { name: "Schneier on Security",     url: "https://www.schneier.com/feed/atom/" },
     { name: "EFF Deeplinks",            url: "https://www.eff.org/rss/updates.xml" },
     { name: "Krebs on Security",        url: "https://krebsonsecurity.com/feed/" },
     { name: "Chips and Cheese",         url: "https://chipsandcheese.com/feed" },
-    { name: "The Chip Letter",          url: "https://thechipletter.substack.com/feed" },
     { name: "One Useful Thing",         url: "https://www.oneusefulthing.org/feed" },
     { name: "Asterisk Magazine",        url: "https://asteriskmag.com/feed" },
     { name: "Construction Physics",     url: "https://www.construction-physics.com/feed" },
@@ -123,11 +125,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
 
     // 2027-01-01: Middle East, Asia & the Pacific, Russia & Eurasia boşlukları
     { name: "New Lines Magazine",               url: "https://newlinesmag.com/feed/" },
-    { name: "East Asia Forum",                  url: "https://eastasiaforum.org/feed/" },
-    { name: "The Diplomat",                     url: "https://thediplomat.com/feed/" },
-    { name: "Carnegie Endowment",               url: "https://carnegieendowment.org/rss/" },
-    { name: "Eurasianet",                       url: "https://eurasianet.org/rss.xml" },
-    { name: "Riddle (Russia)",                  url: "https://ridl.io/feed/" },
   ],
 
   // Business & Economics
@@ -151,10 +148,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
 
     // 2027-01-01: Financial Markets & Investing, Entrepreneurship & Startups
     { name: "A Wealth of Common Sense", url: "https://awealthofcommonsense.com/feed/" },
-    { name: "Klement on Investing",     url: "https://klementoninvesting.substack.com/feed" },
     { name: "Behavioural Investment",   url: "https://behaviouralinvestment.com/feed/" },
-    { name: "Collaborative Fund",       url: "https://collabfund.com/blog/feed/" },
-    { name: "First Round Review",       url: "https://review.firstround.com/feed.xml" },
   ],
 
   // Science & Environment
@@ -173,7 +167,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Carbon Brief",               url: "https://www.carbonbrief.org/feed" },
     { name: "Anthropocene Magazine",      url: "https://www.anthropocenemagazine.org/feed/" },
     { name: "bioGraphic",                 url: "https://www.biographic.com/feed/" },
-    { name: "Atmos",                      url: "https://atmos.earth/feed/" },
     { name: "Noema Magazine",             url: "https://www.noemamag.com/?feed=noemarss" },
     { name: "Yale Climate Connections",   url: "https://yaleclimateconnections.org/feed/" },
     { name: "Legal Planet",               url: "https://legal-planet.org/feed/" },
@@ -192,13 +185,14 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2026-11-08 ikinci tur (check-feeds ile dogrulanacak):
     // Agriculture — uluslararasi denge icin (Civil Eats ABD odakli)
     { name: "Food Tank",                  url: "https://foodtank.com/feed/" },
-    { name: "CGIAR",                      url: "https://www.cgiar.org/feed/" },
     { name: "Agricology",                 url: "https://agricology.co.uk/feed/" },
-    // Livestock & Animals
+    // 2027-01-01: Hobby Farms, Mother Earth News, Grit, Countryside çıkarıldı —
+    // hobi çiftçiliği rehberi tonu; "Agriculture & Food Systems" analitik değil.
+    // CGIAR (410) ve Atmos (404) kırık olduğu için çıkarıldı.
 
     // 2027-01-01: Cosmos & Physics, Biology, Nature & Biodiversity
     { name: "Centauri Dreams",            url: "https://www.centauri-dreams.org/feed/" },
-    { name: "Nautilus",                   url: "https://nautil.us/feed/" },
+    { name: "Nautilus",                   url: "https://nautil.us/feed" },
     { name: "Asimov Press",               url: "https://www.asimov.press/feed" },
     { name: "The Revelator",              url: "https://therevelator.org/feed/" },
   ],
@@ -217,7 +211,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "Gretchen Rubin",        url: "https://gretchenrubin.com/feed/" },
     { name: "Kellogg Insight",       url: "https://insight.kellogg.northwestern.edu/feed/rss" },
     { name: "Yale News (Social Sciences)", url: "https://news.yale.edu/topics/social-sciences/rss" },
-    { name: "James Clear",           url: "https://jamesclear.com/feed" },
     { name: "Ness Labs",             url: "https://nesslabs.com/feed" },
     { name: "Farnam Street",         url: "https://fs.blog/feed/" },
     { name: "The Collector (Travel)", url: "https://www.thecollector.com/travel/rss/" },
@@ -225,10 +218,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01: Creativity, Travel & Places, Relationships — liste/jenerik
     // kişisel gelişim blogları (Happier Human, Tiny Buddha, Positivity Blog) yerine
     { name: "The Creative Independent", url: "https://thecreativeindependent.com/feed.xml" },
-    { name: "Austin Kleon",             url: "https://austinkleon.com/feed/" },
-    { name: "Roads & Kingdoms",         url: "https://roadsandkingdoms.com/feed/" },
-    { name: "Strong Towns",             url: "https://www.strongtowns.org/journal?format=RSS" },
-    { name: "Greater Good Magazine",    url: "https://greatergood.berkeley.edu/site/rss/articles" },
     { name: "Reasons to be Cheerful",   url: "https://reasonstobecheerful.world/feed/" },
   ],
 
@@ -260,11 +249,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // ve trend/alışveriş ağırlıklı (Who What Wear, Fashionista) kaynaklar yerine
     { name: "Bandcamp Daily",          url: "https://daily.bandcamp.com/feed" },
     { name: "MUBI Notebook",           url: "https://mubi.com/notebook/posts.rss" },
-    { name: "Senses of Cinema",        url: "https://www.sensesofcinema.com/feed/" },
-    { name: "Hyperallergic",           url: "https://hyperallergic.com/feed/" },
     { name: "DailyArt Magazine",       url: "https://www.dailyartmagazine.com/feed/" },
-    { name: "Los Angeles Review of Books", url: "https://lareviewofbooks.org/feed/" },
-    { name: "Put This On",             url: "https://putthison.com/rss" },
     { name: "AnOther Magazine",        url: "https://www.anothermag.com/feed" },
   ],
 
@@ -284,7 +269,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "1000-Word Philosophy",      url: "https://1000wordphilosophy.com/feed/" },
     { name: "The Prindle Post",          url: "https://www.prindleinstitute.org/feed/" },
     { name: "Blog of the APA",           url: "https://blog.apaonline.org/feed/" },
-    { name: "The Ideas Letter",          url: "https://www.theideasletter.org/feed/" },
     { name: "The Collector (Philosophy)",      url: "https://www.thecollector.com/philosophy/rss/" },
    
 
@@ -292,8 +276,6 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "The Immanent Frame",        url: "https://tif.ssrc.org/feed/" },
     { name: "The Revealer",              url: "https://therevealer.org/feed/" },
     { name: "Stanford Encyclopedia of Philosophy", url: "https://plato.stanford.edu/rss/sep.xml" },
-    { name: "The Brains Blog",           url: "https://philosophyofbrains.com/feed" },
-    { name: "Boston Review",             url: "https://www.bostonreview.net/feed/" },
   ],
 
   // History
@@ -310,7 +292,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     { name: "On History (IHR)",          url: "https://blog.history.ac.uk/feed/" },
     { name: "World History Encyclopedia",url: "https://www.worldhistory.org/rss2/?lang=en" },
     { name: "Medievalists.net",          url: "https://www.medievalists.net/feed/" },
-    { name: "Active History",            url: "https://activehistory.ca/feed/" },
+    { name: "Active History",            url: "https://feeds.feedburner.com/Activehistoryca" },
     { name: "The Acoup Blog",            url: "https://acoup.blog/feed" },  // history
     { name: "The Collector (History)",   url: "https://www.thecollector.com/history/rss" },  // history
   
@@ -341,9 +323,7 @@ export const RSS_SOURCES: Record<string, { name: string; url: string }[]> = {
     // 2027-01-01: basın bülteni toplayıcıları (Medical Xpress, News Medical,
     // ScienceDaily, Patient.info) çıkarıldı. Movement & Exercise, Public Health,
     // Nutrition ve Brain & Neuroscience boşlukları için:
-    { name: "Stronger by Science",       url: "https://www.strongerbyscience.com/feed/" },
     { name: "KFF Health News",           url: "https://kffhealthnews.org/feed/" },
-    { name: "Think Global Health",       url: "https://www.thinkglobalhealth.org/rss.xml" },
     { name: "Food Politics",             url: "https://www.foodpolitics.com/feed/" },
     { name: "The Transmitter",           url: "https://www.thetransmitter.org/feed/" },
   ],
@@ -497,7 +477,6 @@ export const PODCAST_SOURCES: Record<string, { name: string; url: string }[]> = 
 export const SUNDAY_SOURCES: { name: string; url: string }[] = [
   { name: "The MIT Press Reader",  url: "https://thereader.mitpress.mit.edu/feed/" },
   { name: "Colossal",              url: "https://www.thisiscolossal.com/feed/" },
-  { name: "Shakespeare & Beyond",  url: "https://www.folger.edu/blogs/shakespeare-and-beyond/feed/" },
   { name: "The History Blog",      url: "https://www.thehistoryblog.com/feed" },
   { name: "Disegno",               url: "https://disegnojournal.com/newsfeed?format=rss" },
   { name: "Atlas Obscura",         url: "https://www.atlasobscura.com/feeds/latest" },
