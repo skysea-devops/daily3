@@ -7,6 +7,7 @@ import { randomUUID } from "crypto";
 import { rotationCategoryFor } from "../../../shared/categories";
 import { SESClient, SendEmailCommand } from "@aws-sdk/client-ses";
 import { resolveEntitlement } from "../../../shared/entitlements";
+import { activationDue, buildActivationEmail } from "./activation";
 
 const dynamo = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const lambda = new LambdaClient({});
@@ -57,6 +58,8 @@ interface TriggerUser {
   trialConsumedAt?: string;
   /** Deneme dustu ama "trial ended" e-postasi henuz gitmedi. */
   trialEndedEmailPending?: boolean;
+  /** Gun 3 aktivasyon e-postasi gonderildiyse ISO tarih. */
+  activationEmailSentAt?: string;
 }
 
 interface EnsureResult {
@@ -209,6 +212,11 @@ async function sendTrialEndedEmail(to: string): Promise<void> {
         </p>
         <a href="${APP_URL}/settings" style="display:inline-block;padding:12px 24px;background:#111827;color:#ffffff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">Become a Cogletta Reader &rarr;</a>
 
+        <p style="margin:28px 0 6px;font-size:15px;line-height:1.75;color:#374151;font-family:Georgia,'Times New Roman',serif;">
+          One question: if Cogletta Reader wasn&rsquo;t the right fit, what was the reason? A single sentence is plenty. Just hit reply — I read every one.
+        </p>
+        <p style="margin:0;font-size:15px;line-height:1.75;color:#374151;font-family:Georgia,'Times New Roman',serif;">— Ismail</p>
+
         <table width="100%" cellpadding="0" cellspacing="0" style="margin:32px 0 24px 0;">
           <tr><td style="border-top:1px solid #f3f4f6;"></td></tr>
         </table>
@@ -247,6 +255,10 @@ For the last two weeks you've had three articles and two podcast episodes every 
 From tomorrow you'll keep getting one article and one podcast each morning, free, on a different lens each day. If you'd rather keep choosing your own three lenses, Cogletta Reader membership is there whenever you want it.
 
 ${APP_URL}/settings
+
+One question: if Cogletta Reader wasn't the right fit, what was the reason? A single sentence is plenty. Just hit reply — I read every one.
+
+— Ismail
 
 WHY COGLETTA
 There’s already more to read than any of us have time for. The challenge is finding what’s actually worth our attention.
@@ -292,13 +304,13 @@ async function sendTrialReminderEmail(to: string, daysLeft: number): Promise<voi
       </td></tr>
       <tr><td style="padding:28px 36px;">
         <p style="margin:0 0 18px;font-size:15px;line-height:1.8;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-          For the past ${elapsed} days, your mornings have included three carefully selected articles on topics you chose, two podcast recommendations, personalized sub-topics, and the Sunday Supplement.
+          For the past ${elapsed} days, your mornings have included three articles on the lenses you chose, two podcast picks, Focus Areas to fine-tune each lens, and the Sunday Supplement.
         </p>
         <p style="margin:0 0 18px;font-size:15px;line-height:1.8;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-          Your trial ends in ${daysLeft === 1 ? "one day" : `${daysLeft} ${dayWord}`}, after which you&rsquo;ll automatically continue as a Free Reader.
+          Your trial ends in ${daysLeft === 1 ? "one day" : `${daysLeft} ${dayWord}`}, after which you&rsquo;ll automatically continue as a Free Reader: one article and one podcast each morning on a rotating lens, and no Sunday Supplement. You won&rsquo;t be charged anything.
         </p>
         <p style="margin:0 0 24px;font-size:15px;line-height:1.8;color:#374151;font-family:Georgia,'Times New Roman',serif;">
-          Become a Cogletta Reader to keep enjoying everything Cogletta has to offer.
+          To keep everything, become a Cogletta Reader for $36 a year, about $3 a month.
         </p>
         <a href="${APP_URL}/settings" style="display:inline-block;padding:12px 24px;background:#111827;color:#ffffff;border-radius:8px;font-size:14px;font-weight:600;text-decoration:none;">Become a Cogletta Reader &rarr;</a>
       </td></tr>
@@ -311,11 +323,11 @@ async function sendTrialReminderEmail(to: string, daysLeft: number): Promise<voi
 
   const text = `${daysLeft === 1 ? "One day" : `${daysLeft} ${dayWord}`} left as a Cogletta Reader
 
-For the past ${elapsed} days, your mornings have included three carefully selected articles on topics you chose, two podcast recommendations, personalized sub-topics, and the Sunday Supplement.
+For the past ${elapsed} days, your mornings have included three articles on the lenses you chose, two podcast picks, Focus Areas to fine-tune each lens, and the Sunday Supplement.
 
-Your trial ends in ${daysLeft === 1 ? "one day" : `${daysLeft} ${dayWord}`}, after which you'll automatically continue as a Free Reader.
+Your trial ends in ${daysLeft === 1 ? "one day" : `${daysLeft} ${dayWord}`}, after which you'll automatically continue as a Free Reader: one article and one podcast each morning on a rotating lens, and no Sunday Supplement. You won't be charged anything.
 
-Become a Cogletta Reader to keep enjoying everything Cogletta has to offer.
+To keep everything, become a Cogletta Reader for $36 a year, about $3 a month.
 
 ${APP_URL}/settings`;
 
@@ -380,6 +392,60 @@ async function sendTrialReminders(users: TriggerUser[]): Promise<void> {
     } catch (err) {
       // EMAIL_SEND_FAILED: CloudWatch metric filter bu ifadeye baglanir.
       console.error(`EMAIL_SEND_FAILED user=${user.userId} reason=trial-reminder`, err);
+    }
+  }
+}
+
+// ─── Gün 3 aktivasyon e-postası ───────────────────────────────────────────────
+//
+// Kurucudan gelen kısa, şablonsuz bir not: Focus Area ayarını hatırlatır ve
+// denemenin bitmesini beklemeden üyeliğe sakin bir link bırakır. Bilerek sade
+// HTML — kurumsal şablon yok, görsel yok — hem kişisel dursun hem de
+// "Promotions" yerine "Primary"ye düşme şansı artsın.
+//
+// Sabah seçkisiyle aynı dakikada gelmesin diye ayrı bir "onboarding" cron'u
+// (bölgede öğle saatleri) tarafından gönderilir.
+
+async function sendActivationEmails(users: TriggerUser[]): Promise<void> {
+  if (!SES_FROM_EMAIL) return;
+  const now = Date.now();
+  const due = users.filter(u => {
+    const e = resolveEntitlement(u, now);
+    return activationDue(u, e.trial.status === "active", e.paid, now);
+  });
+  if (due.length === 0) return;
+  console.log(`Sending day-3 activation email to ${due.length} user(s)`);
+
+  const { subject, html, text } = buildActivationEmail(APP_URL);
+  for (const user of due) {
+    // Önce hak iddia et: paralel/tekrarlı çalışmada yalnızca biri başarılı olur.
+    try {
+      await dynamo.send(new UpdateCommand({
+        TableName: USERS_TABLE,
+        Key: { PK: `USER#${user.userId}`, SK: "PROFILE" },
+        UpdateExpression: "SET activationEmailSentAt = :now",
+        ConditionExpression: "attribute_not_exists(activationEmailSentAt) AND #planSource = :trial",
+        ExpressionAttributeNames:  { "#planSource": "planSource" },
+        ExpressionAttributeValues: { ":now": new Date().toISOString(), ":trial": "trial" },
+      }));
+    } catch (err: any) {
+      if (err?.name === "ConditionalCheckFailedException") continue;
+      console.error(`Activation email claim failed for user=${user.userId}:`, err);
+      continue;
+    }
+
+    try {
+      await ses.send(new SendEmailCommand({
+        Source: `Ismail from Cogletta <${SES_FROM_EMAIL}>`,
+        Destination: { ToAddresses: [user.email!] },
+        Message: {
+          Subject: { Data: subject, Charset: "UTF-8" },
+          Body: { Html: { Data: html, Charset: "UTF-8" }, Text: { Data: text, Charset: "UTF-8" } },
+        },
+      }));
+      console.log(`Activation email sent to user=${user.userId}`);
+    } catch (err) {
+      console.error(`EMAIL_SEND_FAILED user=${user.userId} reason=activation`, err);
     }
   }
 }
@@ -501,8 +567,11 @@ async function sendPendingTrialEndedEmails(users: TriggerUser[]): Promise<void> 
   }
 }
 
-export const handler = async (event: { region?: string } = {}): Promise<void> => {
+export const handler = async (event: { region?: string; task?: string } = {}): Promise<void> => {
   const region = event.region ?? "EU"; // EventBridge her bölge için ayrı cron ile region geçer
+  // "onboarding": sabah seçkisinden saatler sonra çalışan ayrı cron. Yalnızca
+  // Gün 3 aktivasyon e-postasını gönderir; havuz üretimi ve teslimat YAPMAZ.
+  const onboardingOnly = event.task === "onboarding";
   console.log(`Daily trigger started — region=${region} —`, new Date().toISOString());
 
   // ── Kullanıcıları tara ──────────────────────────────────────────────────────
@@ -528,7 +597,7 @@ export const handler = async (event: { region?: string } = {}): Promise<void> =>
         FilterExpression:          "SK = :profile",
         ExpressionAttributeValues: { ":profile": "PROFILE" },
         ExpressionAttributeNames:  { "#plan": "plan", "#region": "region" },
-        ProjectionExpression:      "PK, interests, subTopics, email, #plan, #region, planSource, trialEndsAt, trialStartedAt, trialConsumedAt, subscriptionId, trialReminderSentAt, trialEndedEmailPending",
+        ProjectionExpression:      "PK, interests, subTopics, email, #plan, #region, planSource, trialEndsAt, trialStartedAt, trialConsumedAt, subscriptionId, trialReminderSentAt, trialEndedEmailPending, activationEmailSentAt",
         ExclusiveStartKey:         lastEvaluatedKey,
       })
     );
@@ -571,11 +640,18 @@ export const handler = async (event: { region?: string } = {}): Promise<void> =>
         trialStartedAt:      (item.trialStartedAt as string | undefined),
         trialConsumedAt:     (item.trialConsumedAt as string | undefined),
         trialEndedEmailPending: item.trialEndedEmailPending === true,
+        activationEmailSentAt:  (item.activationEmailSentAt as string | undefined),
       });
     }
 
     lastEvaluatedKey = result.LastEvaluatedKey as Record<string, unknown> | undefined;
   } while (lastEvaluatedKey);
+
+  if (onboardingOnly) {
+    await sendActivationEmails(users);
+    console.log(`Onboarding pass finished — region=${region}`);
+    return;
+  }
 
   // Süresi dolan denemeleri fan-out'tan ÖNCE sonlandır.
   await expireFinishedTrials(users);

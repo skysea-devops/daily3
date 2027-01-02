@@ -494,6 +494,16 @@ locals {
     us_west = { cron = "cron(30 12 * * ? *)", region = "US_WEST" } # PT ~05:30
     asia    = { cron = "cron(30 21 * * ? *)", region = "ASIA" }    # CN/SEA/JP ~05:30-06:30
   }
+
+  # Gün 3 aktivasyon e-postası: sabah seçkisiyle aynı anda düşmesin diye
+  # her bölgede ~7 saat sonra, yerel öğle saatinde ayrı bir geçiş. Yalnızca
+  # e-posta gönderir; havuz üretimi/teslimat yapmaz (task = "onboarding").
+  onboarding_schedules = {
+    eu      = { cron = "cron(30 9 * * ? *)",  region = "EU" }      # TR 12:30
+    us_east = { cron = "cron(30 16 * * ? *)", region = "US_EAST" } # ET ~12:30
+    us_west = { cron = "cron(30 19 * * ? *)", region = "US_WEST" } # PT ~12:30
+    asia    = { cron = "cron(30 4 * * ? *)",  region = "ASIA" }    # CN/SEA/JP ~12:30-13:30
+  }
 }
 
 resource "aws_cloudwatch_event_rule" "daily" {
@@ -518,6 +528,30 @@ resource "aws_lambda_permission" "allow_eventbridge" {
   function_name = aws_lambda_function.daily_trigger.function_name
   principal     = "events.amazonaws.com"
   source_arn    = aws_cloudwatch_event_rule.daily[each.key].arn
+}
+
+resource "aws_cloudwatch_event_rule" "onboarding" {
+  for_each            = local.onboarding_schedules
+  name                = "${var.project_name}-${var.environment}-onboarding-${each.key}"
+  description         = "Day-3 activation emails for region ${each.value.region}"
+  schedule_expression = each.value.cron
+}
+
+resource "aws_cloudwatch_event_target" "onboarding_target" {
+  for_each  = local.onboarding_schedules
+  rule      = aws_cloudwatch_event_rule.onboarding[each.key].name
+  target_id = "daily-trigger-onboarding-${each.key}"
+  arn       = aws_lambda_function.daily_trigger.arn
+  input     = jsonencode({ region = each.value.region, task = "onboarding" })
+}
+
+resource "aws_lambda_permission" "allow_eventbridge_onboarding" {
+  for_each      = local.onboarding_schedules
+  statement_id  = "AllowEventBridgeOnboarding-${each.key}"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.daily_trigger.function_name
+  principal     = "events.amazonaws.com"
+  source_arn    = aws_cloudwatch_event_rule.onboarding[each.key].arn
 }
 
 
