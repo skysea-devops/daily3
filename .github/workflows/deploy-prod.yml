@@ -221,6 +221,18 @@ jobs:
             --cache-control "private, no-store" \
             --sse AES256
 
+      # /try/ demosu: ilk deploy'da (ve her deploy'da) snapshot'ı tazele.
+      # Günlük EventBridge çalıştırmasını beklemeden demo-data/latest.json oluşur.
+      # Bedrock çağırmaz; hata deploy'u durdurmaz.
+      - name: Refresh /try/ demo snapshot
+        run: |
+          aws lambda invoke \
+            --function-name cogletta-prod-export-demo-snapshot \
+            --cli-binary-format raw-in-base64-out \
+            /tmp/demo-snapshot.json \
+            && cat /tmp/demo-snapshot.json \
+            || echo "::warning::demo snapshot refresh failed (page shows previous snapshot or error state)"
+
       - name: Invalidate CloudFront
         run: |
           aws cloudfront create-invalidation \

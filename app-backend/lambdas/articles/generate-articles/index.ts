@@ -557,6 +557,8 @@ export const SUNDAY_SOURCES: { name: string; url: string }[] = [
   { name: "Open Culture",          url: "https://www.openculture.com/feed" },
   { name: "Messy Nessy Chic",      url: "https://www.messynessychic.com/feed/" },
   { name: "Word Histories",        url: "https://wordhistories.net/feed" },
+  // 2027-01-02: kısa tarih merakları — "bunu birine anlatmak isterim" tonu
+  { name: "History Facts",         url: "https://historyfacts.com/feed/" },
 ];
 
 export const SUNDAY_PODCAST_SOURCES: { name: string; url: string }[] = [

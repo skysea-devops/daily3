@@ -49,3 +49,4 @@ next-env.d.ts
 /public/essays/*/quotes/
 # KİLİTLİ deneme bölümleri — asla commit'lenmez, asla out/ altına girmez
 /.essays-private/
+/public/demo-data/
