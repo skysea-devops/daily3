@@ -159,9 +159,13 @@ function buildWelcomeHtml(email: string, trialGranted: boolean): string {
                 ${APP_NAME} is independent and reader-supported. If you’d like to help keep it that way, you can <a href="${APP_URL}/support/" style="color:#111827;">become a patron</a>.
               </p>
 
-              <p style="margin:0;font-size:14px;color:#6b7280;">
-                — The ${APP_NAME} Team<br>
+              <p style="margin:0 0 18px 0;font-size:14px;color:#6b7280;">
+                — Ismail, founder of ${APP_NAME}<br>
                 For feedback: <a href="mailto:${CONTACT_EMAIL}" style="color:#111827;">${CONTACT_EMAIL}</a>
+              </p>
+
+              <p style="margin:0;font-size:15px;line-height:1.75;color:#374151;font-family:Georgia,'Times New Roman',serif;">
+                P.S. I built ${APP_NAME}, and I’d love to know what brought you here. Just hit reply — I read every message.
               </p>
             </td>
           </tr>
@@ -194,7 +198,7 @@ You’re now a ${APP_NAME} reader. Your membership is free, always — no credit
 ${APP_URL}/dashboard
 ${trialGranted
   ? `
-A WELCOME GIFT: YOUR FIRST ${TRIAL_DAYS} DAYS OF PRO ARE ON US
+A WELCOME GIFT: YOUR FIRST ${TRIAL_DAYS} DAYS AS A COGLETTA READER ARE ON US
 ${list(PRO_ITEMS)}
 When the ${TRIAL_DAYS} days are over, you simply continue as a Free Reader. No payment, no automatic charges. Become a Cogletta Reader any time for $36 a year.
 `
@@ -219,8 +223,10 @@ ${APP_URL}
 
 ${APP_NAME} is independent and reader-supported. If you’d like to help keep it that way, you can become a patron: ${APP_URL}/support/
 
-— The ${APP_NAME} Team
-${CONTACT_EMAIL}`;
+— Ismail, founder of ${APP_NAME}
+${CONTACT_EMAIL}
+
+P.S. I built ${APP_NAME}, and I’d love to know what brought you here. Just hit reply — I read every message.`;
 }
 
 export const handler = async (event: any): Promise<any> => {

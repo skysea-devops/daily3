@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { signIn, forgotPassword, confirmForgotPassword } from "@/lib/cognito";
 import { useAuth } from "@/lib/auth-context";
 import { RequireGuest } from "@/components/Guards";
+import { nextFromLocation } from "@/lib/next-path";
 import Navbar from "@/components/Navbar";
 
 type View = "login" | "forgot" | "reset";
@@ -134,8 +135,17 @@ function LoginForm() {
         return;
       }
 
-      await refreshSession();
+      // E-postadan gelen ?next (ör. /settings/): onboarding'i tamamlamış okur
+      // girişten sonra oraya döner. Hard-nav: RequireGuest ile yarışmasın diye
+      // refreshSession'DAN ÖNCE (yukarıdaki checkout akışıyla aynı neden).
       const saved = localStorage.getItem("cogletta-categories");
+      const next = nextFromLocation();
+      if (next && saved) {
+        window.location.href = next;
+        return;
+      }
+
+      await refreshSession();
       router.push(saved ? "/dashboard" : "/onboarding");
     } catch (err: any) {
       setError(err?.message || "Failed to sign in.");
